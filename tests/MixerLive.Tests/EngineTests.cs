@@ -13,7 +13,7 @@ public class RingAndReaderTests
         var reader = new AdaptiveReader(ring) { NominalRatio = 1.0, TargetFill = 480 };
         reader.Reset();
 
-        // Nothing written yet: priming → silence.
+        // Nothing written yet: priming, so silence.
         var outBuf = new float[240 * 2];
         Assert.False(reader.Read(outBuf, 240));
 
@@ -76,10 +76,10 @@ public class RingAndReaderTests
         Assert.True(reader.IsPrimed);
         Assert.Equal(0, reader.Overruns);
         Assert.InRange(reader.Underruns, 0, 1);
-        // Never drifted far enough to need a hard resync (4× target), and settled back near target.
+        // Never drifted far enough to need a hard resync (4x target), and settled back near target.
         Assert.True(maxFill < 960 * 3, $"max fill {maxFill}");
         Assert.InRange(reader.Fill, 960 - 480, 960 + 720);
-        // Learned correction ≈ the real drift.
+        // Learned correction is close to the real drift.
         double expectedPpm = (drift - 1) * 1e6;
         Assert.InRange(reader.CorrectionPpm, expectedPpm - 120, expectedPpm + 120);
     }
@@ -160,7 +160,7 @@ public class DspTests
         boost.Configure(FilterType.Peak, fs, 1000, 6, 1);
         var sig2 = Sine(1000, fs, 4800);
         boost.Process(sig2, 4800, 0, 2);
-        Assert.InRange(Peak(LeftOnly(sig2), 2400), 0.95, 1.05); // +6 dB ≈ ×2
+        Assert.InRange(Peak(LeftOnly(sig2), 2400), 0.95, 1.05); // +6 dB is about x2
     }
 
     [Fact]

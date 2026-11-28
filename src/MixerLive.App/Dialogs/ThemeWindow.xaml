@@ -69,7 +69,7 @@
 
                 <RadioButton x:Name="SystemOption" GroupName="Theme" Content="Match Windows" FontWeight="SemiBold" Checked="Option_Checked"/>
                 <TextBlock Style="{StaticResource Hint}" Margin="22,1,0,0"
-                           Text="Dark or Light, following Settings → Personalization → Colors → Choose your mode."/>
+                           Text="Dark or Light, following Settings > Personalization > Colors > Choose your mode."/>
             </StackPanel>
         </Border>
 

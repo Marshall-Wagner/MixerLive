@@ -2,7 +2,7 @@ namespace MixerLive.Core.Model;
 
 /// <summary>
 /// Optional overrides of the numbers behind the Latency preset, for people who want to tune latency
-/// themselves (the "Advanced…" button). A null field means "use the preset's value". Saved in
+/// themselves (the "Advanced..." button). A null field means "use the preset's value". Saved in
 /// settings.json and carried inside exported profiles.
 /// </summary>
 public sealed class AdvancedEngineSettings
@@ -67,7 +67,7 @@ public sealed class AdvancedEngineSettings
         return c.IsEmpty ? null : c;
     }
 
-    /// <summary>"block 2 ms, input 8 ms" — only the overridden fields.</summary>
+    /// <summary>"block 2 ms, input 8 ms": only the overridden fields.</summary>
     public string Describe()
     {
         var parts = new List<string>(5);

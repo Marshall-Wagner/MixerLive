@@ -209,7 +209,7 @@ public sealed class AudioEngine : IDisposable
         }
     }
 
-    /// <summary>Ring capacity: at least 1.3 s at 48 kHz, scaling so that higher rates keep ≥ 340 ms.</summary>
+    /// <summary>Ring capacity: at least 1.3 s at 48 kHz, scaling so that higher rates keep at least 340 ms.</summary>
     private static int RingFramesFor(int rate)
     {
         int min = Math.Max(1 << 16, rate / 4);
@@ -543,7 +543,7 @@ public sealed class AudioEngine : IDisposable
 
         string resampler = stream.SourceRate != Options.SampleRate ? $" · {reader.Description}" : "";
         SetStatus(rt.Status, $"{name} · {stream.ModeDescription}{resampler}", bound: true, waiting: false, error: false);
-        Log.Info($"Strip {s.Index + 1} → \"{name}\" ({stream.ModeDescription}{resampler}, {stream.SourceChannels} ch)");
+        Log.Info($"Strip {s.Index + 1} -> \"{name}\" ({stream.ModeDescription}{resampler}, {stream.SourceChannels} ch)");
     }
 
     private void BindBus(BusRuntime rt, bool force)
@@ -609,7 +609,7 @@ public sealed class AudioEngine : IDisposable
 
         string resampler = stream.DeviceRate != Options.SampleRate ? $" · {stream.Reader.Description}" : "";
         SetStatus(rt.Status, $"{name} · {stream.ModeDescription}{resampler}", bound: true, waiting: false, error: false);
-        Log.Info($"Bus {MixerProfile.BusName(b.Index)} → \"{name}\" ({stream.ModeDescription}{resampler}, {stream.DeviceChannels} ch, buffer {stream.BufferFrames} frames)");
+        Log.Info($"Bus {MixerProfile.BusName(b.Index)} -> \"{name}\" ({stream.ModeDescription}{resampler}, {stream.DeviceChannels} ch, buffer {stream.BufferFrames} frames)");
     }
 
     private static void DropStream(StripRuntime rt)
@@ -772,13 +772,13 @@ public sealed class AudioEngine : IDisposable
         {
             var rt = _strips[i];
             var st = rt.Status;
-            sb.AppendLine($"Strip {i + 1} [{rt.Settings.Label}] wanted='{rt.Settings.Device}'{(rt.Settings.Exclusive && !rt.Settings.IsVirtual ? " (exclusive)" : "")} → {st.Text} | frames={st.Frames} under={st.Underruns} over={st.Overruns} corr={st.CorrectionPpm:F0}ppm peak={Dsp.DspUtil.LinToDb(Math.Max(st.PeakL, st.PeakR)):F1}dB");
+            sb.AppendLine($"Strip {i + 1} [{rt.Settings.Label}] wanted='{rt.Settings.Device}'{(rt.Settings.Exclusive && !rt.Settings.IsVirtual ? " (exclusive)" : "")} -> {st.Text} | frames={st.Frames} under={st.Underruns} over={st.Overruns} corr={st.CorrectionPpm:F0}ppm peak={Dsp.DspUtil.LinToDb(Math.Max(st.PeakL, st.PeakR)):F1}dB");
         }
         for (int i = 0; i < _buses.Length; i++)
         {
             var rt = _buses[i];
             var st = rt.Status;
-            sb.AppendLine($"Bus {MixerProfile.BusName(i)} [{rt.Settings.Label}] wanted='{rt.Settings.Device}'{(rt.Settings.Exclusive ? " (exclusive)" : "")} → {st.Text} | frames={st.Frames} under={st.Underruns} over={st.Overruns} corr={st.CorrectionPpm:F0}ppm peak={Dsp.DspUtil.LinToDb(Math.Max(st.PeakL, st.PeakR)):F1}dB");
+            sb.AppendLine($"Bus {MixerProfile.BusName(i)} [{rt.Settings.Label}] wanted='{rt.Settings.Device}'{(rt.Settings.Exclusive ? " (exclusive)" : "")} -> {st.Text} | frames={st.Frames} under={st.Underruns} over={st.Overruns} corr={st.CorrectionPpm:F0}ppm peak={Dsp.DspUtil.LinToDb(Math.Max(st.PeakL, st.PeakR)):F1}dB");
         }
         return sb.ToString();
     }

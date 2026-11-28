@@ -80,7 +80,7 @@ public class EqualizerApoImporterTests
         Assert.Equal(3, r.Bands[1].Type);                 // high-pass
         Assert.Equal(0.707, r.Bands[1].Q, 3);
         Assert.Equal(2000, r.Bands[2].Freq);              // kHz handled
-        Assert.Equal(Math.Sqrt(2) / (2 - 1), r.Bands[2].Q, 3); // BW 1 oct → Q ≈ 1.414
+        Assert.Equal(Math.Sqrt(2) / (2 - 1), r.Bands[2].Q, 3); // BW 1 oct gives Q of about 1.414
         Assert.Equal(5, r.Bands[3].Type);                 // LS without Q
         Assert.Equal(0.707, r.Bands[3].Q, 3);
 

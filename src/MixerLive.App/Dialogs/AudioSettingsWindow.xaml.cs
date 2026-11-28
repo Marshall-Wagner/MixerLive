@@ -8,8 +8,8 @@ using MixerLive.Core.Model;
 namespace MixerLive.App.Dialogs;
 
 /// <summary>
-/// "Audio settings…": the one place for the engine settings — sample rate, buffer size (mixer block,
-/// in samples), latency preset and resampler — with a status box showing the resulting latency of
+/// "Audio settings...": the one place for the engine settings (sample rate, buffer size in samples,
+/// latency preset and resampler), with a status box showing the resulting latency of
 /// every open device, and the expert buffer numbers hidden behind a toggle. <see cref="Result"/>
 /// holds the chosen settings after OK.
 /// </summary>
@@ -122,13 +122,13 @@ public partial class AudioSettingsWindow : Window
     {
         var p = SelectedLatency;
         InputHint.Text = $"Captured audio kept ahead of the mixer, per input. Latency {p}: {EngineOptions.PresetInputBufferMs(p)} ms " +
-                         $"({AdvancedEngineSettings.MinRingMs}–{AdvancedEngineSettings.MaxRingMs}). Shared-mode inputs arrive in 10 ms packets, so go below 12 only with EXCL inputs.";
+                         $"({AdvancedEngineSettings.MinRingMs}-{AdvancedEngineSettings.MaxRingMs}). Shared-mode inputs arrive in 10 ms packets, so go below 12 only with EXCL inputs.";
         OutputHint.Text = $"Mixed audio kept ahead of each output. Latency {p}: {EngineOptions.PresetOutputBufferMs(p)} ms " +
-                          $"({AdvancedEngineSettings.MinRingMs}–{AdvancedEngineSettings.MaxRingMs}).";
+                          $"({AdvancedEngineSettings.MinRingMs}-{AdvancedEngineSettings.MaxRingMs}).";
         SharedHint.Text = $"Buffer asked from Windows for outputs without EXCL. Latency {p}: {EngineOptions.PresetSharedOutputBufferMs(p)} ms " +
-                          $"({AdvancedEngineSettings.MinSharedOutputMs}–{AdvancedEngineSettings.MaxSharedOutputMs}).";
+                          $"({AdvancedEngineSettings.MinSharedOutputMs}-{AdvancedEngineSettings.MaxSharedOutputMs}).";
         ExclusiveHint.Text = $"Buffer asked from the driver for EXCL inputs and outputs. Latency {p}: at least {EngineOptions.PresetExclusiveBufferMs(p)} ms " +
-                             $"({AdvancedEngineSettings.MinExclusiveMs}–{AdvancedEngineSettings.MaxExclusiveMs}); the driver's minimum wins if it is larger.";
+                             $"({AdvancedEngineSettings.MinExclusiveMs}-{AdvancedEngineSettings.MaxExclusiveMs}); the driver's minimum wins if it is larger.";
     }
 
     /// <summary>Latency of every open device for the values as chosen, in samples and ms, like a driver's control panel.</summary>
@@ -159,7 +159,7 @@ public partial class AudioSettingsWindow : Window
                 : EngineOptions.PresetExclusiveBufferMs(preset);
             double ms = d.IsInput ? period + input + block : output + period;
             int samples = (int)Math.Round(ms * rate / 1000.0);
-            string name = d.Channel.Length > 16 ? d.Channel[..15] + "…" : d.Channel;
+            string name = d.Channel.Length > 16 ? d.Channel[..13] + "..." : d.Channel;   // 16 characters, so the columns line up
             sb.AppendLine($"{(d.IsInput ? "Input " : "Output")} {name,-16} {samples,8:N0} samples ({ms,5:0.0} ms){(d.Exclusive ? "  EXCL" : "")}");
         }
         StatusText.Text = sb.ToString().TrimEnd();

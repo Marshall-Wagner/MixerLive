@@ -3,7 +3,7 @@ using MixerLive.Core.Model;
 
 namespace MixerLive.Core.Audio;
 
-/// <summary>Per-bus processing: parametric EQ (up to 32 cells per channel) + preamp → mono → fader/mute → meter.</summary>
+/// <summary>Per-bus processing: parametric EQ (up to 32 cells per channel) + preamp, then mono, fader/mute and meter.</summary>
 public sealed class BusProcessor
 {
     private readonly ParametricEq _eq;

@@ -73,7 +73,7 @@ public partial class App : Application
         {
             // Runs next to the real mixer without the single-instance lock and without saving.
             ProfileStore.ReadOnly = true;
-            Log.Info(snapshot ? $"Snapshot session → {args.SnapshotPath}" : "Test instance: profile and settings are read-only");
+            Log.Info(snapshot ? $"Snapshot session -> {args.SnapshotPath}" : "Test instance: profile and settings are read-only");
         }
         else
         {
@@ -120,7 +120,7 @@ public partial class App : Application
         if (Settings.AutoStartEngine) engine.Start();
 
         if (importMessage != null && !args.Minimized)
-            MessageBox.Show(window, importMessage, "MixerLive – import", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(window, importMessage, "MixerLive - import", MessageBoxButton.OK, MessageBoxImage.Information);
 
         if (!Settings.FirstRunDone && !args.Minimized && importMessage == null)
             window.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() => _vm.OfferFirstRunImport()));
@@ -355,7 +355,7 @@ public partial class App : Application
                 case "--lock":
                     r.Lock = true;
                     break;
-                case "--theme": // dark | light | system | a preset (blue, red, purple…) | #RRGGBB, for this session (saved only if changed in the UI)
+                case "--theme": // dark | light | system | a preset (blue, red, purple...) | #RRGGBB, for this session (saved only if changed in the UI)
                     if (i + 1 < args.Length && TryParseTheme(args[i + 1], out var theme))
                     {
                         r.Theme = theme;

@@ -68,7 +68,7 @@ public class VolumeScaleTests
             double db = Math.Round(VolumeScale.DbFromPercent(p), 2);
             string shown = VolumeScale.FormatPercent(db);
             double back = double.Parse(shown, System.Globalization.CultureInfo.InvariantCulture);
-            Assert.True(Math.Abs(back - p) <= (p < 10 ? 0.05 : 0.5), $"{p} % → {db} dB → {shown} %");
+            Assert.True(Math.Abs(back - p) <= (p < 10 ? 0.05 : 0.5), $"{p} % -> {db} dB -> {shown} %");
         }
     }
 

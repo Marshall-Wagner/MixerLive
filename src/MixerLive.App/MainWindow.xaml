@@ -57,7 +57,7 @@
             <Setter Property="Focusable" Value="False"/>
             <Setter Property="Template">
                 <Setter.Value>
-                    <!-- The classic flat handle (Windows' standard vertical-slider thumb, 18 × 11). -->
+                    <!-- The classic flat handle (Windows' standard vertical-slider thumb, 18 x 11). -->
                     <ControlTemplate TargetType="Thumb">
                         <Border x:Name="Knob" Width="18" Height="11"
                                 Background="#F0F0F0" BorderBrush="#ACACAC" BorderThickness="1"/>
@@ -106,7 +106,7 @@
             <Setter Property="LargeChange" Value="3"/>
             <Setter Property="IsMoveToPointEnabled" Value="True"/>
             <Setter Property="HorizontalAlignment" Value="Center"/>
-            <Setter Property="ToolTip" Value="Fader (-60 … +12 dB). Mouse wheel: ±1 dB (Ctrl: ±0.1 dB). Double-click resets to 0 dB."/>
+            <Setter Property="ToolTip" Value="Fader (-60 to +12 dB). Mouse wheel: ±1 dB (Ctrl: ±0.1 dB). Double-click resets to 0 dB."/>
         </Style>
 
         <Style x:Key="GainBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
@@ -226,8 +226,8 @@
                             <!-- Parametric EQ (same editor as the buses) and the keyboard-click suppressor -->
                             <UniformGrid Rows="1" Margin="0,2,0,0">
                                 <ToggleButton Content="EQ" IsChecked="{Binding Eq.EqOn}" Margin="0,0,2,0"
-                                              ToolTip="Parametric EQ on this input on/off (lit = on). Edit it with EQ…"/>
-                                <Button Content="EQ…" Command="{Binding OpenEqCommand}" Margin="2,0"
+                                              ToolTip="Parametric EQ on this input on/off (lit = on). Edit it with EQ..."/>
+                                <Button Content="EQ..." Command="{Binding OpenEqCommand}" Margin="2,0"
                                         ToolTip="Edit this input's parametric EQ: up to 32 cells per channel, or load any parametric EQ .txt file (PEQdB, AutoEq, REW, Equalizer APO). With MONO on, the LEFT cells shape the whole signal."/>
                                 <ToggleButton Content="KEYS" IsChecked="{Binding Keys}" Margin="2,0,0,0"
                                               ToolTip="Keyboard-click suppressor. Listens for the sharp, sudden clicks of key presses and turns this input down by 24 dB for a few hundredths of a second each time it hears one, so chat partners hear far less typing. Hard consonants (t, k, s) spoken while typing can get clipped a little. Adds 3 ms of delay on this input."/>
@@ -257,12 +257,12 @@
                             <TextBox Style="{StaticResource GainBox}" Width="50" Tag="db"
                                      Text="{Binding GainDbText, UpdateSourceTrigger=LostFocus}"
                                      PreviewMouseWheel="GainBox_PreviewMouseWheel" PreviewKeyDown="GainBox_PreviewKeyDown" GotKeyboardFocus="GainBox_GotKeyboardFocus"
-                                     ToolTip="Gain in dB (-inf = off … +12). Type a value and press Enter. Mouse wheel or ↑/↓: ±1 dB (Ctrl: ±0.1 dB)."/>
+                                     ToolTip="Gain in dB (-inf = off to +12). Type a value and press Enter. Mouse wheel or Up/Down keys: ±1 dB (Ctrl: ±0.1 dB)."/>
                             <TextBlock Text="dB" Style="{StaticResource SmallLabel}" Margin="3,0,10,0"/>
                             <TextBox Style="{StaticResource GainBox}" Width="42" Tag="pct"
                                      Text="{Binding VolumePercentText, UpdateSourceTrigger=LostFocus}"
                                      PreviewMouseWheel="GainBox_PreviewMouseWheel" PreviewKeyDown="GainBox_PreviewKeyDown" GotKeyboardFocus="GainBox_GotKeyboardFocus"
-                                     ToolTip="Volume in % of perceived loudness: 100 % = 0 dB, 50 % = half as loud (-10 dB), 25 % = -20 dB, 0 % = off. Above 100 % boosts, up to 230 % (+12 dB). Type a value and press Enter. Mouse wheel or ↑/↓: ±2 % (Ctrl: ±0.5 %)."/>
+                                     ToolTip="Volume in % of perceived loudness: 100 % = 0 dB, 50 % = half as loud (-10 dB), 25 % = -20 dB, 0 % = off. Above 100 % boosts, up to 230 % (+12 dB). Type a value and press Enter. Mouse wheel or Up/Down keys: ±2 % (Ctrl: ±0.5 %)."/>
                             <TextBlock Text="%" Style="{StaticResource SmallLabel}" Margin="3,0,0,0"/>
                         </StackPanel>
                         <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding XrunText}" HorizontalAlignment="Center" FontSize="9" Foreground="{DynamicResource MutedTextBrush}" Height="12"/>
@@ -282,7 +282,7 @@
                               DisplayMemberPath="Display" ToolTip="{Binding DeviceHint}"/>
                     <TextBlock DockPanel.Dock="Top" Text="{Binding Status}" Style="{StaticResource StatusText}" ToolTip="{Binding Status}"/>
 
-                    <!-- Two rows of equal buttons, laid out like the input strips: MONO · EXCL · MUTE, then EQ · EQ… -->
+                    <!-- Two rows of equal buttons, laid out like the input strips: MONO, EXCL, MUTE, then EQ and EQ... -->
                     <UniformGrid DockPanel.Dock="Top" Rows="1" Margin="0,0,0,4">
                         <ToggleButton Content="MONO" IsChecked="{Binding Mono}" Margin="1"/>
                         <ToggleButton Content="EXCL" IsChecked="{Binding Exclusive}" Margin="1"
@@ -292,7 +292,7 @@
                     <!-- Two buttons the same size as the three above (198 px / 3 = 66 each), centred under them. -->
                     <UniformGrid DockPanel.Dock="Top" Rows="1" Width="132" HorizontalAlignment="Center" Margin="0,0,0,6">
                         <ToggleButton Content="EQ" IsChecked="{Binding Eq.EqOn}" Margin="1" ToolTip="Bus parametric EQ on/off (lit = on)"/>
-                        <Button Content="EQ…" Command="{Binding OpenEqCommand}" Margin="1" Padding="4,3" FontSize="11" FontWeight="SemiBold"
+                        <Button Content="EQ..." Command="{Binding OpenEqCommand}" Margin="1" Padding="4,3" FontSize="11" FontWeight="SemiBold"
                                 ToolTip="Edit the parametric EQ: up to 32 cells per channel, or load any parametric EQ .txt file (PEQdB, AutoEq, REW, Equalizer APO)"/>
                     </UniformGrid>
 
@@ -335,12 +335,12 @@
                             <TextBox Style="{StaticResource GainBox}" Width="50" Tag="db"
                                      Text="{Binding GainDbText, UpdateSourceTrigger=LostFocus}"
                                      PreviewMouseWheel="GainBox_PreviewMouseWheel" PreviewKeyDown="GainBox_PreviewKeyDown" GotKeyboardFocus="GainBox_GotKeyboardFocus"
-                                     ToolTip="Gain in dB (-inf = off … +12). Type a value and press Enter. Mouse wheel or ↑/↓: ±1 dB (Ctrl: ±0.1 dB)."/>
+                                     ToolTip="Gain in dB (-inf = off to +12). Type a value and press Enter. Mouse wheel or Up/Down keys: ±1 dB (Ctrl: ±0.1 dB)."/>
                             <TextBlock Text="dB" Style="{StaticResource SmallLabel}" Margin="3,0,10,0"/>
                             <TextBox Style="{StaticResource GainBox}" Width="42" Tag="pct"
                                      Text="{Binding VolumePercentText, UpdateSourceTrigger=LostFocus}"
                                      PreviewMouseWheel="GainBox_PreviewMouseWheel" PreviewKeyDown="GainBox_PreviewKeyDown" GotKeyboardFocus="GainBox_GotKeyboardFocus"
-                                     ToolTip="Volume in % of perceived loudness: 100 % = 0 dB, 50 % = half as loud (-10 dB), 25 % = -20 dB, 0 % = off. Above 100 % boosts, up to 230 % (+12 dB). Type a value and press Enter. Mouse wheel or ↑/↓: ±2 % (Ctrl: ±0.5 %)."/>
+                                     ToolTip="Volume in % of perceived loudness: 100 % = 0 dB, 50 % = half as loud (-10 dB), 25 % = -20 dB, 0 % = off. Above 100 % boosts, up to 230 % (+12 dB). Type a value and press Enter. Mouse wheel or Up/Down keys: ±2 % (Ctrl: ±0.5 %)."/>
                             <TextBlock Text="%" Style="{StaticResource SmallLabel}" Margin="3,0,0,0"/>
                         </StackPanel>
                         <TextBlock Grid.Row="2" Grid.ColumnSpan="3" Text="{Binding XrunText}" HorizontalAlignment="Center" FontSize="9" Foreground="{DynamicResource MutedTextBrush}" Height="12"/>
@@ -368,10 +368,10 @@
                     </ToggleButton>
                     <Button Content="{Binding EngineButtonText}" Command="{Binding ToggleEngineCommand}" Margin="4,0" MinWidth="96" IsEnabled="{Binding IsUnlocked}"/>
                     <Button Content="Restart engine" Command="{Binding RestartEngineCommand}" Margin="4,0"/>
-                    <Button Content="Import Voicemeeter settings…" Command="{Binding ImportVoicemeeterCommand}" Style="{StaticResource AccentButton}" Margin="16,0,4,0" IsEnabled="{Binding IsUnlocked}"/>
-                    <Button Content="Load profile…" Command="{Binding LoadProfileCommand}" Margin="4,0" IsEnabled="{Binding IsUnlocked}"
+                    <Button Content="Import Voicemeeter settings..." Command="{Binding ImportVoicemeeterCommand}" Style="{StaticResource AccentButton}" Margin="16,0,4,0" IsEnabled="{Binding IsUnlocked}"/>
+                    <Button Content="Load profile..." Command="{Binding LoadProfileCommand}" Margin="4,0" IsEnabled="{Binding IsUnlocked}"
                             ToolTip="Load a MixerLive profile (.json). If it contains audio settings (rate, buffer size, latency, resampler) that differ from yours, you are asked whether to apply them. Picking a Voicemeeter .xml runs the Voicemeeter import."/>
-                    <Button Content="Save profile as…" Command="{Binding SaveProfileAsCommand}" Margin="4,0"
+                    <Button Content="Save profile as..." Command="{Binding SaveProfileAsCommand}" Margin="4,0"
                             ToolTip="Export the whole mixer plus the audio settings (rate, buffer size, latency, resampler) to one .json file. Lock and tray preferences stay on this PC."/>
                 </StackPanel>
             </DockPanel>
@@ -393,18 +393,18 @@
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
                     <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsUnlocked}" Margin="12,0,0,0">
                         <CheckBox Content="Run at Windows sign-in" IsChecked="{Binding RunAtLogon}" Margin="0,0,12,0"
-                                  ToolTip="Registers a Task Scheduler sign-in task (delayed 8 s, not affected by the Settings → Apps → Startup switch)."/>
+                                  ToolTip="Registers a Task Scheduler sign-in task (delayed 8 s, not affected by the Settings > Apps > Startup switch)."/>
                         <CheckBox Content="Start engine on launch" IsChecked="{Binding AutoStartEngine}" Margin="0,0,12,0"/>
                         <CheckBox Content="Close to tray" IsChecked="{Binding CloseToTray}" Margin="0,0,4,0"/>
                     </StackPanel>
                     <Button Content="Logs" Command="{Binding OpenLogsCommand}" Margin="12,0,0,0" Padding="8,3"/>
                 </StackPanel>
-                <Button DockPanel.Dock="Left" Content="Audio settings…" Command="{Binding OpenAudioSettingsCommand}" IsEnabled="{Binding IsUnlocked}" Margin="0,0,4,0" Padding="8,3"
+                <Button DockPanel.Dock="Left" Content="Audio settings..." Command="{Binding OpenAudioSettingsCommand}" IsEnabled="{Binding IsUnlocked}" Margin="0,0,4,0" Padding="8,3"
                         ToolTip="Sample rate, buffer size, latency and resampler in one place, with the resulting latency of each open device."/>
                 <!-- Theme is not covered by Lock: it only changes how the window looks, never the audio. -->
-                <Button DockPanel.Dock="Left" Content="Theme…" Command="{Binding OpenThemeCommand}" Margin="0,0,4,0" Padding="8,3"
+                <Button DockPanel.Dock="Left" Content="Theme..." Command="{Binding OpenThemeCommand}" Margin="0,0,4,0" Padding="8,3"
                         ToolTip="How MixerLive looks: Dark, Dark with a color of your choice, Light or Match Windows. Changes show right away."/>
-                <Button DockPanel.Dock="Left" Content="About…" Command="{Binding AboutCommand}" Margin="0,0,12,0" Padding="8,3"
+                <Button DockPanel.Dock="Left" Content="About..." Command="{Binding AboutCommand}" Margin="0,0,12,0" Padding="8,3"
                         ToolTip="Version and credits"/>
                 <TextBlock Text="{Binding EngineStatusText}" VerticalAlignment="Center" Foreground="{DynamicResource MutedTextBrush}"
                            TextTrimming="CharacterEllipsis" ToolTip="{Binding EngineStatusDetail}"/>

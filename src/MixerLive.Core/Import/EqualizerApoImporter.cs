@@ -171,7 +171,7 @@ public static class EqualizerApoImporter
         if (unknown.Count > 0)
         {
             string examples = string.Join(", ", unknown.Take(3).Select(k => $"\"{k}:\""));
-            r.Warnings.Add($"{unknown.Count} line{(unknown.Count == 1 ? " that is" : "s that are")} not EQ filters ignored ({examples}{(unknown.Count > 3 ? ", …" : "")}).");
+            r.Warnings.Add($"{unknown.Count} line{(unknown.Count == 1 ? " that is" : "s that are")} not EQ filters ignored ({examples}{(unknown.Count > 3 ? ", ..." : "")}).");
         }
     }
 

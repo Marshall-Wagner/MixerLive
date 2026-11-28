@@ -265,7 +265,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
 
         var answer = MessageBox.Show(
             $"Voicemeeter Banana settings were found:\n{path}\n\nImport them now? (Devices, labels, routing, faders, mute/solo, gate/comp and bus EQ are copied.)",
-            "MixerLive – first start", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            "MixerLive - first start", MessageBoxButton.YesNo, MessageBoxImage.Question);
         if (answer == MessageBoxResult.Yes) ImportFromFile(path);
     }
 
@@ -339,7 +339,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         {
             sb.AppendLine();
             sb.AppendLine("NOTES");
-            foreach (var n in r.Notes) sb.AppendLine("  • " + n);
+            foreach (var n in r.Notes) sb.AppendLine("  - " + n);
         }
         if (r.Warnings.Count > 0)
         {
@@ -364,8 +364,8 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         if (d.IsEmpty) return "no device";
         int idx = DeviceService.Match(candidates, d);
         return idx >= 0
-            ? $"✓ {prefix}\"{candidates[idx].Name}\""
-            : $"✗ {prefix}\"{d.Name}\" is not connected right now (it binds automatically when it appears)";
+            ? $"{prefix}\"{candidates[idx].Name}\" (found)"
+            : $"NOT FOUND: {prefix}\"{d.Name}\" is not connected right now (it binds automatically when it appears)";
     }
 
     public void ApplyProfile(MixerProfile profile)
@@ -430,14 +430,14 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         Log.Info($"Loaded profile {dlg.FileName}");
     }
 
-    /// <summary>Audio settings…: sample rate, buffer size, latency and resampler in one window.</summary>
+    /// <summary>Audio settings...: sample rate, buffer size, latency and resampler in one window.</summary>
     private void OpenAudioSettings()
     {
         var wnd = new AudioSettingsWindow(Engine, EngineSettings.From(Settings)) { Owner = Application.Current.MainWindow };
         if (wnd.ShowDialog() == true && wnd.Result != null) ApplyEngineSettings(wnd.Result, "from the Audio settings window");
     }
 
-    /// <summary>Theme…: pick the look; previews live, saved on OK.</summary>
+    /// <summary>Theme...: pick the look; previews live, saved on OK.</summary>
     private void OpenTheme()
     {
         var wnd = new ThemeWindow(Settings.Theme, Settings.ThemeColor) { Owner = Application.Current.MainWindow };

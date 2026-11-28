@@ -7,7 +7,7 @@ namespace MixerLive.Core.Audio;
 /// Meter ballistics for one stereo strip or bus, fed about 30 times a second with the block peaks
 /// the engine collected since the previous update: a falling bar level, a peak hold per side and the
 /// loudest recent peak for a numeric readout. Also defines the meter's scale and colour zones,
-/// which follow OBS Studio's audio mixer (-60 … 0 dBFS, yellow from -20, red from -9).
+/// which follow OBS Studio's audio mixer (-60 ... 0 dBFS, yellow from -20, red from -9).
 /// </summary>
 public sealed class PeakMeter
 {
@@ -20,13 +20,13 @@ public sealed class PeakMeter
     /// <summary>Red ("close to clipping") from this level up, as in OBS.</summary>
     public const double ErrorDb = -9;
 
-    /// <summary>Spacing of the scale labels (0, -6, … -60).</summary>
+    /// <summary>Spacing of the scale labels (0, -6, ... -60).</summary>
     public const double ScaleStepDb = 6;
 
-    /// <summary>Bar fall-back per update (≈ 42 dB/s at the 30 Hz UI tick).</summary>
+    /// <summary>Bar fall-back per update (about 42 dB/s at the 30 Hz UI tick).</summary>
     public const double FallDbPerUpdate = 1.4;
 
-    /// <summary>Updates a peak is held before it drops to the current level (≈ 2 s at 30 Hz).</summary>
+    /// <summary>Updates a peak is held before it drops to the current level (about 2 s at 30 Hz).</summary>
     public const int HoldUpdates = 60;
 
     private int _ageL, _ageR;

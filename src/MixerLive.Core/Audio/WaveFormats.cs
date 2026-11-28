@@ -105,7 +105,7 @@ internal static class ExclusiveMode
             }
         }
         validBits = 0;
-        tried = string.Join(", ", attempted) + " …";
+        tried = string.Join(", ", attempted) + " ...";
         return null;
     }
 

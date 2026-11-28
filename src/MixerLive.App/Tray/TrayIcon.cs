@@ -89,7 +89,7 @@ public sealed class TrayIcon : IDisposable
     }
 
     /// <summary>
-    /// The app icon (app.ico, hand-drawn sizes 16–256 px) at the size Windows uses in the notification
+    /// The app icon (app.ico, hand-drawn sizes 16-256 px) at the size Windows uses in the notification
     /// area: 16 px at 100 % display scaling, 20 px at 125 %, 24 px at 150 %, 32 px at 200 %.
     /// </summary>
     private static SD.Icon LoadTrayIcon()

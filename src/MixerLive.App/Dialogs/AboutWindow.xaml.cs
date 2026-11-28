@@ -4,9 +4,7 @@ using System.Windows;
 
 namespace MixerLive.App.Dialogs;
 
-/// <summary>
-/// Interaction logic for AboutWindow.xaml — shows app name, version, features list, and credits.
-/// </summary>
+/// <summary>About: app name, version, main features and credits.</summary>
 public partial class AboutWindow : Window
 {
     public AboutWindow()
@@ -20,19 +18,12 @@ public partial class AboutWindow : Window
     {
         try
         {
-            var assembly = Assembly.GetExecutingAssembly();
-            var version = assembly.GetName().Version;
-
-            // Build a clean version string: Major.Minor.Patch (e.g., "0.1.0")
-            VersionText.Text = $"Version {version?.Major}.{version?.Minor}.{version?.Build}";
-
-            // Also update the window title with version
-            Title = $"About MixerLive — v{version?.Major}.{version?.Minor}.{version?.Build}";
+            var version = Assembly.GetExecutingAssembly().GetName().Version;
+            VersionText.Text = $"Version {version?.Major}.{version?.Minor}.{version?.Build}";   // e.g. "Version 0.2.0"
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            VersionText.Text = "Version information unavailable";
-            Console.WriteLine($"Could not read assembly version info: {ex.Message}");
+            VersionText.Text = "Version unknown";
         }
     }
 

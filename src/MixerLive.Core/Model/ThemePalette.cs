@@ -47,7 +47,7 @@ public static class ThemePalette
         return true;
     }
 
-    /// <summary>The full palette (key → "#RRGGBB") for "Dark with a colour".</summary>
+    /// <summary>The full palette (key to "#RRGGBB") for "Dark with a colour".</summary>
     public static IReadOnlyDictionary<string, string> DarkWithColor(string hex)
     {
         if (!TryNormalize(hex, out hex)) hex = DefaultColor;

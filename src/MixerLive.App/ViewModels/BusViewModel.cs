@@ -140,7 +140,7 @@ public sealed class BusViewModel : ViewModelBase, IGainControl
         get
         {
             if (_devVol == null) return "";
-            const string keys = " Mouse wheel or ↑/↓: ±2 % (Ctrl: ±0.5 %). Type a value and press Enter.";
+            const string keys = " Mouse wheel or Up/Down keys: ±2 % (Ctrl: ±0.5 %). Type a value and press Enter.";
             if (_devVol.HardwareVolume)
                 return $"Device volume of \"{_devVol.DeviceName}\": the DAC's own hardware volume, the same slider as in Windows Sound settings. " +
                        "It works in shared and exclusive mode and is separate from the fader." + keys;

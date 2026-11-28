@@ -23,7 +23,7 @@ public sealed class AdaptiveReader
     private const double MaxCorrection = 0.002;   // ±2000 ppm
     private const double KpMs = 4.8e-5;           // ratio per millisecond of (smoothed) fill error
     private const double KiMs = 9.6e-7;           // ratio per millisecond·second of accumulated error
-    private const double Alpha = 0.01;            // fill-error smoothing per call (~0.5–1 s)
+    private const double Alpha = 0.01;            // fill-error smoothing per call (about 0.5-1 s)
 
     private readonly FloatRing _ring;
     private long _pos;

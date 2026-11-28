@@ -11,7 +11,7 @@ namespace MixerLive.App.Themes;
 /// <summary>
 /// Swaps the colour palette at run time: Themes/Dark.xaml, Themes/Light.xaml, or "Dark with a colour" built in
 /// code by <see cref="ThemePalette"/>. Also makes the Windows title bars dark or light to match. "Match Windows"
-/// follows Settings → Personalization → Colors → "Choose your mode" (the apps setting) and updates when it changes.
+/// follows Settings > Personalization > Colors > "Choose your mode" (the apps setting) and updates when it changes.
 /// </summary>
 public static class ThemeManager
 {

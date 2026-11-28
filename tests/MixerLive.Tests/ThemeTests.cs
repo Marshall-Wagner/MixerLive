@@ -64,7 +64,7 @@ public class ThemeTests
                 used.Add(m.Groups[1].Value);
         foreach (var file in Directory.EnumerateFiles(app, "*.cs", SearchOption.AllDirectories).Where(f => !IsBuildOutput(f)))
             foreach (Match m in Regex.Matches(File.ReadAllText(file), "\"(\\w+Brush)\""))
-                used.Add(m.Groups[1].Value);   // SetResourceReference(…, "MeterLabelBrush") and the like
+                used.Add(m.Groups[1].Value);   // SetResourceReference(..., "MeterLabelBrush") and the like
 
         Assert.Contains("BgBrush", used);
         Assert.Contains("MeterLabelBrush", used);

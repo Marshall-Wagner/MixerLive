@@ -8,7 +8,7 @@ using System.Windows.Threading;
 namespace MixerLive.App.Controls;
 
 /// <summary>
-/// dB numbers beside a vertical <see cref="Slider"/>: "+12", "0", "-12" … every <see cref="Step"/> dB,
+/// dB numbers beside a vertical <see cref="Slider"/>: "+12", "0", "-12" ... every <see cref="Step"/> dB,
 /// right-aligned and lined up with where the slider's thumb centre sits for that value (the same
 /// geometry WPF's own tick marks use), so they stay correct whatever the slider's height or thumb size.
 /// </summary>

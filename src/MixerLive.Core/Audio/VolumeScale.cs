@@ -5,7 +5,7 @@ namespace MixerLive.Core.Audio;
 /// <summary>
 /// Converts fader gain (dB) to a "volume %" that follows perceived loudness, the way a Windows
 /// volume slider feels: every 10 dB halves or doubles loudness, so 100 % = 0 dB, 50 % = -10 dB,
-/// 25 % = -20 dB, 10 % ≈ -33 dB. Above 100 % is boost (+12 dB ≈ 230 %). The fader's -60 dB
+/// 25 % = -20 dB, 10 % is about -33 dB. Above 100 % is boost (+12 dB is about 230 %). The fader's -60 dB
 /// floor means off and shows as 0 %.
 /// </summary>
 public static class VolumeScale
@@ -20,7 +20,7 @@ public static class VolumeScale
 
     public static double PercentFromDb(double db) => db <= MinDb ? 0 : 100 * Math.Pow(2, db / 10);
 
-    /// <summary>0 % is off; any positive value stays audible (at least -59.9 dB ≈ 1.6 %) instead of muting.</summary>
+    /// <summary>0 % is off; any positive value stays audible (at least -59.9 dB, about 1.6 %) instead of muting.</summary>
     public static double DbFromPercent(double percent)
     {
         if (percent <= 0 || double.IsNaN(percent)) return MinDb;
@@ -64,7 +64,7 @@ public static class VolumeScale
         return true;
     }
 
-    /// <summary>One wheel notch in dB: snaps to the step grid (-12.35 up by 1 → -12), clamped to the fader range.</summary>
+    /// <summary>One wheel notch in dB: snaps to the step grid (-12.35 up by 1 gives -12), clamped to the fader range.</summary>
     public static double StepDb(double db, int direction, double step)
     {
         if (direction == 0) return db;
@@ -75,7 +75,7 @@ public static class VolumeScale
         return Math.Clamp(Math.Round(next, 2), MinDb, MaxDb);
     }
 
-    /// <summary>One wheel notch on a plain linear scale (device volume 0–100 %), snapping to the step grid.</summary>
+    /// <summary>One wheel notch on a plain linear scale (device volume 0-100 %), snapping to the step grid.</summary>
     public static double StepLinear(double value, int direction, double step, double min, double max)
     {
         if (direction == 0) return value;
@@ -86,7 +86,7 @@ public static class VolumeScale
         return Math.Clamp(Math.Round(next, 2), min, max);
     }
 
-    /// <summary>One wheel notch in %: snaps to the step grid (33 % up by 2 → 34 %), returns the new gain in dB.</summary>
+    /// <summary>One wheel notch in %: snaps to the step grid (33 % up by 2 gives 34 %), returns the new gain in dB.</summary>
     public static double StepPercent(double db, int direction, double step)
     {
         if (direction == 0) return db;

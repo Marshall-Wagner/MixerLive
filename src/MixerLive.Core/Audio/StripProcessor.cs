@@ -4,8 +4,8 @@ using MixerLive.Core.Model;
 namespace MixerLive.Core.Audio;
 
 /// <summary>
-/// Per-strip processing: keyboard-click suppressor → gate → compressor → 3-band EQ → mono →
-/// parametric EQ + preamp → (meter) → fader/mute/solo.
+/// Per-strip processing, in this order: keyboard-click suppressor, gate, compressor, 3-band EQ, mono,
+/// parametric EQ + preamp, (meter), fader/mute/solo.
 /// Parameter changes are picked up at block boundaries by comparing against cached values.
 /// </summary>
 public sealed class StripProcessor

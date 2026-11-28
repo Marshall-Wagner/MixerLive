@@ -200,7 +200,7 @@ public sealed class StripViewModel : ViewModelBase, IGainControl
         }
     }
 
-    /// <summary>Called ~30×/s from the UI timer.</summary>
+    /// <summary>Called about 30 times a second from the UI timer.</summary>
     public void Tick(ChannelStatus st)
     {
         Meter.Update(st);

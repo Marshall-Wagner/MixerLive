@@ -8,7 +8,7 @@ using MixerLive.Core.Model;
 namespace MixerLive.App.Dialogs;
 
 /// <summary>
-/// "Theme…": Dark, Dark with a colour (presets or any #RRGGBB), Light, Match Windows. Every change is shown on
+/// "Theme...": Dark, Dark with a colour (presets or any #RRGGBB), Light, Match Windows. Every change is shown on
 /// the open windows at once; Cancel restores the theme the window was opened with. <see cref="ResultMode"/> and
 /// <see cref="ResultColor"/> hold the choice after OK.
 /// </summary>

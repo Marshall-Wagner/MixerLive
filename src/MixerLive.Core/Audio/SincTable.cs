@@ -6,11 +6,11 @@ namespace MixerLive.Core.Audio;
 /// Coefficient table for band-limited (windowed-sinc) interpolation at an arbitrary, slowly
 /// varying ratio. One row per fractional phase; rows are interpolated linearly at run time.
 ///
-/// Design: Kaiser window (β = 10, ≈ 100 dB stop-band), 64 zero crossings per side at unity
+/// Design: Kaiser window (β = 10, about 100 dB stop-band), 64 zero crossings per side at unity
 /// ratio (128 taps). For down-sampling the kernel is stretched so the cut-off sits at 95 % of the
 /// destination Nyquist frequency and the stop-band begins at Nyquist itself, which is what makes
 /// the filter anti-aliasing as well as anti-imaging. Coefficients are stored duplicated
-/// (c0,c0,c1,c1,…) so one SIMD vector multiplies several interleaved stereo frames at once.
+/// (c0,c0,c1,c1,...) so one SIMD vector multiplies several interleaved stereo frames at once.
 /// </summary>
 internal sealed class SincTable
 {

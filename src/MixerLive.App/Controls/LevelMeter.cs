@@ -8,14 +8,14 @@ namespace MixerLive.App.Controls;
 /// <summary>
 /// Two-channel peak meter in the style of OBS Studio's audio mixer: a bar per channel over a dark
 /// green / yellow / red background (yellow from -20 dB, red from -9 dB), the lit part in bright
-/// colours up to the current level, a thin peak-hold line, and the dB scale (0, -6 … -60) on the
+/// colours up to the current level, a thin peak-hold line, and the dB scale (0, -6 ... -60) on the
 /// right. Everything is laid out in whole device pixels so it stays sharp at any scaling.
 /// </summary>
 public sealed class LevelMeter : FrameworkElement
 {
     private const double BarWidth = 6;      // per channel, DIPs
     private const double BarGap = 2;        // between the two bars
-    private const double LabelGap = 4;      // bars → labels
+    private const double LabelGap = 4;      // gap between the bars and the labels
     private const double LabelSize = 8.5;
     private const double PadY = 4;          // keeps the "0" and "-60" labels inside the control
     private const double HoldLine = 2;
@@ -132,7 +132,7 @@ public sealed class LevelMeter : FrameworkElement
         InvalidateVisual();
     }
 
-    /// <summary>"0", "-6" … "-60", rebuilt only when the DPI changes.</summary>
+    /// <summary>"0", "-6" ... "-60", rebuilt only when the DPI changes.</summary>
     private FormattedText[] Labels(double pixelsPerDip)
     {
         if (_labels != null && _labelsPixelsPerDip == pixelsPerDip) return _labels;

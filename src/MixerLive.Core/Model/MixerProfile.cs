@@ -274,7 +274,7 @@ public sealed class MixerProfile
     public List<BusSettings> Buses { get; set; } = new();
 
     /// <summary>
-    /// Engine settings, present only in files written by "Save profile as…". Null in the
+    /// Engine settings, present only in files written by "Save profile as...". Null in the
     /// auto-saved profile and in profiles from older versions.
     /// </summary>
     public EngineSettings? Engine { get; set; }

@@ -15,7 +15,7 @@
 
         <!-- Description -->
         <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource MutedTextBrush}"
-                   Text="A lightweight, high-performance replacement for Voicemeeter Banana built with WASAPI exclusive mode audio engine."
+                   Text="An audio mixer for Windows, laid out like Voicemeeter Banana."
                    HorizontalAlignment="Center" Margin="0,0,0,16"/>
 
         <!-- Divider -->
@@ -24,11 +24,11 @@
         <!-- Features list -->
         <TextBlock Text="Features" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource HeadingBrush}" Margin="0,0,0,8"/>
         <StackPanel Margin="0,0,0,16">
-            <TextBlock TextWrapping="Wrap"><Run FontWeight="SemiBold">WASAPI Exclusive Mode</Run> — No Windows mixer in the path: MixerLive drives the DAC directly at its native rate</TextBlock>
-            <TextBlock TextWrapping="Wrap" Margin="0,4,0,0"><Run FontWeight="SemiBold">Hi-Res Audio Support</Run> — Up to 32-bit / 768 kHz (limited by hardware)</TextBlock>
-            <TextBlock TextWrapping="Wrap" Margin="0,4,0,0"><Run FontWeight="SemiBold">Parametric EQ</Run> — Full parametric equalizer on all buses with real-time preview</TextBlock>
-            <TextBlock TextWrapping="Wrap" Margin="0,4,0,0"><Run FontWeight="SemiBold">Low Latency</Run> — Optimized DSP pipeline with Sinc resampling and adaptive buffering</TextBlock>
-            <TextBlock TextWrapping="Wrap" Margin="0,4,0,0"><Run FontWeight="SemiBold">Voicemeeter Banana Replacement</Run> — Import Voicemeeter XML profiles for quick migration</TextBlock>
+            <TextBlock TextWrapping="Wrap">Exclusive mode for USB DACs, up to 32-bit 768 kHz, with no Windows mixer in between</TextBlock>
+            <TextBlock TextWrapping="Wrap" Margin="0,4,0,0">Parametric EQ on every output and on microphones; loads EQ presets saved as .txt files</TextBlock>
+            <TextBlock TextWrapping="Wrap" Margin="0,4,0,0">KEYS, a keyboard-click suppressor for microphones</TextBlock>
+            <TextBlock TextWrapping="Wrap" Margin="0,4,0,0">Imports your Voicemeeter Banana settings</TextBlock>
+            <TextBlock TextWrapping="Wrap" Margin="0,4,0,0">Dark, light and colored themes</TextBlock>
         </StackPanel>
 
         <!-- Divider -->
@@ -38,7 +38,7 @@
         <TextBlock Text="Credits" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource HeadingBrush}" Margin="0,0,0,8"/>
         <StackPanel>
             <TextBlock TextWrapping="Wrap"><Run FontWeight="SemiBold">Developer</Run><LineBreak/>Marshall Wagner</TextBlock>
-            <TextBlock TextWrapping="Wrap" Margin="0,6,0,0"><Run FontWeight="SemiBold">License</Run><LineBreak/>MIT License — Free and open source software.</TextBlock>
+            <TextBlock TextWrapping="Wrap" Margin="0,6,0,0"><Run FontWeight="SemiBold">License</Run><LineBreak/>MIT License (free and open source)</TextBlock>
         </StackPanel>
 
         <!-- Divider -->

@@ -96,7 +96,7 @@ public class ResamplerTests
     [Fact]
     public void Best_rejects_images_when_upsampling_4x()
     {
-        // 48 kHz → 192 kHz, 10 kHz tone. Images sit at 48k ± 10k and 96k ± 10k.
+        // 48 kHz to 192 kHz, 10 kHz tone. Images sit at 48k ± 10k and 96k ± 10k.
         const double fsOut = 192000;
         var best = Run(ResampleQuality.Best, 0.25, 48000, 10000, 80000);
         var fast = Run(ResampleQuality.Fast, 0.25, 48000, 10000, 80000);
@@ -121,7 +121,7 @@ public class ResamplerTests
     [Fact]
     public void Best_suppresses_aliases_when_downsampling_4x()
     {
-        // 192 kHz → 48 kHz. A 60 kHz tone lies above the new Nyquist (24 kHz) and would alias to 12 kHz.
+        // 192 kHz to 48 kHz. A 60 kHz tone lies above the new Nyquist (24 kHz) and would alias to 12 kHz.
         var best = Run(ResampleQuality.Best, 4.0, 192000, 60000, 60000);
         var fast = Run(ResampleQuality.Fast, 4.0, 192000, 60000, 60000);
         double aliasBest = Db(Amplitude(best, 32768, 12000, 48000), 0.5);

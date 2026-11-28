@@ -4,7 +4,7 @@ MixerLive includes or is built on the following software. Each keeps its own lic
 
 ## NAudio (NAudio.Core, NAudio.Wasapi 2.2.1)
 
-<https://github.com/naudio/NAudio> · MIT License · Copyright (c) 2023 Mark Heath
+<https://github.com/naudio/NAudio>, MIT License, Copyright (c) 2023 Mark Heath
 
 ```
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
@@ -26,7 +26,7 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 ## .NET runtime, WPF and Windows Forms
 
 The release `MixerLive.exe` is self-contained: it carries the .NET 10 runtime, WPF and Windows Forms.
-MIT License · Copyright (c) .NET Foundation and Contributors.
+MIT License, Copyright (c) .NET Foundation and Contributors.
 
 * <https://github.com/dotnet/runtime/blob/main/LICENSE.TXT> (third-party components:
   <https://github.com/dotnet/runtime/blob/main/THIRD-PARTY-NOTICES.TXT>)

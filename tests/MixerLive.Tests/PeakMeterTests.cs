@@ -35,7 +35,7 @@ public class PeakMeterTests
         Assert.Equal("-6.0", PeakMeter.Format(m.Peak));
 
         for (int i = 0; i < PeakMeter.HoldUpdates; i++) m.Update(0, 0);
-        Assert.Equal(-6.02, m.HoldL, 2);   // still held after 60 silent updates (≈ 2 s)
+        Assert.Equal(-6.02, m.HoldL, 2);   // still held after 60 silent updates (about 2 s)
 
         m.Update(0, 0);
         Assert.Equal(PeakMeter.FloorDb, m.HoldL);

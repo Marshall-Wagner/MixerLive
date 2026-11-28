@@ -19,7 +19,7 @@ public partial class BusEqWindow : Window
             ImportActiveButton.IsEnabled = active != null;
             ImportActiveButton.ToolTip = active != null
                 ? $"Imports {active} (with its Include files)"
-                : "Equalizer APO is not installed on this PC. You don't need it: load your EQ with \"Import EQ file (.txt)…\".";
+                : "Equalizer APO is not installed on this PC. You don't need it: load your EQ with \"Import EQ file (.txt)...\".";
         };
     }
 

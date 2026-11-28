@@ -9,7 +9,7 @@ namespace MixerLive.Core.Startup;
 /// Registers MixerLive as a Task Scheduler logon task for the current user.
 ///
 /// Why not the Run registry key or the Startup folder? Windows 11 silently disables those
-/// through Settings → Apps → Startup (a common reason Voicemeeter's own startup shortcut stops
+/// through Settings > Apps > Startup (a common reason Voicemeeter's own startup shortcut stops
 /// working after an update). A logon task is not subject to that switch, can be delayed a few
 /// seconds so audio devices are enumerated first, runs at normal priority and has no time limit.
 /// </summary>

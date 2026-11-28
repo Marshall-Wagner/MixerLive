@@ -24,7 +24,7 @@ public static class AudioErrors
         string? text = hr switch
         {
             DeviceInUse => "the device is in use by another program in exclusive mode (close Voicemeeter, or turn off 'Allow applications to take exclusive control' in the device's Windows properties)",
-            ExclusiveModeNotAllowed => "exclusive mode is disabled for this device in Windows (Sound settings → device → Advanced → 'Allow applications to take exclusive control')",
+            ExclusiveModeNotAllowed => "exclusive mode is disabled for this device in Windows (Sound settings > device > Advanced > 'Allow applications to take exclusive control')",
             ResourcesInvalidated => "another program took the device in exclusive mode",
             DeviceInvalidated => "the device was removed or its settings changed",
             UnsupportedFormat => "the device does not support the requested format",
@@ -32,7 +32,7 @@ public static class AudioErrors
             ServiceNotRunning => "the Windows Audio service is not running",
             CpuUsageExceeded => "the audio CPU-usage limit was exceeded",
             InvalidDevicePeriod => "the driver rejected the requested buffer period",
-            AccessDenied => "access denied – check Settings → Privacy & security → Microphone → 'Let desktop apps access your microphone'",
+            AccessDenied => "access denied: check Settings > Privacy & security > Microphone > 'Let desktop apps access your microphone'",
             _ => null
         };
         return text != null ? $"{text} (0x{hr:X8})" : ex.Message;

@@ -22,7 +22,7 @@ public sealed class MeterViewModel : ViewModelBase
     /// <summary>The held peak is at or over 0 dBFS (the readout turns red).</summary>
     public bool IsClipping { get => _isClipping; private set => Set(ref _isClipping, value); }
 
-    /// <summary>Called ~30×/s with the engine's peaks; resets them for the next interval.</summary>
+    /// <summary>Called about 30 times a second with the engine's peaks; resets them for the next interval.</summary>
     public void Update(ChannelStatus st)
     {
         float pl = st.PeakL;
