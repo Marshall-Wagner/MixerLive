@@ -5,7 +5,7 @@
         Title="{Binding Title, StringFormat='EQ – {0}'}"
         Width="780" Height="680" MinWidth="680" MinHeight="460"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
-        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}" FontFamily="Segoe UI" FontSize="12">
+        Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}" FontFamily="Segoe UI" FontSize="12">
 
     <Window.Resources>
         <DataTemplate x:Key="CellTemplate" DataType="{x:Type vm:EqCellViewModel}">
@@ -20,7 +20,7 @@
                     <ColumnDefinition Width="50"/>
                     <ColumnDefinition Width="28"/>
                 </Grid.ColumnDefinitions>
-                <TextBlock Text="{Binding Number}" VerticalAlignment="Center" Foreground="{StaticResource MutedTextBrush}"/>
+                <TextBlock Text="{Binding Number}" VerticalAlignment="Center" Foreground="{DynamicResource MutedTextBrush}"/>
                 <CheckBox Grid.Column="1" IsChecked="{Binding On}" VerticalAlignment="Center" ToolTip="Cell on/off"/>
                 <ComboBox Grid.Column="2" ItemsSource="{Binding Types}" SelectedIndex="{Binding Type}" Margin="0,0,6,0"/>
                 <TextBox Grid.Column="3" Text="{Binding Freq, StringFormat={}{0:0}, UpdateSourceTrigger=LostFocus}" Margin="0,0,6,0" ToolTip="Frequency (Hz)" HorizontalContentAlignment="Right"/>
@@ -81,7 +81,7 @@
         </WrapPanel>
 
         <!-- Mono strips: only the left cells act -->
-        <TextBlock DockPanel.Dock="Top" Text="{Binding MonoNote}" TextWrapping="Wrap" FontSize="11" Foreground="{StaticResource WarnBrush}" Margin="0,0,0,8">
+        <TextBlock DockPanel.Dock="Top" Text="{Binding MonoNote}" TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource WarnBrush}" Margin="0,0,0,8">
             <TextBlock.Style>
                 <Style TargetType="TextBlock">
                     <Style.Triggers>
@@ -96,7 +96,7 @@
         <!-- Bottom: info + close -->
         <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
             <Button DockPanel.Dock="Right" Content="Close" Click="Close_Click" MinWidth="90" IsCancel="True" VerticalAlignment="Bottom"/>
-            <TextBlock Text="{Binding EqInfo}" TextWrapping="Wrap" Foreground="{StaticResource OkBrush}" FontSize="11" Margin="0,0,12,0" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding EqInfo}" TextWrapping="Wrap" Foreground="{DynamicResource OkBrush}" FontSize="11" Margin="0,0,12,0" VerticalAlignment="Center"/>
         </DockPanel>
 
         <ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -115,7 +115,7 @@
                 <ContentControl ContentTemplate="{StaticResource HeaderTemplate}" Content="{Binding}"/>
                 <ItemsControl ItemsSource="{Binding EqRight}" ItemTemplate="{StaticResource CellTemplate}"/>
 
-                <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" Foreground="{StaticResource MutedTextBrush}" FontSize="11"
+                <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" Foreground="{DynamicResource MutedTextBrush}" FontSize="11"
                            Text="Cell types follow Voicemeeter's numbering (Peak, Low-pass, Band-pass, High-pass, Notch, Low shelf, High shelf). Imported files map PK/LSC/HSC/LP/HP/NO/BP onto them; a peak cell at 0 dB costs nothing. Up to 32 cells per channel."/>
             </StackPanel>
         </ScrollViewer>

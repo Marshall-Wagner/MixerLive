@@ -4,7 +4,7 @@
         Title="Import Voicemeeter settings"
         Width="760" Height="600" MinWidth="560" MinHeight="400"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
-        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}" FontFamily="Segoe UI" FontSize="12">
+        Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}" FontFamily="Segoe UI" FontSize="12">
     <DockPanel Margin="12">
         <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,8">
             <Run Text="This is what will be imported from "/><Run x:Name="PathRun" FontWeight="SemiBold"/><Run Text=". Your current MixerLive profile will be replaced (you can re-import or load another profile at any time)."/>

@@ -26,6 +26,7 @@ public partial class AudioSettingsWindow : Window
     public AudioSettingsWindow(AudioEngine engine, EngineSettings current)
     {
         InitializeComponent();
+        Themes.ThemeManager.Attach(this);   // title bar follows the theme
         _engine = engine;
 
         var rates = EngineSettings.StandardRates.ToList();

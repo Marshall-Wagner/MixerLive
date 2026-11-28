@@ -4,27 +4,27 @@
         Title="About MixerLive"
         Width="480" SizeToContent="Height" ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
-        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}" FontFamily="Segoe UI" FontSize="12">
+        Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}" FontFamily="Segoe UI" FontSize="12">
 
     <StackPanel Margin="24,20,24,20">
         <!-- App name and version -->
-        <TextBlock x:Name="AppTitle" Text="MixerLive" FontWeight="Bold" FontSize="18" Foreground="{StaticResource AccentBrush}"
+        <TextBlock x:Name="AppTitle" Text="MixerLive" FontWeight="Bold" FontSize="18" Foreground="{DynamicResource HeadingBrush}"
                    HorizontalAlignment="Center" Margin="0,0,0,4"/>
         <TextBlock x:Name="VersionText" Text="" FontWeight="SemiBold" FontSize="13"
                    HorizontalAlignment="Center" Margin="0,0,0,12"/>
 
         <!-- Description -->
-        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedTextBrush}"
+        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource MutedTextBrush}"
                    Text="A lightweight, high-performance replacement for Voicemeeter Banana built with WASAPI exclusive mode audio engine."
                    HorizontalAlignment="Center" Margin="0,0,0,16"/>
 
         <!-- Divider -->
-        <Border BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,0,0" Margin="0,0,0,12"/>
+        <Border BorderBrush="{DynamicResource PanelBorderBrush}" BorderThickness="0,1,0,0" Margin="0,0,0,12"/>
 
         <!-- Features list -->
-        <TextBlock Text="Features" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource AccentBrush}" Margin="0,0,0,8"/>
+        <TextBlock Text="Features" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource HeadingBrush}" Margin="0,0,0,8"/>
         <StackPanel Margin="0,0,0,16">
-            <TextBlock TextWrapping="Wrap"><Run FontWeight="SemiBold">WASAPI Exclusive Mode</Run> — Bypasses Windows shared-mode resampling for true bit-perfect audio</TextBlock>
+            <TextBlock TextWrapping="Wrap"><Run FontWeight="SemiBold">WASAPI Exclusive Mode</Run> — No Windows mixer in the path: MixerLive drives the DAC directly at its native rate</TextBlock>
             <TextBlock TextWrapping="Wrap" Margin="0,4,0,0"><Run FontWeight="SemiBold">Hi-Res Audio Support</Run> — Up to 32-bit / 768 kHz (limited by hardware)</TextBlock>
             <TextBlock TextWrapping="Wrap" Margin="0,4,0,0"><Run FontWeight="SemiBold">Parametric EQ</Run> — Full parametric equalizer on all buses with real-time preview</TextBlock>
             <TextBlock TextWrapping="Wrap" Margin="0,4,0,0"><Run FontWeight="SemiBold">Low Latency</Run> — Optimized DSP pipeline with Sinc resampling and adaptive buffering</TextBlock>
@@ -32,17 +32,17 @@
         </StackPanel>
 
         <!-- Divider -->
-        <Border BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,0,0" Margin="0,0,0,12"/>
+        <Border BorderBrush="{DynamicResource PanelBorderBrush}" BorderThickness="0,1,0,0" Margin="0,0,0,12"/>
 
         <!-- Credits -->
-        <TextBlock Text="Credits" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource AccentBrush}" Margin="0,0,0,8"/>
+        <TextBlock Text="Credits" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource HeadingBrush}" Margin="0,0,0,8"/>
         <StackPanel>
             <TextBlock TextWrapping="Wrap"><Run FontWeight="SemiBold">Developer</Run><LineBreak/>Marshall Wagner</TextBlock>
             <TextBlock TextWrapping="Wrap" Margin="0,6,0,0"><Run FontWeight="SemiBold">License</Run><LineBreak/>MIT License — Free and open source software.</TextBlock>
         </StackPanel>
 
         <!-- Divider -->
-        <Border BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,0,0" Margin="0,12,0,0"/>
+        <Border BorderBrush="{DynamicResource PanelBorderBrush}" BorderThickness="0,1,0,0" Margin="0,12,0,0"/>
 
         <!-- OK button -->
         <Button Content="OK" HorizontalAlignment="Right" MinWidth="80" Margin="0,12,0,0" Padding="16,4"

@@ -6,6 +6,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
 using MixerLive.App.Dialogs;
+using MixerLive.App.Themes;
 using MixerLive.Core.Audio;
 using MixerLive.Core.Compat;
 using MixerLive.Core.Import;
@@ -43,6 +44,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     public ICommand OpenLogsCommand { get; }
     public ICommand OpenAudioSettingsCommand { get; }
     public ICommand AboutCommand { get; }
+    public ICommand OpenThemeCommand { get; }
     public ICommand CloseVoicemeeterCommand { get; }
     public ICommand ExitCommand { get; }
 
@@ -63,6 +65,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         OpenLogsCommand = new RelayCommand(OpenLogs);
         OpenAudioSettingsCommand = new RelayCommand(OpenAudioSettings);
         AboutCommand = new RelayCommand(OpenAbout);
+        OpenThemeCommand = new RelayCommand(OpenTheme);
         CloseVoicemeeterCommand = new RelayCommand(CloseVoicemeeter);
         ExitCommand = new RelayCommand(RequestExit);
 
@@ -172,6 +175,17 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
             ProfileStore.SaveSettings(Settings);
             OnPropertyChanged();
         }
+    }
+
+    /// <summary>Applies and saves the window theme. Not affected by Lock: it never touches the audio.</summary>
+    public void SetTheme(AppTheme mode, string color)
+    {
+        Settings.Theme = mode;
+        Settings.ThemeColor = color;
+        Settings.NormalizeTheme();
+        ProfileStore.SaveSettings(Settings);
+        ThemeManager.Apply(Settings.Theme, Settings.ThemeColor);
+        Log.Info($"Theme set to {Settings.Theme}{(Settings.Theme == AppTheme.Color ? " " + Settings.ThemeColor : "")}");
     }
 
     public bool CloseToTray
@@ -421,6 +435,13 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     {
         var wnd = new AudioSettingsWindow(Engine, EngineSettings.From(Settings)) { Owner = Application.Current.MainWindow };
         if (wnd.ShowDialog() == true && wnd.Result != null) ApplyEngineSettings(wnd.Result, "from the Audio settings window");
+    }
+
+    /// <summary>Theme…: pick the look; previews live, saved on OK.</summary>
+    private void OpenTheme()
+    {
+        var wnd = new ThemeWindow(Settings.Theme, Settings.ThemeColor) { Owner = Application.Current.MainWindow };
+        if (wnd.ShowDialog() == true) SetTheme(wnd.ResultMode, wnd.ResultColor);
     }
 
     /// <summary>About: shows version info and credits.</summary>

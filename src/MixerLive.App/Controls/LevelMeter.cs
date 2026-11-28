@@ -38,11 +38,23 @@ public sealed class LevelMeter : FrameworkElement
         Solid(0xF2, 0xE2, 0x4C),
         Solid(0xFF, 0x4C, 0x4C)
     ];
-    private static readonly Brush LabelBrush = Solid(0xB4, 0xB9, 0xC2);
+    /// <summary>Colour of the dB numbers; follows the theme's MeterLabelBrush. The bar colours never change.</summary>
+    public static readonly DependencyProperty LabelBrushProperty = DependencyProperty.Register(
+        nameof(LabelBrush), typeof(Brush), typeof(LevelMeter),
+        new FrameworkPropertyMetadata(Brushes.Gray, FrameworkPropertyMetadataOptions.AffectsRender,
+            (d, _) => ((LevelMeter)d)._labels = null));
+
     private static readonly Typeface LabelFace = new("Segoe UI");
 
     private FormattedText[]? _labels;
     private double _labelsPixelsPerDip;
+
+    public LevelMeter()
+    {
+        SetResourceReference(LabelBrushProperty, "MeterLabelBrush");
+    }
+
+    public Brush LabelBrush { get => (Brush)GetValue(LabelBrushProperty); set => SetValue(LabelBrushProperty, value); }
 
     /// <summary>Current left level in dBFS (<see cref="PeakMeter.FloorDb"/> = silence).</summary>
     public double LeftDb { get => (double)GetValue(LeftDbProperty); set => SetValue(LeftDbProperty, value); }

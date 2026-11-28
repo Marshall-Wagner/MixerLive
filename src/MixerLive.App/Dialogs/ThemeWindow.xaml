@@ -1,0 +1,81 @@
+<Window x:Class="MixerLive.App.Dialogs.ThemeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Theme"
+        Width="470" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}" FontFamily="Segoe UI" FontSize="12">
+    <Window.Resources>
+        <Style x:Key="Box" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource PanelBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource FrameBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="12,10"/>
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="22,1,0,8"/>
+        </Style>
+        <!-- A color square: keeps its color on hover (the normal button style would repaint it). -->
+        <Style x:Key="Swatch" TargetType="Button">
+            <Setter Property="Width" Value="34"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="Margin" Value="0,0,6,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource PanelBorderBrush}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4"/>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <StackPanel Margin="16,14,16,14">
+        <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,10"
+                   Text="Changes show on the mixer right away. Cancel puts the old look back. The meters keep their colors in every theme."/>
+
+        <Border Style="{StaticResource Box}">
+            <StackPanel>
+                <RadioButton x:Name="DarkOption" GroupName="Theme" Content="Dark" FontWeight="SemiBold" Checked="Option_Checked"/>
+                <TextBlock Style="{StaticResource Hint}" Text="The original look: dark grey with yellow highlights."/>
+
+                <RadioButton x:Name="ColorOption" GroupName="Theme" Content="Dark with a color" FontWeight="SemiBold" Checked="Option_Checked"/>
+                <TextBlock Style="{StaticResource Hint}"
+                           Text="Near-black. Edges, faders and headings take the color you pick. With a red, buttons that are on light up white so they never look like MUTE."/>
+                <WrapPanel x:Name="Swatches" Margin="22,0,0,0"/>
+                <StackPanel Orientation="Horizontal" Margin="22,2,0,8">
+                    <TextBlock Text="Color code" Style="{StaticResource SmallLabel}" FontSize="11" Margin="0,0,8,0"/>
+                    <TextBox x:Name="HexBox" Width="82" FontFamily="Consolas" KeyDown="HexBox_KeyDown" LostFocus="HexBox_LostFocus"
+                             ToolTip="Any color as #RRGGBB, for example #6E3CBC. Press Enter to try it."/>
+                    <TextBlock x:Name="HexHint" Style="{StaticResource SmallLabel}" FontSize="11" Margin="8,0,0,0"
+                               Text="e.g. #6E3CBC, then Enter"/>
+                </StackPanel>
+
+                <RadioButton x:Name="LightOption" GroupName="Theme" Content="Light" FontWeight="SemiBold" Checked="Option_Checked"/>
+                <TextBlock Style="{StaticResource Hint}" Text="Light grey and white, for bright rooms."/>
+
+                <RadioButton x:Name="SystemOption" GroupName="Theme" Content="Match Windows" FontWeight="SemiBold" Checked="Option_Checked"/>
+                <TextBlock Style="{StaticResource Hint}" Margin="22,1,0,0"
+                           Text="Dark or Light, following Settings → Personalization → Colors → Choose your mode."/>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Content="Cancel" IsCancel="True" MinWidth="90" Margin="0,0,8,0"/>
+            <Button Content="OK" Click="Ok_Click" MinWidth="90" Style="{StaticResource AccentButton}" IsDefault="True"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

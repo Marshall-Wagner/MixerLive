@@ -24,7 +24,11 @@ public sealed class FaderScale : FrameworkElement
         nameof(Step), typeof(double), typeof(FaderScale),
         new FrameworkPropertyMetadata(12.0, FrameworkPropertyMetadataOptions.AffectsRender));
 
-    private static readonly Brush LabelBrush = Freeze(new SolidColorBrush(Color.FromRgb(0x90, 0x96, 0xA0)));
+    /// <summary>Colour of the numbers; follows the theme's ScaleLabelBrush.</summary>
+    public static readonly DependencyProperty LabelBrushProperty = DependencyProperty.Register(
+        nameof(LabelBrush), typeof(Brush), typeof(FaderScale),
+        new FrameworkPropertyMetadata(Brushes.Gray, FrameworkPropertyMetadataOptions.AffectsRender));
+
     private static readonly Typeface LabelFace = new("Segoe UI");
 
     private bool _retryQueued;
@@ -32,7 +36,10 @@ public sealed class FaderScale : FrameworkElement
     public FaderScale()
     {
         IsHitTestVisible = false;
+        SetResourceReference(LabelBrushProperty, "ScaleLabelBrush");
     }
+
+    public Brush LabelBrush { get => (Brush)GetValue(LabelBrushProperty); set => SetValue(LabelBrushProperty, value); }
 
     /// <summary>The slider to label.</summary>
     public Slider? Target { get => (Slider?)GetValue(TargetProperty); set => SetValue(TargetProperty, value); }
@@ -112,11 +119,5 @@ public sealed class FaderScale : FrameworkElement
             _retryQueued = false;
             InvalidateVisual();
         }));
-    }
-
-    private static Brush Freeze(Brush b)
-    {
-        b.Freeze();
-        return b;
     }
 }

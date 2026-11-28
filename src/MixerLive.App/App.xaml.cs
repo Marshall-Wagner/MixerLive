@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Threading;
 using MixerLive.App.Dialogs;
+using MixerLive.App.Themes;
 using MixerLive.App.Tray;
 using MixerLive.App.ViewModels;
 using MixerLive.Core.Audio;
@@ -38,6 +39,10 @@ public partial class App : Application
         public string? SnapshotPath;
         public bool Lock;
         public bool OpenAudioSettings;
+        public bool OpenTheme;
+        public double? WindowHeight;
+        public (AppTheme Mode, string? Color)? Theme;
+        public (AppTheme Mode, string? Color)? SwitchTheme;
     }
 
     protected override void OnStartup(StartupEventArgs e)
@@ -84,7 +89,9 @@ public partial class App : Application
         }
 
         Settings = ProfileStore.LoadSettings();
+        Settings.NormalizeTheme();        // the 0.2 test builds' DarkBlue/DarkRed become the colour theme
         ApplyOverrides(Settings, args);   // session-only unless changed in the UI
+        ThemeManager.Apply(Settings.Theme, Settings.ThemeColor);   // before any window exists, so none starts in the wrong colours
         var profile = LoadInitialProfile(args, out string? importMessage);
 
         _devices = new DeviceService();
@@ -99,7 +106,8 @@ public partial class App : Application
 
         if (snapshot)
         {
-            RunSnapshot(window, engine, args.SnapshotPath!, args.OpenAudioSettings);
+            if (args.WindowHeight is double height) window.Height = height;
+            RunSnapshot(window, engine, args.SnapshotPath!, args.OpenAudioSettings, args.OpenTheme, args.SwitchTheme);
             return;
         }
 
@@ -125,7 +133,8 @@ public partial class App : Application
     /// --snapshot: shows the window far off-screen (never on the user's desktop), runs the engine
     /// for a few seconds so statuses and meters are live, renders the window to a PNG and exits.
     /// </summary>
-    private void RunSnapshot(MainWindow window, AudioEngine engine, string path, bool withAudioSettings)
+    private void RunSnapshot(MainWindow window, AudioEngine engine, string path, bool withAudioSettings, bool withTheme,
+                             (AppTheme Mode, string? Color)? switchTheme)
     {
         ShowOffScreen(window);
         engine.Start();
@@ -144,6 +153,28 @@ public partial class App : Application
                     ShowOffScreen(adv);
                     RenderWindow(adv, Path.ChangeExtension(path, ".audio-settings.png"));
                     adv.Close();
+                }
+                if (withTheme)
+                {
+                    var themeWindow = new ThemeWindow(Settings.Theme, Settings.ThemeColor) { Owner = window };
+                    ShowOffScreen(themeWindow);
+                    RenderWindow(themeWindow, Path.ChangeExtension(path, ".theme.png"));
+                    themeWindow.Close();   // not OK'd: puts the theme back, which is the same one
+                }
+                if (switchTheme is { } next)
+                {
+                    // Change the theme on the open window the way the Theme window's OK does, then render it again.
+                    _vm!.SetTheme(next.Mode, next.Color ?? Settings.ThemeColor);
+                    var settle = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+                    settle.Tick += (_, _) =>
+                    {
+                        settle.Stop();
+                        try { RenderWindow(window, Path.ChangeExtension(path, ".switched.png")); }
+                        catch (Exception ex) { Log.Error("Snapshot failed", ex); }
+                        ExitApplication();
+                    };
+                    settle.Start();
+                    return;
                 }
             }
             catch (Exception ex)
@@ -242,6 +273,7 @@ public partial class App : Application
         try { _vm?.SaveNow(); } catch (Exception ex) { Log.Error("Save on exit failed", ex); }
         try { _vm?.Dispose(); } catch (Exception ex) { Log.Error("Engine shutdown failed", ex); }
         try { _tray?.Dispose(); } catch { /* ignore */ }
+        try { ThemeManager.Shutdown(); } catch { /* ignore */ }
         try { _devices?.Dispose(); } catch { /* ignore */ }
         try { MainWindow?.Close(); } catch { /* ignore */ }
         Shutdown();
@@ -323,6 +355,31 @@ public partial class App : Application
                 case "--lock":
                     r.Lock = true;
                     break;
+                case "--theme": // dark | light | system | a preset (blue, red, purple…) | #RRGGBB, for this session (saved only if changed in the UI)
+                    if (i + 1 < args.Length && TryParseTheme(args[i + 1], out var theme))
+                    {
+                        r.Theme = theme;
+                        i++;
+                    }
+                    break;
+                case "--switch-theme": // debug: with --snapshot, switch to this theme after rendering and render <file>.switched.png
+                    if (i + 1 < args.Length && TryParseTheme(args[i + 1], out var next))
+                    {
+                        r.SwitchTheme = next;
+                        i++;
+                    }
+                    break;
+                case "--open-theme": // debug: with --snapshot, also render the Theme window to <file>.theme.png
+                    r.OpenTheme = true;
+                    break;
+                case "--window-height": // debug: with --snapshot, render the main window at this height (to see scroll bars)
+                    if (i + 1 < args.Length && double.TryParse(args[i + 1], System.Globalization.NumberStyles.Float,
+                            System.Globalization.CultureInfo.InvariantCulture, out double wh) && wh >= 300)
+                    {
+                        r.WindowHeight = wh;
+                        i++;
+                    }
+                    break;
                 case "--snapshot": // debug: render the window off-screen to a PNG and exit (implies --test-instance)
                     if (i + 1 < args.Length)
                     {
@@ -357,6 +414,32 @@ public partial class App : Application
             settings.Advanced.BlockMs = block;
         }
         if (args.Lock) settings.Locked = true;
+        if (args.Theme is { } theme)
+        {
+            settings.Theme = theme.Mode;
+            if (theme.Color != null) settings.ThemeColor = theme.Color;
+        }
+    }
+
+    /// <summary>"dark", "light", "system", a preset name ("purple") or "#RRGGBB" (the colour theme).</summary>
+    private static bool TryParseTheme(string text, out (AppTheme Mode, string? Color) theme)
+    {
+        theme = default;
+        if (text.StartsWith('#'))
+        {
+            if (!ThemePalette.TryNormalize(text, out string hex)) return false;
+            theme = (AppTheme.Color, hex);
+            return true;
+        }
+        var preset = ThemePalette.Presets.FirstOrDefault(p => p.Name.Equals(text, StringComparison.OrdinalIgnoreCase));
+        if (preset != null)
+        {
+            theme = (AppTheme.Color, preset.Hex);
+            return true;
+        }
+        if (!Enum.TryParse<AppTheme>(text, ignoreCase: true, out var mode) || !Enum.IsDefined(mode)) return false;
+        theme = (mode, null);
+        return true;
     }
 
     private static MixerProfile LoadInitialProfile(StartupArgs args, out string? message)

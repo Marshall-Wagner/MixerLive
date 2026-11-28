@@ -4,9 +4,9 @@
         xmlns:vm="clr-namespace:MixerLive.App.ViewModels"
         xmlns:ctrl="clr-namespace:MixerLive.App.Controls"
         Title="MixerLive"
-        Width="1180" Height="940" MinWidth="980" MinHeight="660"
+        Width="1180" Height="970" MinWidth="980" MinHeight="660"
         WindowStartupLocation="CenterScreen"
-        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}"
+        Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
         FontFamily="Segoe UI" FontSize="12" UseLayoutRounding="True">
 
     <Window.Resources>
@@ -14,27 +14,28 @@
             <Setter Property="FontSize" Value="10"/>
             <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
-            <Setter Property="MaxHeight" Value="28"/>
+            <!-- Always two lines tall, even for a one-line status, so the buttons, faders and meters of every
+                 panel line up across the row whatever each device's status says. -->
+            <Setter Property="Height" Value="28"/>
             <Setter Property="Margin" Value="0,3,0,4"/>
-            <Setter Property="Foreground" Value="{StaticResource MutedTextBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
             <Style.Triggers>
                 <DataTrigger Binding="{Binding StatusKind}" Value="Ok">
-                    <Setter Property="Foreground" Value="{StaticResource OkBrush}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource OkBrush}"/>
                 </DataTrigger>
                 <DataTrigger Binding="{Binding StatusKind}" Value="Waiting">
-                    <Setter Property="Foreground" Value="{StaticResource WarnBrush}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource WarnBrush}"/>
                 </DataTrigger>
                 <DataTrigger Binding="{Binding StatusKind}" Value="Error">
-                    <Setter Property="Foreground" Value="{StaticResource DangerBrush}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource DangerTextBrush}"/>
                 </DataTrigger>
             </Style.Triggers>
         </Style>
 
         <!-- ================= OBS-STYLE VERTICAL SLIDER ================= -->
         <!-- Thin track, blue from the bottom up to the handle, grey above, classic flat white handle.
-             The whole 20 px width is clickable; PART_Track stays so FaderScale can line its numbers up. -->
-        <SolidColorBrush x:Key="FaderFillBrush" Color="#3E7BD6"/>
-        <SolidColorBrush x:Key="FaderTrackBrush" Color="#4A4E57"/>
+             The whole 20 px width is clickable; PART_Track stays so FaderScale can line its numbers up.
+             Fill and track colours come from the theme (FaderFillBrush, FaderTrackBrush); the white handle is the same in both. -->
 
         <Style x:Key="FaderTrackButton" TargetType="RepeatButton">
             <Setter Property="OverridesDefaultStyle" Value="True"/>
@@ -79,10 +80,10 @@
             <Grid Width="20" Background="Transparent" SnapsToDevicePixels="True">
                 <Track x:Name="PART_Track" Orientation="Vertical">
                     <Track.DecreaseRepeatButton>
-                        <RepeatButton Style="{StaticResource FaderTrackButton}" Background="{StaticResource FaderFillBrush}" Command="Slider.DecreaseLarge"/>
+                        <RepeatButton Style="{StaticResource FaderTrackButton}" Background="{DynamicResource FaderFillBrush}" Command="Slider.DecreaseLarge"/>
                     </Track.DecreaseRepeatButton>
                     <Track.IncreaseRepeatButton>
-                        <RepeatButton Style="{StaticResource FaderTrackButton}" Background="{StaticResource FaderTrackBrush}" Command="Slider.IncreaseLarge"/>
+                        <RepeatButton Style="{StaticResource FaderTrackButton}" Background="{DynamicResource FaderTrackBrush}" Command="Slider.IncreaseLarge"/>
                     </Track.IncreaseRepeatButton>
                     <Track.Thumb>
                         <Thumb Style="{StaticResource FaderThumb}"/>
@@ -123,10 +124,10 @@
                 <TextBlock Text="{Binding PeakText}" HorizontalAlignment="Center" FontFamily="Consolas" FontSize="10" Height="12">
                     <TextBlock.Style>
                         <Style TargetType="TextBlock">
-                            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding IsClipping}" Value="True">
-                                    <Setter Property="Foreground" Value="{StaticResource DangerBrush}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource DangerTextBrush}"/>
                                     <Setter Property="FontWeight" Value="Bold"/>
                                 </DataTrigger>
                             </Style.Triggers>
@@ -163,7 +164,7 @@
                         <ToggleButton Content="SOLO" IsChecked="{Binding Solo}" Margin="1"/>
                         <ToggleButton Content="EXCL" IsChecked="{Binding Exclusive}" Margin="1" Visibility="{Binding IsHardware, Converter={StaticResource BoolToVis}}"
                                       ToolTip="Exclusive mode: MixerLive owns this device and reads its native format with the smallest driver buffer. Bypasses Windows mixing and system-wide effects such as Equalizer APO on this device; load your EQ .txt file into this channel's EQ instead."/>
-                        <ToggleButton Content="MUTE" IsChecked="{Binding Mute}" Margin="1" Tag="{StaticResource DangerBrush}"/>
+                        <ToggleButton Content="MUTE" IsChecked="{Binding Mute}" Margin="1" Tag="{DynamicResource DangerBrush}"/>
                     </UniformGrid>
 
                     <!-- Strip effects: 3-band EQ on virtual strips, gate/comp on hardware strips -->
@@ -225,7 +226,7 @@
                             <!-- Parametric EQ (same editor as the buses) and the keyboard-click suppressor -->
                             <UniformGrid Rows="1" Margin="0,2,0,0">
                                 <ToggleButton Content="EQ" IsChecked="{Binding Eq.EqOn}" Margin="0,0,2,0"
-                                              ToolTip="Parametric EQ on this input on/off (yellow = on). Edit it with EQ…"/>
+                                              ToolTip="Parametric EQ on this input on/off (lit = on). Edit it with EQ…"/>
                                 <Button Content="EQ…" Command="{Binding OpenEqCommand}" Margin="2,0"
                                         ToolTip="Edit this input's parametric EQ: up to 32 cells per channel, or load any parametric EQ .txt file (PEQdB, AutoEq, REW, Equalizer APO). With MONO on, the LEFT cells shape the whole signal."/>
                                 <ToggleButton Content="KEYS" IsChecked="{Binding Keys}" Margin="2,0,0,0"
@@ -264,7 +265,7 @@
                                      ToolTip="Volume in % of perceived loudness: 100 % = 0 dB, 50 % = half as loud (-10 dB), 25 % = -20 dB, 0 % = off. Above 100 % boosts, up to 230 % (+12 dB). Type a value and press Enter. Mouse wheel or ↑/↓: ±2 % (Ctrl: ±0.5 %)."/>
                             <TextBlock Text="%" Style="{StaticResource SmallLabel}" Margin="3,0,0,0"/>
                         </StackPanel>
-                        <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding XrunText}" HorizontalAlignment="Center" FontSize="9" Foreground="{StaticResource MutedTextBrush}" Height="12"/>
+                        <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding XrunText}" HorizontalAlignment="Center" FontSize="9" Foreground="{DynamicResource MutedTextBrush}" Height="12"/>
                     </Grid>
                 </DockPanel>
             </Border>
@@ -281,20 +282,18 @@
                               DisplayMemberPath="Display" ToolTip="{Binding DeviceHint}"/>
                     <TextBlock DockPanel.Dock="Top" Text="{Binding Status}" Style="{StaticResource StatusText}" ToolTip="{Binding Status}"/>
 
-                    <UniformGrid DockPanel.Dock="Top" Rows="1" Margin="0,0,0,6">
-                        <UniformGrid.Resources>
-                            <!-- Five buttons share 198 px: trim padding so the labels are not clipped. -->
-                            <Style TargetType="ToggleButton" BasedOn="{StaticResource {x:Type ToggleButton}}">
-                                <Setter Property="Padding" Value="0,3"/>
-                                <Setter Property="FontSize" Value="10.5"/>
-                            </Style>
-                        </UniformGrid.Resources>
+                    <!-- Two rows of equal buttons, laid out like the input strips: MONO · EXCL · MUTE, then EQ · EQ… -->
+                    <UniformGrid DockPanel.Dock="Top" Rows="1" Margin="0,0,0,4">
                         <ToggleButton Content="MONO" IsChecked="{Binding Mono}" Margin="1"/>
-                        <ToggleButton Content="EQ" IsChecked="{Binding Eq.EqOn}" Margin="1" ToolTip="Bus parametric EQ on/off (yellow = on)"/>
-                        <Button Content="EQ…" Command="{Binding OpenEqCommand}" Margin="1" Padding="0,3" FontSize="10.5" ToolTip="Edit the parametric EQ: up to 32 cells per channel, or load any parametric EQ .txt file (PEQdB, AutoEq, REW, Equalizer APO)"/>
                         <ToggleButton Content="EXCL" IsChecked="{Binding Exclusive}" Margin="1"
                                       ToolTip="Exclusive mode: MixerLive owns this device and writes its native format (e.g. 32-bit 768 kHz) with the smallest driver buffer. Bypasses Windows mixing and system-wide effects such as Equalizer APO on this device; load your EQ .txt file into this channel's EQ instead."/>
-                        <ToggleButton Content="MUTE" IsChecked="{Binding Mute}" Margin="1" Tag="{StaticResource DangerBrush}"/>
+                        <ToggleButton Content="MUTE" IsChecked="{Binding Mute}" Margin="1" Tag="{DynamicResource DangerBrush}"/>
+                    </UniformGrid>
+                    <!-- Two buttons the same size as the three above (198 px / 3 = 66 each), centred under them. -->
+                    <UniformGrid DockPanel.Dock="Top" Rows="1" Width="132" HorizontalAlignment="Center" Margin="0,0,0,6">
+                        <ToggleButton Content="EQ" IsChecked="{Binding Eq.EqOn}" Margin="1" ToolTip="Bus parametric EQ on/off (lit = on)"/>
+                        <Button Content="EQ…" Command="{Binding OpenEqCommand}" Margin="1" Padding="4,3" FontSize="11" FontWeight="SemiBold"
+                                ToolTip="Edit the parametric EQ: up to 32 cells per channel, or load any parametric EQ .txt file (PEQdB, AutoEq, REW, Equalizer APO)"/>
                     </UniformGrid>
 
                     <Grid>
@@ -344,7 +343,7 @@
                                      ToolTip="Volume in % of perceived loudness: 100 % = 0 dB, 50 % = half as loud (-10 dB), 25 % = -20 dB, 0 % = off. Above 100 % boosts, up to 230 % (+12 dB). Type a value and press Enter. Mouse wheel or ↑/↓: ±2 % (Ctrl: ±0.5 %)."/>
                             <TextBlock Text="%" Style="{StaticResource SmallLabel}" Margin="3,0,0,0"/>
                         </StackPanel>
-                        <TextBlock Grid.Row="2" Grid.ColumnSpan="3" Text="{Binding XrunText}" HorizontalAlignment="Center" FontSize="9" Foreground="{StaticResource MutedTextBrush}" Height="12"/>
+                        <TextBlock Grid.Row="2" Grid.ColumnSpan="3" Text="{Binding XrunText}" HorizontalAlignment="Center" FontSize="9" Foreground="{DynamicResource MutedTextBrush}" Height="12"/>
                     </Grid>
                 </DockPanel>
             </Border>
@@ -353,11 +352,11 @@
 
     <DockPanel>
         <!-- Top bar -->
-        <Border DockPanel.Dock="Top" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1" Padding="12,8">
+        <Border DockPanel.Dock="Top" Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource FrameBrush}" BorderThickness="0,0,0,1" Padding="12,8">
             <DockPanel>
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
-                    <TextBlock Text="MixerLive" FontSize="18" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
-                    <TextBlock Text="{Binding ProfileName, StringFormat='  ·  {0}'}" FontSize="13" Foreground="{StaticResource MutedTextBrush}" VerticalAlignment="Center"/>
+                    <TextBlock Text="MixerLive" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource HeadingBrush}" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding ProfileName, StringFormat='  ·  {0}'}" FontSize="13" Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <ToggleButton x:Name="LockButton" IsChecked="{Binding IsLocked}" Margin="4,0,16,0" Padding="10,4" FontSize="12" MinWidth="88"
@@ -379,33 +378,36 @@
         </Border>
 
         <!-- Voicemeeter warning -->
-        <Border DockPanel.Dock="Top" Background="#3E2A0C" BorderBrush="#6B4A14" BorderThickness="0,0,0,1" Padding="12,6"
+        <Border DockPanel.Dock="Top" Background="{DynamicResource BannerBrush}" BorderBrush="{DynamicResource BannerBorderBrush}" BorderThickness="0,0,0,1" Padding="12,6"
                 Visibility="{Binding VoicemeeterRunning, Converter={StaticResource BoolToVis}}">
             <DockPanel>
                 <Button DockPanel.Dock="Right" Content="Close Voicemeeter" Command="{Binding CloseVoicemeeterCommand}" Margin="12,0,0,0" VerticalAlignment="Center"/>
-                <TextBlock TextWrapping="Wrap" VerticalAlignment="Center" Foreground="{StaticResource WarnBrush}"
+                <TextBlock TextWrapping="Wrap" VerticalAlignment="Center" Foreground="{DynamicResource WarnBrush}"
                            Text="Voicemeeter is running. Both mixers would play to the same outputs and the virtual inputs would be heard twice, so close Voicemeeter while using MixerLive."/>
             </DockPanel>
         </Border>
 
         <!-- Status bar -->
-        <Border DockPanel.Dock="Bottom" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,0,0" Padding="12,6">
+        <Border DockPanel.Dock="Bottom" Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource FrameBrush}" BorderThickness="0,1,0,0" Padding="12,6">
             <DockPanel>
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
-                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsUnlocked}">
-                    <CheckBox Content="Run at Windows sign-in" IsChecked="{Binding RunAtLogon}" Margin="0,0,12,0"
-                              ToolTip="Registers a Task Scheduler sign-in task (delayed 8 s, not affected by the Settings → Apps → Startup switch)."/>
-                    <CheckBox Content="Start engine on launch" IsChecked="{Binding AutoStartEngine}" Margin="0,0,12,0"/>
-                    <CheckBox Content="Close to tray" IsChecked="{Binding CloseToTray}" Margin="0,0,4,0"/>
+                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsUnlocked}" Margin="12,0,0,0">
+                        <CheckBox Content="Run at Windows sign-in" IsChecked="{Binding RunAtLogon}" Margin="0,0,12,0"
+                                  ToolTip="Registers a Task Scheduler sign-in task (delayed 8 s, not affected by the Settings → Apps → Startup switch)."/>
+                        <CheckBox Content="Start engine on launch" IsChecked="{Binding AutoStartEngine}" Margin="0,0,12,0"/>
+                        <CheckBox Content="Close to tray" IsChecked="{Binding CloseToTray}" Margin="0,0,4,0"/>
                     </StackPanel>
                     <Button Content="Logs" Command="{Binding OpenLogsCommand}" Margin="12,0,0,0" Padding="8,3"/>
                 </StackPanel>
-                <Button DockPanel.Dock="Left" Content="Audio settings…" Command="{Binding OpenAudioSettingsCommand}" IsEnabled="{Binding IsUnlocked}" Margin="0,0,12,0" Padding="8,3"
+                <Button DockPanel.Dock="Left" Content="Audio settings…" Command="{Binding OpenAudioSettingsCommand}" IsEnabled="{Binding IsUnlocked}" Margin="0,0,4,0" Padding="8,3"
                         ToolTip="Sample rate, buffer size, latency and resampler in one place, with the resulting latency of each open device."/>
-                <StackPanel Orientation="Horizontal">
-                    <Button Content="About…" Command="{Binding AboutCommand}" Margin="0,0,4,0" Padding="8,3"/>
-                    <Button Content="Logs" Command="{Binding OpenLogsCommand}" Padding="8,3"/>
-                </StackPanel>
+                <!-- Theme is not covered by Lock: it only changes how the window looks, never the audio. -->
+                <Button DockPanel.Dock="Left" Content="Theme…" Command="{Binding OpenThemeCommand}" Margin="0,0,4,0" Padding="8,3"
+                        ToolTip="How MixerLive looks: Dark, Dark with a color of your choice, Light or Match Windows. Changes show right away."/>
+                <Button DockPanel.Dock="Left" Content="About…" Command="{Binding AboutCommand}" Margin="0,0,12,0" Padding="8,3"
+                        ToolTip="Version and credits"/>
+                <TextBlock Text="{Binding EngineStatusText}" VerticalAlignment="Center" Foreground="{DynamicResource MutedTextBrush}"
+                           TextTrimming="CharacterEllipsis" ToolTip="{Binding EngineStatusDetail}"/>
             </DockPanel>
         </Border>
 
@@ -428,9 +430,9 @@
                     <StackPanel Orientation="Horizontal" Margin="16,6,0,2" VerticalAlignment="Center"
                                 Visibility="{Binding IsLocked, Converter={StaticResource BoolToVis}}">
                         <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE72E;" FontSize="11"
-                                   Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                   Foreground="{DynamicResource HeadingBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
                         <TextBlock Text="Settings are locked. Click Locked at the top, or use the tray menu, to change anything."
-                                   FontSize="11" Foreground="{StaticResource MutedTextBrush}" VerticalAlignment="Center"/>
+                                   FontSize="11" Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </StackPanel>
                 <ItemsControl ItemsSource="{Binding Strips}">

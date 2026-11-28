@@ -4,11 +4,11 @@
         Title="Audio settings"
         Width="660" SizeToContent="Height" ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
-        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}" FontFamily="Segoe UI" FontSize="12">
+        Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}" FontFamily="Segoe UI" FontSize="12">
     <Window.Resources>
         <Style x:Key="RowBox" TargetType="Border">
-            <Setter Property="Background" Value="{StaticResource PanelBrush}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource PanelBorderBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource PanelBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource FrameBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="4"/>
             <Setter Property="Padding" Value="12,8"/>
@@ -23,7 +23,7 @@
             <Setter Property="TextWrapping" Value="Wrap"/>
             <Setter Property="FontSize" Value="11"/>
             <Setter Property="Margin" Value="12,0,0,0"/>
-            <Setter Property="Foreground" Value="{StaticResource MutedTextBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
         </Style>
         <Style x:Key="Hint" TargetType="TextBlock" BasedOn="{StaticResource RowHint}">
             <Setter Property="Margin" Value="12,4,0,4"/>
@@ -91,7 +91,7 @@
                            Text="Best = highest quality (recommended). Fast = lighter, for slow CPUs."/>
             </Grid>
         </Border>
-        <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="{StaticResource MutedTextBrush}" Margin="0,2,0,10"
+        <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource MutedTextBrush}" Margin="0,2,0,10"
                    Text="If you hear crackles, raise the buffer size one step or set Latency to Safe. OK restarts the audio for a moment."/>
 
         <!-- Status, like the FiiO / PreSonus panels -->
@@ -99,7 +99,7 @@
             <StackPanel>
                 <TextBlock Text="Status" FontWeight="SemiBold" Margin="0,0,0,6"/>
                 <TextBlock x:Name="StatusText" FontFamily="Consolas" TextWrapping="Wrap"/>
-                <TextBlock x:Name="StatusNote" FontSize="11" Foreground="{StaticResource MutedTextBrush}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                <TextBlock x:Name="StatusNote" FontSize="11" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" Margin="0,8,0,0"/>
             </StackPanel>
         </Border>
 
@@ -107,7 +107,7 @@
         <ToggleButton x:Name="ExpertToggle" Content="Show expert settings" HorizontalAlignment="Left" Padding="8,3" Margin="0,4,0,0"
                       Checked="ExpertToggled" Unchecked="ExpertToggled"/>
         <StackPanel x:Name="ExpertPane" Visibility="Collapsed" Margin="0,8,0,0">
-            <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="{StaticResource MutedTextBrush}" Margin="0,0,0,6"
+            <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,0,6"
                        Text="The Latency setting above chooses these for you. Fill in a box only to override that one value; leave it empty to keep Latency's choice."/>
             <Grid>
                 <Grid.ColumnDefinitions>

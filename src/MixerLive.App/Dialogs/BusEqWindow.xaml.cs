@@ -11,6 +11,7 @@ public partial class BusEqWindow : Window
     public BusEqWindow()
     {
         InitializeComponent();
+        Themes.ThemeManager.Attach(this);   // title bar follows the theme
         Loaded += (_, _) =>
         {
             Eq?.RefreshMonoNote();

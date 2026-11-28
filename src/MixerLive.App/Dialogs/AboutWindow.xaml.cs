@@ -12,6 +12,7 @@ public partial class AboutWindow : Window
     public AboutWindow()
     {
         InitializeComponent();
+        Themes.ThemeManager.Attach(this);   // title bar follows the theme
         LoadVersionInfo();
     }
 

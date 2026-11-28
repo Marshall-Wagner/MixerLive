@@ -1,0 +1,35 @@
+<!-- Light theme. Same keys as Dark.xaml. All text colours reach at least 4.5:1 contrast on the
+     backgrounds they are used on (checked when the palette was made). -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="BgBrush" Color="#E9EBEF"/>
+    <SolidColorBrush x:Key="PanelBrush" Color="#F8F9FB"/>
+    <SolidColorBrush x:Key="PanelBorderBrush" Color="#C3C8D0"/>
+    <SolidColorBrush x:Key="FrameBrush" Color="#C3C8D0"/>
+    <SolidColorBrush x:Key="InputBorderBrush" Color="#C3C8D0"/>
+    <SolidColorBrush x:Key="TextBrush" Color="#1B1C1F"/>
+    <SolidColorBrush x:Key="MutedTextBrush" Color="#5C636E"/>
+
+    <!-- The yellow fill stays (dark text on it reads well); yellow text would not, so headings use dark amber. -->
+    <SolidColorBrush x:Key="AccentBrush" Color="#F3C13A"/>
+    <SolidColorBrush x:Key="AccentTextBrush" Color="#1B1C1F"/>
+    <SolidColorBrush x:Key="HeadingBrush" Color="#805A00"/>
+
+    <SolidColorBrush x:Key="DangerBrush" Color="#E5484D"/>
+    <SolidColorBrush x:Key="DangerTextBrush" Color="#C9343A"/>
+    <SolidColorBrush x:Key="OkBrush" Color="#1C7F4E"/>
+    <SolidColorBrush x:Key="WarnBrush" Color="#965600"/>
+
+    <SolidColorBrush x:Key="ControlBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="ControlHoverBrush" Color="#E6E9EE"/>
+    <SolidColorBrush x:Key="InputBrush" Color="#FFFFFF"/>
+
+    <SolidColorBrush x:Key="FaderFillBrush" Color="#3E7BD6"/>
+    <SolidColorBrush x:Key="FaderTrackBrush" Color="#A9B0BB"/>
+
+    <SolidColorBrush x:Key="BannerBrush" Color="#FFF3DC"/>
+    <SolidColorBrush x:Key="BannerBorderBrush" Color="#E8C17A"/>
+
+    <SolidColorBrush x:Key="MeterLabelBrush" Color="#5C636E"/>
+    <SolidColorBrush x:Key="ScaleLabelBrush" Color="#5C636E"/>
+</ResourceDictionary>

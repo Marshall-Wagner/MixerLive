@@ -16,6 +16,20 @@ public enum ResampleQuality
     Best
 }
 
+/// <summary>How the window looks. <see cref="AppTheme.System"/> follows Windows' "Choose your mode" (apps) setting.</summary>
+public enum AppTheme
+{
+    Dark,
+    Light,
+    System,
+    /// <summary>Written only by 0.2 test builds; <see cref="AppSettings.NormalizeTheme"/> turns it into <see cref="Color"/> with the Blue preset.</summary>
+    DarkBlue,
+    /// <summary>Written only by 0.2 test builds; <see cref="AppSettings.NormalizeTheme"/> turns it into <see cref="Color"/> with the Red preset.</summary>
+    DarkRed,
+    /// <summary>"Dark with a colour": <see cref="AppSettings.ThemeColor"/> on a near-black base (see <see cref="ThemePalette"/>).</summary>
+    Color
+}
+
 public sealed class AppSettings
 {
     /// <summary>Engine sample rate. 48000 matches Windows' default shared-mode rate on most devices.</summary>
@@ -37,4 +51,27 @@ public sealed class AppSettings
 
     /// <summary>Mixer controls are locked against changes (like Voicemeeter's "Lock GUI").</summary>
     public bool Locked { get; set; }
+
+    /// <summary>Window theme. Dark by default (like OBS), whatever Windows uses; settings from older versions load as Dark.</summary>
+    public AppTheme Theme { get; set; } = AppTheme.Dark;
+
+    /// <summary>The colour of <see cref="AppTheme.Color"/>, "#RRGGBB". Kept when another theme is chosen.</summary>
+    public string ThemeColor { get; set; } = ThemePalette.DefaultColor;
+
+    /// <summary>Maps the test builds' DarkBlue/DarkRed onto the colour theme and repairs an unreadable colour.</summary>
+    public void NormalizeTheme()
+    {
+        switch (Theme)
+        {
+            case AppTheme.DarkBlue:
+                Theme = AppTheme.Color;
+                ThemeColor = ThemePalette.PresetHex("Blue");
+                break;
+            case AppTheme.DarkRed:
+                Theme = AppTheme.Color;
+                ThemeColor = ThemePalette.PresetHex("Red");
+                break;
+        }
+        ThemeColor = ThemePalette.TryNormalize(ThemeColor, out string hex) ? hex : ThemePalette.DefaultColor;
+    }
 }

@@ -21,7 +21,7 @@ routing buttons, faders, mute/solo/mono and OBS-style meters. It adds what Banan
 It runs on Windows' own audio engine (WASAPI), so it installs no driver, and devices can be unplugged and
 re-plugged while it runs.
 
-> **Status: early release (0.1).** Tested and used daily on two Windows 11 machines running the latest 25H2 / 26H2 builds — desktop PC with PreSonus 24C XLR mixer + Audio-Technica AT-2040 microphone, gaming, OBS recording and voice chat; laptop (built-in mic to headphones). Other hardware has barely been tested yet, so please report problems under *Issues*.
+> **Status: early release (0.2).** Tested and used daily on two Windows 11 machines running the latest 25H2 / 26H2 builds — desktop PC with PreSonus 24C XLR mixer + Audio-Technica AT-2040 microphone, gaming, OBS recording and voice chat; laptop (built-in mic to headphones). Other hardware has barely been tested yet, so please report problems under *Issues*.
 >
 > MixerLive is an independent project. It is **not affiliated with or endorsed by VB-Audio**, the maker of
 > Voicemeeter and VB-CABLE.
@@ -46,12 +46,18 @@ mode imposes.
 
 ### Compatibility with games
 
-Some games go **completely silent** when the playback device they use is set to 32-bit 384 kHz in Windows.
-These titles produce no sound with that setting:
+Some games go **completely silent** when the playback device they use is set to 32-bit 384 kHz in Windows
+(seen with a FiiO KA15 and a FiiO Q1 Mk2). These titles produce no sound with that setting:
 
+* **Battlefield 1942**
+* **Battlefield 3**
+* **Battlefield 4**
 * **Hotline Miami**
 * **Hotline Miami 2: Wrong Number**
 * **THE FINALS**
+
+It is mostly older games (released in 2015 or earlier). Many newer games, and older ones that kept getting
+updates for years, play sound normally at that setting; THE FINALS (2023) is a newer game that is affected.
 
 With MixerLive they work and the DAC still runs at its full rate: games play into `Voicemeeter Input`, which
 you leave at a format games handle (for example 24-bit 48 or 192 kHz), and MixerLive converts that audio and
@@ -126,6 +132,7 @@ the SYSTEM strip, and send your real speakers or headphones from bus A1.
 | Profiles | **Save profile as…** exports the whole mixer plus the audio settings to one `.json` file; **Load profile…** loads it and asks before applying audio settings that differ from yours. Lock and tray preferences stay on the PC |
 | Meters | OBS-style: a bar per channel from −60 to 0 dBFS over a dark green / yellow / red background (yellow from −20, red from −9), dB scale every 6 dB, a peak-hold line that stays for 2 s; the number on top is the loudest peak of the last 2 s and turns red at 0.0 dBFS or more (clipping). Strip meters are pre-fader, bus meters show what goes to the device; a bus without a device is not mixed and reads silence |
 | Lock | **Lock** button in the top bar (and *Lock settings* in the tray menu), like Voicemeeter's *Lock GUI* |
+| Theme | **Theme…** in the status bar: **Dark** (default, yellow highlights), **Dark with a color** (near-black; edges, faders, headings and buttons that are on take the color: presets Blue, Red, Purple, Green, Teal, Orange and Pink, or any `#RRGGBB` code), **Light**, or **Match Windows** (Dark or Light, following *Settings → Personalization → Colors → Choose your mode*). Text is kept readable (at least 4.5:1 contrast) whatever color you pick; with a red, buttons that are on light up white so MUTE stays the only red button. Changes show while you pick, title bars included; the meter colors are the same in every theme. Not affected by Lock, since it never touches the audio |
 | Footprint | mixer thread on a desktop Ryzen 9: 0.5 % of one core at 48 kHz, 3.6 % at 384 kHz, 7.5 % at 768 kHz with the Best resampler (3 % with Fast) |
 
 ### What it does not do
