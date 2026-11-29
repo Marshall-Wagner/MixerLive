@@ -149,7 +149,7 @@ public partial class App : Application
                 RenderWindow(window, path);
                 if (withAudioSettings)
                 {
-                    var adv = new AudioSettingsWindow(engine, EngineSettings.From(Settings)) { Owner = window };
+                    var adv = new AudioSettingsWindow(engine, EngineSettings.From(Settings), readOnly: Settings.Locked) { Owner = window };
                     ShowOffScreen(adv);
                     RenderWindow(adv, Path.ChangeExtension(path, ".audio-settings.png"));
                     adv.Close();

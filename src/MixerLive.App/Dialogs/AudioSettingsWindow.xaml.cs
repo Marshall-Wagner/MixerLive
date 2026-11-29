@@ -24,7 +24,8 @@ public partial class AudioSettingsWindow : Window
 
     public EngineSettings? Result { get; private set; }
 
-    public AudioSettingsWindow(AudioEngine engine, EngineSettings current)
+    /// <param name="readOnly">True while the mixer is locked: everything can be seen, nothing can be changed.</param>
+    public AudioSettingsWindow(AudioEngine engine, EngineSettings current, bool readOnly = false)
     {
         InitializeComponent();
         Themes.ThemeManager.Attach(this);   // title bar follows the theme
@@ -54,6 +55,20 @@ public partial class AudioSettingsWindow : Window
         _ready = true;
         UpdateHints();
         UpdateStatus();
+        if (readOnly) MakeReadOnly();
+    }
+
+    /// <summary>Locked mixer: the values and the Status box stay visible, the controls that change them are greyed out, and Close replaces Cancel and OK.</summary>
+    private void MakeReadOnly()
+    {
+        LockedNote.Visibility = Visibility.Visible;
+        CracklesTip.Visibility = Visibility.Collapsed;   // it talks about changing settings and the OK button
+        foreach (UIElement c in new UIElement[] { RateBox, BlockBox, LatencyBox, ResamplerBox, InputBox, OutputBox, SharedBox, ExclusiveBox, ResetButton })
+            c.IsEnabled = false;
+        OkButton.Visibility = Visibility.Collapsed;
+        CancelButton.Content = "Close";
+        CancelButton.IsDefault = true;
+        CancelButton.Margin = new Thickness(0);
     }
 
     private int SelectedRate => (RateBox.SelectedItem as RateChoice)?.Hz ?? 48000;

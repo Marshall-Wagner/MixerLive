@@ -398,8 +398,9 @@
                     </StackPanel>
                     <Button Content="Logs" Command="{Binding OpenLogsCommand}" Margin="12,0,0,0" Padding="8,3"/>
                 </StackPanel>
-                <Button DockPanel.Dock="Left" Content="Audio settings..." Command="{Binding OpenAudioSettingsCommand}" IsEnabled="{Binding IsUnlocked}" Margin="0,0,4,0" Padding="8,3"
-                        ToolTip="Sample rate, buffer size, latency and resampler in one place, with the resulting latency of each open device."/>
+                <!-- Not greyed out by Lock: while locked, the window opens read-only. -->
+                <Button DockPanel.Dock="Left" Content="Audio settings..." Command="{Binding OpenAudioSettingsCommand}" Margin="0,0,4,0" Padding="8,3"
+                        ToolTip="Sample rate, buffer size, latency and resampler in one place, with the format and latency of each open device. While the mixer is locked, it opens read-only."/>
                 <!-- Theme is not covered by Lock: it only changes how the window looks, never the audio. -->
                 <Button DockPanel.Dock="Left" Content="Theme..." Command="{Binding OpenThemeCommand}" Margin="0,0,4,0" Padding="8,3"
                         ToolTip="How MixerLive looks: Dark, Dark with a color of your choice, Light or Match Windows. Changes show right away."/>

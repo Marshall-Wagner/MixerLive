@@ -430,11 +430,15 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         Log.Info($"Loaded profile {dlg.FileName}");
     }
 
-    /// <summary>Audio settings...: sample rate, buffer size, latency and resampler in one window.</summary>
+    /// <summary>
+    /// Audio settings...: sample rate, buffer size, latency and resampler in one window. While the mixer is
+    /// locked it opens read-only, so the Status box can still be looked at.
+    /// </summary>
     private void OpenAudioSettings()
     {
-        var wnd = new AudioSettingsWindow(Engine, EngineSettings.From(Settings)) { Owner = Application.Current.MainWindow };
-        if (wnd.ShowDialog() == true && wnd.Result != null) ApplyEngineSettings(wnd.Result, "from the Audio settings window");
+        var wnd = new AudioSettingsWindow(Engine, EngineSettings.From(Settings), readOnly: IsLocked) { Owner = Application.Current.MainWindow };
+        // Also re-checked after the dialog: the tray menu can lock the mixer while the window is open.
+        if (wnd.ShowDialog() == true && wnd.Result != null && !IsLocked) ApplyEngineSettings(wnd.Result, "from the Audio settings window");
     }
 
     /// <summary>Theme...: pick the look; previews live, saved on OK.</summary>

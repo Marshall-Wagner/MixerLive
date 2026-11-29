@@ -260,9 +260,10 @@ code path and reads levels with a windowed single-bin DFT.
 ## Locking the mixer
 
 Click **Lock** in the top bar, or tick *Lock settings* in the tray menu. While locked, strips and buses
-ignore clicks, the mouse wheel and the keyboard. *Stop engine*, the import/load buttons, *Audio settings...*
-and the status-bar check boxes are greyed out. Meters, *Restart engine*, *Save profile as...*, *Logs* and
-*Exit* keep working. The lock is saved, so the mixer comes back locked after a restart.
+ignore clicks, the mouse wheel and the keyboard. *Stop engine*, the import/load buttons and the status-bar
+check boxes are greyed out. *Audio settings...* still opens, but read-only: you can see the settings and the
+Status box, not change them. Meters, *Restart engine*, *Save profile as...*, *Theme...*, *Logs* and *Exit*
+keep working. The lock is saved, so the mixer comes back locked after a restart.
 
 ## Troubleshooting
 

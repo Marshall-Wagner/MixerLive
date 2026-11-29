@@ -37,6 +37,14 @@
     </Window.Resources>
 
     <StackPanel Margin="16,14,16,14">
+        <!-- Shown only while the mixer is locked: the window is read-only then. -->
+        <StackPanel x:Name="LockedNote" Orientation="Horizontal" Margin="0,0,0,10" Visibility="Collapsed">
+            <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE72E;" FontSize="11"
+                       Foreground="{DynamicResource HeadingBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <TextBlock Text="Settings are locked. Click Locked at the top of the mixer, or use the tray menu, to change anything."
+                       FontSize="11" Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center"/>
+        </StackPanel>
+
         <!-- The four settings, laid out like a sound card's control panel -->
         <Border Style="{StaticResource RowBox}">
             <Grid>
@@ -90,7 +98,7 @@
                            Text="Best = highest quality (recommended). Fast = lighter, for slow CPUs."/>
             </Grid>
         </Border>
-        <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource MutedTextBrush}" Margin="0,2,0,10"
+        <TextBlock x:Name="CracklesTip" TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource MutedTextBrush}" Margin="0,2,0,10"
                    Text="If you hear crackles, raise the buffer size one step or set Latency to Safe. OK restarts the audio for a moment."/>
 
         <!-- Status, like the FiiO / PreSonus panels -->
@@ -177,11 +185,11 @@
         </StackPanel>
 
         <DockPanel Margin="0,14,0,0">
-            <Button DockPanel.Dock="Left" Content="Use defaults" Click="Reset_Click" MinWidth="110"
+            <Button x:Name="ResetButton" DockPanel.Dock="Left" Content="Use defaults" Click="Reset_Click" MinWidth="110"
                     ToolTip="Default buffer size, Latency Normal, Resampler Best and no expert overrides (the sample rate stays)"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Content="Cancel" IsCancel="True" MinWidth="90" Margin="0,0,8,0"/>
-                <Button Content="OK" Click="Ok_Click" MinWidth="90" Style="{StaticResource AccentButton}" IsDefault="True"/>
+                <Button x:Name="CancelButton" Content="Cancel" IsCancel="True" MinWidth="90" Margin="0,0,8,0"/>
+                <Button x:Name="OkButton" Content="OK" Click="Ok_Click" MinWidth="90" Style="{StaticResource AccentButton}" IsDefault="True"/>
             </StackPanel>
         </DockPanel>
     </StackPanel>
