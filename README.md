@@ -26,6 +26,16 @@ the Windows mixer the same way ASIO does, without needing a driver from the devi
 > MixerLive is an independent project. It is **not affiliated with or endorsed by VB-Audio**, the maker of
 > Voicemeeter and VB-CABLE.
 
+### Why I made MixerLive
+
+With the newer Windows 11 versions (25H2 and 26H2), Voicemeeter Banana stopped starting with Windows when
+I turned my PC on. Uninstalling it and installing the latest version from VB-Audio's website did not fix
+that. This was the main reason I made MixerLive. MixerLive starts through a Task Scheduler sign-in task
+instead, and that has worked on my PC since.
+
+MixerLive was also meant to get rid of the performance problems and other issues I had with Banana. See
+[Performance](#performance) below for what changed on my PC.
+
 ### Hi-res audio: FiiO KA15 at 768 kHz
 
 Windows' Sound settings let the FiiO KA15 USB DAC run at up to 32-bit 384 kHz in shared mode. MixerLive
