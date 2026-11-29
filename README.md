@@ -1,25 +1,22 @@
 # MixerLive
 
-A small audio mixer for Windows, laid out like **Voicemeeter Banana**: 3 hardware + 2 virtual
+A small audio mixer for Windows, laid out like Voicemeeter Banana: 3 hardware + 2 virtual
 input strips feeding 3 hardware (A1-A3) + 2 virtual (B1-B2) output buses, with gate, compressor, EQ,
 routing buttons, faders, mute/solo/mono and OBS-style meters. It adds what Banana lacks:
 
-* **hi-res output up to 32-bit 768 kHz** in WASAPI exclusive mode (Banana also plays in exclusive mode, but
-  its engine tops out at 192 kHz),
-* a **parametric EQ that loads EQ presets saved as .txt files** (from PEQdB, AutoEq, REW or Equalizer APO;
-  Equalizer APO itself is not needed), on every output and on microphones,
-* **KEYS**, a keyboard-click suppressor for microphones,
-* **one-click import of your Voicemeeter Banana settings**,
-* a sign-in task that Windows' *Startup apps* switch cannot silently turn off.
+* hi-res output up to 32-bit 768 kHz in WASAPI exclusive mode (Banana also plays in exclusive mode, but
+  its engine tops out at 192 kHz)
+* a parametric EQ on every output and on microphones that loads EQ presets saved as .txt files from
+  PEQdB, AutoEq, REW or Equalizer APO (Equalizer APO itself does not need to be installed)
+* KEYS, a keyboard-click suppressor for microphones
+* import of your Voicemeeter Banana settings
+* a sign-in task that Windows' *Startup apps* switch cannot silently turn off
 
 ![MixerLive's main window: 5 input strips on top, 5 output buses below, with the Orange color theme](images/main-window.png)
 
-> **No ASIO.** MixerLive talks to devices through WASAPI, Windows' own audio API. In exclusive mode that
-> skips the Windows mixer the same way ASIO does, and it works with any Windows audio device without a
-> vendor driver.
-
-It runs on Windows' own audio engine (WASAPI), so it installs no driver, and devices can be unplugged and
-re-plugged while it runs.
+MixerLive talks to devices through WASAPI, Windows' own audio API, so it installs no driver and devices
+can be unplugged and plugged back in while it runs. There is no ASIO support: WASAPI exclusive mode skips
+the Windows mixer the same way ASIO does, without needing a driver from the device's maker.
 
 > **Status: early release (0.2).** Used daily on two Windows 11 PCs (25H2 / 26H2 builds): a desktop with a
 > PreSonus Studio 24c interface and an Audio-Technica AT2040 microphone, for gaming, OBS recording and voice
@@ -31,35 +28,35 @@ re-plugged while it runs.
 
 ### Hi-res audio: FiiO KA15 at 768 kHz
 
-Windows' Sound settings let the **FiiO KA15** USB DAC run at up to 32-bit 384 kHz in shared mode. MixerLive
-opens it in exclusive mode and drives it at its full **32-bit 768 kHz**. That was checked on a real KA15;
-other DACs that support higher rates than Windows offers in shared mode should behave the same, but have
+Windows' Sound settings let the FiiO KA15 USB DAC run at up to 32-bit 384 kHz in shared mode. MixerLive
+opens it in exclusive mode and drives it at its full 32-bit 768 kHz. That was checked on a real KA15.
+Other DACs that support higher rates than Windows offers in shared mode should behave the same, but have
 not been tested.
 
 | Mode | Sample rate (FiiO KA15) | Latency | What happens to the audio |
 |---|---|---|---|
 | Windows shared mode | Up to 32-bit 384 kHz | Higher (mixed by Windows) | Windows mixes and resamples it |
-| MixerLive exclusive mode | Up to 32-bit **768 kHz** | Lower (no Windows mixer) | MixerLive's own 32-bit float mix, EQ and resampling |
+| MixerLive exclusive mode | Up to 32-bit 768 kHz | Lower (no Windows mixer) | MixerLive's own 32-bit float mix, EQ and resampling |
 
-The screenshot below shows the FiiO control panel reporting **768000 Hz** while MixerLive drives the KA15 in
+The screenshot below shows the FiiO control panel reporting 768000 Hz while MixerLive drives the KA15 in
 exclusive mode. In shared mode Windows stops at 384 kHz.
 
 ![FiiO KA15 running at 768000 Hz via MixerLive's exclusive WASAPI](images/fio-ka15-768khz.png)
 
 ### Compatibility with games
 
-Some games go **completely silent** when the playback device they use is set to 32-bit 384 kHz in Windows
+Some games go completely silent when the playback device they use is set to 32-bit 384 kHz in Windows
 (seen with a FiiO KA15 and a FiiO Q1 Mk2). These titles produce no sound with that setting:
 
-* **Battlefield 1942**
-* **Battlefield 3**
-* **Battlefield 4**
-* **Hotline Miami**
-* **Hotline Miami 2: Wrong Number**
-* **THE FINALS**
+* Battlefield 1942
+* Battlefield 3
+* Battlefield 4
+* Hotline Miami
+* Hotline Miami 2: Wrong Number
+* THE FINALS
 
 It is mostly older games (released in 2015 or earlier). Many newer games, and older ones that kept getting
-updates for years, play sound normally at that setting; THE FINALS (2023) is a newer game that is affected.
+updates for years, play sound normally at that setting. THE FINALS (2023) is the one newer game on the list.
 
 With MixerLive they work and the DAC still runs at its full rate: games play into `Voicemeeter Input`, which
 you leave at a format games handle (for example 24-bit 48 or 192 kHz), and MixerLive converts that audio and
@@ -67,13 +64,10 @@ drives the DAC at 768 kHz in exclusive mode.
 
 ### Performance
 
-MixerLive is built to stay out of the way of games:
-
-* The mixer thread is woken by a high-resolution timer instead of spinning on the CPU, so it leaves processor
-  time to games and to Windows' own audio engine. It uses 0.5 % of one core at 48 kHz and 7.5 % at 768 kHz
-  on a desktop Ryzen 9.
-* Memory stays flat: in a 17-hour run, memory use and handle counts did not grow.
-* It installs no driver of its own.
+* The mixer thread sleeps on a high-resolution timer between blocks instead of spinning on the CPU, so it
+  leaves processor time to games and to Windows' own audio engine. It uses 0.5 % of one core at 48 kHz and
+  7.5 % at 768 kHz on a desktop Ryzen 9.
+* In a 17-hour run, memory use and handle counts did not grow.
 
 From my own use: while Voicemeeter Banana was running on my PC, games had frame-pacing problems and even
 basic tasks felt sluggish. Since switching to MixerLive (with Voicemeeter installed but closed), games run
@@ -90,7 +84,7 @@ the download contains everything it needs.
    this location, so don't run it from the Downloads folder if you plan to delete files from there.
 3. Double-click it. The program is not code-signed, so Windows may show *"Windows protected your PC"*:
    click **More info**, then **Run anyway**. This appears once.
-4. **Coming from Voicemeeter?** Close Voicemeeter first (right-click its tray icon, then Exit). On first start MixerLive
+4. If you are coming from Voicemeeter, close it first (right-click its tray icon, then Exit). On first start MixerLive
    offers to import `Documents\Voicemeeter\VoicemeeterBanana_LastSettings.xml`, the file Banana rewrites
    with your current settings. You see a preview of every strip and bus, including whether each device was
    found, before anything is applied. You can repeat this at any time with **Import Voicemeeter settings...**
@@ -104,7 +98,7 @@ Settings are saved automatically after every change to `%APPDATA%\MixerLive\`.
 
 ## Virtual devices: what you need
 
-MixerLive does **not** install a virtual audio driver. It uses virtual devices that are already on your PC:
+MixerLive does not install a virtual audio driver. It uses virtual devices that are already on your PC:
 
 | What for | Device | Where it comes from |
 |---|---|---|
@@ -112,7 +106,7 @@ MixerLive does **not** install a virtual audio driver. It uses virtual devices t
 | Other apps **record** from the mixer (virtual outputs B1/B2, e.g. your processed microphone for Discord, games or OBS) | `CABLE Input`; apps record from `CABLE Output` | [VB-CABLE](https://vb-audio.com/Cable/) (free), or any other virtual cable |
 
 So if you are switching from Voicemeeter: **keep Voicemeeter installed, just don't run it.** Uninstalling
-it removes `Voicemeeter Input`. VB-Audio's software is donationware; if you rely on their devices, consider
+it removes `Voicemeeter Input`. VB-Audio's software is donationware. If you rely on their devices, consider
 supporting them.
 
 Keep Windows' *default playback device* set to `Voicemeeter Input` (as with Banana) so every app lands on
@@ -128,7 +122,7 @@ the SYSTEM strip, and send your real speakers or headphones from bus A1.
 | Per bus | fader with a dB scale and editable dB and volume % boxes, DEVICE slider for the output device's own volume (A1-A3), mute, mono, exclusive mode, parametric EQ with preamp: 6 cells per channel in Voicemeeter's layout, up to 32 after importing an EQ file, level meter |
 | Engine | 32-bit float processing at 44.1, 48, 96, 192, 384 or 768 kHz; sample rate, buffer size (in samples), latency and resampler all live in one **Audio settings...** window; drift-corrected ring buffers per device |
 | Resampler | **Best**: 128-tap Kaiser-windowed sinc, passband flat to ±0.001 dB, images and aliases below -119 dB. **Fast**: 4-point Hermite for weak CPUs |
-| Devices | hot-plug aware: a missing device shows *Waiting for device* and binds the moment it appears; a device that disappears or is taken by another program is re-bound automatically |
+| Devices | hot-plug aware: a missing device shows *Waiting for device* and binds when it appears, and a device that disappears or is taken by another program is bound again automatically |
 | Startup | **Run at Windows sign-in** registers a per-user Task Scheduler logon task (8 s delay, normal priority, no time limit) |
 | Import | Voicemeeter Banana settings (`VoicemeeterBanana_LastSettings.xml` or any saved `.xml`): devices, labels, routing, faders, mute/solo/mono, gate, comp, strip EQ, bus EQ. EQ presets as .txt files (`Preamp:` / `Filter N: ON PK Fc ... Gain ... Q ...` lines, as written by PEQdB, AutoEq, REW and Equalizer APO) |
 | Profiles | **Save profile as...** exports the whole mixer plus the audio settings to one `.json` file; **Load profile...** loads it and asks before applying audio settings that differ from yours. Lock and tray preferences stay on the PC |
@@ -145,7 +139,7 @@ starts with the yellow **Dark** theme.
 ### What it does not do
 
 * No virtual audio driver of its own (see above), no ASIO driver API, VBAN, MIDI mapping, macro buttons,
-  recorder, or Potato-only features. WASAPI exclusive mode already skips the Windows mixer, which is what ASIO is usually wanted for.
+  recorder, or Potato-only features.
 * Shared-mode end-to-end latency is about 60 ms (Low), 80 ms (Normal) or 150 ms (Safe). Exclusive mode
   removes the Windows mixer from a device's path and uses the driver's own 3-20 ms buffer.
 * Don't run it at the same time as Voicemeeter: both would play to the same outputs. MixerLive shows a
@@ -153,14 +147,14 @@ starts with the yellow **Dark** theme.
 
 ## Hi-res DACs, exclusive mode and headphone EQ
 
-**Why exclusive mode exists.** Windows' Sound settings only offer shared-mode formats up to 384 kHz, and
+Windows' Sound settings only offer shared-mode formats up to 384 kHz, and
 some games break when the device they play to is set above 24-bit 192 kHz. Voicemeeter solved half of
 that: games play to the virtual input at a safe format and Voicemeeter drives the DAC, but Voicemeeter's
 own engine stops at 192 kHz. MixerLive keeps the game-safe virtual input and adds **EXCL** on each bus:
 the bus opens the device in WASAPI exclusive mode and writes the driver's native PCM format directly, for
 example 32-bit 768 kHz on a FiiO KA15, which Windows never offers in shared mode.
 
-**Set-up for a USB DAC:**
+To set up a USB DAC:
 
 1. Click **Audio settings...** (bottom left), set **Sample rate** to e.g. `768 kHz` and click OK (the engine restarts). The DAC
    gets the engine rate in exclusive mode, so to run the DAC at 768 kHz the engine must run at 768 kHz.
@@ -169,7 +163,7 @@ example 32-bit 768 kHz on a FiiO KA15, which Windows never offers in shared mode
    whatever holds it.
 3. Leave `Voicemeeter Input` in Sound settings at the format your games like (24-bit 48 or 192 kHz).
    MixerLive converts whatever comes in.
-4. **Headphone EQ:** open **EQ...** on bus A1, click **Import EQ file (.txt)...** and pick the `.txt`
+4. For headphone EQ, open **EQ...** on bus A1, click **Import EQ file (.txt)...** and pick the `.txt`
    preset for your headphones (any parametric EQ file, e.g. from PEQdB, AutoEq or REW). The preamp comes along. The EQ
    runs inside the mixer on that bus only, so a B1 recording stays untouched. If you used Equalizer APO
    before: exclusive streams bypass Windows' effect chain, so Equalizer APO cannot act on that device any
@@ -177,13 +171,13 @@ example 32-bit 768 kHz on a FiiO KA15, which Windows never offers in shared mode
    `Include:` files) into the bus EQ.
 
 Games, Spotify and Discord deliver 44.1/48 kHz audio, so the DAC plays upsampled material
-either way; what changes is that the DAC runs at its native maximum and the Windows mixer is out of the
+either way. What changes is that the DAC runs at its native maximum and the Windows mixer is out of the
 path. At 768 kHz Windows refuses to convert the loopback captures, so MixerLive resamples them itself
 (see *Resampler quality*). Exclusive mode also means no other program can use that device while MixerLive
-holds it; if another program takes it (e.g. a player in ASIO/exclusive mode), the bus goes silent and
+holds it. If another program takes it (e.g. a player in ASIO/exclusive mode), the bus goes silent and
 re-binds a few seconds after the device is free again.
 
-**Hardware inputs** have the same **EXCL** button: the microphone is read in its native format with the
+Hardware inputs have the same **EXCL** button: the microphone is read in its native format with the
 driver's smallest buffer (loopback strips cannot be exclusive, Windows does not allow it).
 
 ## Microphone: EQ, KEYS and sending it to games
@@ -193,9 +187,9 @@ a `.txt` EQ preset). So a microphone can have its own EQ while the headphone out
 keeps a different one. With **MONO** on, the left cells shape the whole signal.
 
 **KEYS** is a keyboard-click suppressor. A keystroke is a burst of high-frequency sound that rises within
-a fraction of a millisecond, much faster than speech; the suppressor listens for that and turns the input
+a fraction of a millisecond, much faster than speech. The suppressor listens for that and turns the input
 down by 24 dB for a few hundredths of a second each time, with 3 ms of look-ahead so the click's start is
-caught too. It is a transient suppressor, not a trained noise model: chat partners hear far less typing,
+caught too. It works on sudden clicks only and has no trained noise model. Chat partners hear far less typing,
 but hard consonants (t, k, s) spoken while typing can get clipped a little. It runs before the gate, so
 the gate no longer opens on keystrokes.
 
@@ -229,8 +223,8 @@ card's control panel:
 
 ![The Audio settings window at 768 kHz, with the latency of each open device in the Status box](images/audio-settings.png)
 
-A status box shows the resulting input and output latency of every open device in samples and
-milliseconds. A smaller buffer or Latency Low means less delay but a higher chance of crackles; what works
+The Status box shows the resulting input and output latency of every open device in samples and
+milliseconds. A smaller buffer or Latency Low means less delay but a higher chance of crackles. What works
 depends on your hardware. **Show expert settings** exposes the individual buffers that Latency chooses:
 
 | Setting | What it is | Preset Low / Normal / Safe |
@@ -240,8 +234,8 @@ depends on your hardware. **Show expert settings** exposes the individual buffer
 | Windows output buffer | buffer requested from Windows for shared-mode outputs | 15 / 20 / 40 ms |
 | Device buffer (exclusive) | buffer requested from the driver for EXCL inputs and outputs; the driver's minimum wins if larger | at least 3 / 10 / 20 ms |
 
-Input latency is roughly the device's buffer + input buffer + mixer block; output latency is roughly
-output buffer + the device's buffer; driver and USB delays come on top. Shared-mode inputs always arrive in 10 ms packets, so
+Input latency is roughly the device's buffer + input buffer + mixer block, and output latency is roughly
+output buffer + the device's buffer. Driver and USB delays come on top. Shared-mode inputs always arrive in 10 ms packets, so
 an input buffer below about 12 ms only helps with EXCL inputs. All of this restarts the engine, is saved
 with your settings and travels inside exported profiles.
 
@@ -264,7 +258,7 @@ code path and reads levels with a windowed single-bin DFT.
 ## Locking the mixer
 
 Click **Lock** in the top bar, or tick *Lock settings* in the tray menu. While locked, strips and buses
-ignore clicks, the mouse wheel and the keyboard; *Stop engine*, the import/load buttons, *Audio settings...*
+ignore clicks, the mouse wheel and the keyboard. *Stop engine*, the import/load buttons, *Audio settings...*
 and the status-bar check boxes are greyed out. Meters, *Restart engine*, *Save profile as...*, *Logs* and
 *Exit* keep working. The lock is saved, so the mixer comes back locked after a restart.
 
@@ -278,7 +272,7 @@ and the status-bar check boxes are greyed out. Meters, *Restart engine*, *Save p
   wandering more than 0.2 %.
 * **No sound from apps**: make sure Windows' default playback device is `Voicemeeter Input` and that the
   SYSTEM strip has A1 lit; the SYSTEM meter should move when something plays.
-* **Equalizer APO's headphone EQ stopped working after turning on EXCL**: expected, load the same `.txt`
+* **Equalizer APO's headphone EQ stopped working after turning on EXCL**: this is expected. Load the same `.txt`
   into the bus EQ (see above).
 * **Doesn't start at sign-in**: open Task Scheduler, task *MixerLive*; it runs under your account 8 seconds
   after sign-in. If you moved `MixerLive.exe`, untick and re-tick **Run at Windows sign-in**.
@@ -332,17 +326,17 @@ Voicemeeter AUX Input --loopback+  correction (±0.2 % max)     +--WASAPI render
                      strip DSP -> routing matrix -> bus DSP ---+                   B2
 ```
 
-* The mixer thread (5 ms blocks by default) is paced by a high-resolution waitable timer, never by
-  busy-waiting: it runs at MMCSS "Pro Audio" priority, and a spinning real-time thread would steal time
-  from games and from Windows' own audio engine. Devices that are not connected are bound through
-  device-change notifications (plus a probe every 2 minutes), not by polling.
+* The mixer thread (5 ms blocks by default) runs at MMCSS "Pro Audio" priority and waits on a
+  high-resolution waitable timer between blocks, because a spinning real-time thread would take time from
+  games and from Windows' own audio engine. Devices that are not connected are bound through
+  device-change notifications, plus a probe every 2 minutes.
 * Every device gets its own thread and WASAPI stream. Shared mode asks Windows to convert to float32 at the
   engine rate (`AUTOCONVERTPCM`), with a software fallback when the driver refuses. Exclusive mode probes
   the driver for the widest PCM format at the engine rate (32-bit, 24-in-32, 24, 16-bit; stereo then
-  mono), falls back from 768 kHz down to 8 kHz, and honours WASAPI's buffer-alignment and device-period rules.
-* Each stream is decoupled through a lock-free ring buffer whose reader resamples (windowed sinc or
-  Hermite) under a slow PI controller (in milliseconds, so it behaves the same at 48 and 768 kHz) that
-  learns the clock drift between devices. Nothing stalls when a device disappears.
+  mono), falls back from 768 kHz down to 8 kHz, and follows WASAPI's buffer-alignment and device-period rules.
+* Each stream has its own lock-free ring buffer, so the other devices keep running when one disappears.
+  The reader resamples (windowed sinc or Hermite) under a slow PI controller that learns the clock drift
+  between devices. It works in milliseconds, so it behaves the same at 48 and 768 kHz.
 * DSP: RBJ biquads (EQ), stereo-linked gate with hold, feed-forward soft-knee compressor with auto
   make-up, transient (keyboard-click) suppressor with look-ahead, click-free gain ramps. EQ cells use
   Voicemeeter's type numbering; Equalizer APO's PK/LS/LSC/HS/HSC/LP/HP/NO/BP map onto them.

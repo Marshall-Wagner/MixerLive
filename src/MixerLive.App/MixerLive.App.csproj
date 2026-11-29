@@ -15,7 +15,7 @@
     <ApplicationIcon>app.ico</ApplicationIcon>
     <Product>MixerLive</Product>
     <AssemblyTitle>MixerLive</AssemblyTitle>
-    <Version>0.2.0</Version>
+    <Version>0.2.1</Version>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <Platforms>AnyCPU;x64</Platforms>
     <!-- WFO0003: the WinForms analyzer wants DPI settings in code, but this is a WPF app (manifest is correct for WPF). -->
