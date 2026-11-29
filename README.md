@@ -221,7 +221,7 @@ card's control panel:
 | **Latency** | safety margin for every device: Low = least delay, Normal, Safe = fewest crackles |
 | **Resampler** | Best (recommended) or Fast, see *Resampler quality* |
 
-![The Audio settings window at 768 kHz, with the latency of each open device in the Status box](images/audio-settings.png)
+![The Audio settings window at 768 kHz, with the format and latency of each open device in the Status box](images/audio-settings.png)
 
 The Status box lists every open device with the format it runs at (bit depth and sample rate) and the
 resulting input and output latency in samples and milliseconds. With **EXCL** the format is the one
