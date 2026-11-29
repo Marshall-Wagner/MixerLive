@@ -46,6 +46,8 @@ public sealed class RenderStream : IDisposable
     public int DeviceChannels { get; private set; }
     public int BufferFrames { get; private set; }
     public bool SoftwareConvert { get; private set; }
+    /// <summary>Bit depth and rate the device runs at, e.g. "32-bit 768 kHz"; empty if unknown.</summary>
+    public string FormatText { get; private set; } = "";
     public long FramesRendered => Volatile.Read(ref _frames);
     public bool Faulted => _faulted;
     public string? FaultMessage { get; private set; }
@@ -140,6 +142,8 @@ public sealed class RenderStream : IDisposable
         }
         ValidBits = Format.BitsPerSample;
         PeriodMs = _sharedBufferMs;
+        // Windows mixes in float, so the bit depth that reaches the device is the Sound settings one.
+        FormatText = WaveFormats.SoundSettingsFormat(_device) ?? "";
     }
 
     private void OpenExclusive()
@@ -152,6 +156,7 @@ public sealed class RenderStream : IDisposable
         ValidBits = validBits;
         PeriodMs = period / 10_000.0;
         SoftwareConvert = fmt.SampleRate != _engineRate;
+        FormatText = WaveFormats.BitDepthText(fmt, validBits);
     }
 
     public void Start()

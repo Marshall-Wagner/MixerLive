@@ -54,6 +54,60 @@ public static class WaveFormats
     }
 
     public static string RateText(int hz) => hz % 1000 == 0 ? $"{hz / 1000} kHz" : $"{hz / 1000.0:0.#} kHz";
+
+    /// <summary>
+    /// Bit depth and rate the way Windows' Sound settings word them: "32-bit 768 kHz", "24-bit 192 kHz"
+    /// (24 valid bits in a 32-bit container count as 24), "32-bit float 48 kHz".
+    /// </summary>
+    public static string BitDepthText(int bits, bool isFloat, int rate) => $"{bits}-bit{(isFloat ? " float" : "")} {RateText(rate)}";
+
+    public static string BitDepthText(WaveFormat f, int validBits)
+    {
+        bool isFloat = IsFloat(f);
+        int bits = !isFloat && validBits > 0 && validBits < f.BitsPerSample ? validBits : f.BitsPerSample;
+        return BitDepthText(bits, isFloat, f.SampleRate);
+    }
+
+    /// <summary>
+    /// Reads a WAVEFORMATEX or WAVEFORMATEXTENSIBLE as raw bytes (how Windows stores a device's Sound settings
+    /// format) into <see cref="BitDepthText(int, bool, int)"/> wording. Null if the bytes are not PCM or float.
+    /// </summary>
+    public static string? BitDepthText(byte[]? waveFormat)
+    {
+        if (waveFormat is not { Length: >= 16 }) return null;
+        int tag = BitConverter.ToUInt16(waveFormat, 0);
+        int rate = BitConverter.ToInt32(waveFormat, 4);
+        int bits = BitConverter.ToUInt16(waveFormat, 14);
+        if (rate <= 0 || bits <= 0) return null;
+        switch (tag)
+        {
+            case 1: return BitDepthText(bits, false, rate);    // WAVE_FORMAT_PCM
+            case 3: return BitDepthText(bits, true, rate);     // WAVE_FORMAT_IEEE_FLOAT
+            case 0xFFFE:                                        // WAVE_FORMAT_EXTENSIBLE
+                if (waveFormat.Length < 40) return null;
+                int valid = BitConverter.ToUInt16(waveFormat, 18);
+                var sub = new Guid(waveFormat.AsSpan(24, 16));
+                if (sub == SubtypeFloat) return BitDepthText(bits, true, rate);
+                if (sub == SubtypePcm) return BitDepthText(valid > 0 && valid < bits ? valid : bits, false, rate);
+                return null;
+            default: return null;
+        }
+    }
+
+    /// <summary>The device's format as set in Windows' Sound settings (what shared mode runs it at), or null if Windows does not say.</summary>
+    public static string? SoundSettingsFormat(MMDevice device)
+    {
+        try
+        {
+            var store = device.Properties;
+            if (!store.Contains(PropertyKeys.PKEY_AudioEngine_DeviceFormat)) return null;
+            return BitDepthText(store[PropertyKeys.PKEY_AudioEngine_DeviceFormat].Value as byte[]);
+        }
+        catch (Exception)
+        {
+            return null;   // only for display; a device that will not say just shows no format
+        }
+    }
 }
 
 /// <summary>Shared logic for opening a WASAPI stream in exclusive mode.</summary>

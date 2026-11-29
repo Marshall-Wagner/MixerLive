@@ -221,8 +221,11 @@ public sealed class AudioEngine : IDisposable
     public ChannelStatus StripStatus(int index) => _strips[index].Status;
     public ChannelStatus BusStatus(int index) => _buses[index].Status;
 
-    /// <summary>A device that is currently open, with the buffer its driver or Windows delivers in.</summary>
-    public sealed record OpenDevice(string Channel, string Device, bool IsInput, bool Exclusive, double PeriodMs);
+    /// <summary>
+    /// A device that is currently open, with the buffer its driver or Windows delivers in and its format
+    /// ("32-bit 768 kHz": the exclusive format, or the Sound settings one in shared mode; empty if unknown).
+    /// </summary>
+    public sealed record OpenDevice(string Channel, string Device, bool IsInput, bool Exclusive, double PeriodMs, string Format);
 
     /// <summary>The devices currently open, for latency displays.</summary>
     public IReadOnlyList<OpenDevice> OpenDevices()
@@ -235,13 +238,13 @@ public sealed class AudioEngine : IDisposable
             {
                 if (rt.Stream is { Faulted: false } s)
                     list.Add(new OpenDevice(string.IsNullOrWhiteSpace(rt.Settings.Label) ? $"Input {rt.Settings.Index + 1}" : rt.Settings.Label,
-                        s.DeviceName, true, s.Exclusive, s.PeriodMs));
+                        s.DeviceName, true, s.Exclusive, s.PeriodMs, s.FormatText));
             }
             foreach (var rt in _buses)
             {
                 if (rt.Stream is { Faulted: false } s)
                     list.Add(new OpenDevice(MixerProfile.BusName(rt.Settings.Index) + (string.IsNullOrWhiteSpace(rt.Settings.Label) ? "" : $" {rt.Settings.Label}"),
-                        s.DeviceName, false, s.Exclusive, s.PeriodMs));
+                        s.DeviceName, false, s.Exclusive, s.PeriodMs, s.FormatText));
             }
         }
         finally

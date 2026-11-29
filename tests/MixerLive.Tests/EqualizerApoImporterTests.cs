@@ -181,4 +181,47 @@ public class WaveFormatsTests
         Assert.Equal("16-bit PCM 44.1 kHz", WaveFormats.Describe(f441, 16));
         Assert.Equal(SampleKind.Pcm16, SampleConvert.Detect(f441));
     }
+
+    [Fact]
+    public void Bit_depth_text_counts_the_valid_bits()
+    {
+        Assert.Equal("32-bit 768 kHz", WaveFormats.BitDepthText(WaveFormats.PcmExtensible(768000, 2, 32, 32), 32));
+        Assert.Equal("24-bit 192 kHz", WaveFormats.BitDepthText(WaveFormats.PcmExtensible(192000, 2, 32, 24), 24));
+        Assert.Equal("16-bit 44.1 kHz", WaveFormats.BitDepthText(WaveFormats.PcmExtensible(44100, 2, 16, 16), 16));
+        Assert.Equal("32-bit float 48 kHz", WaveFormats.BitDepthText(NAudio.Wave.WaveFormat.CreateIeeeFloatWaveFormat(48000, 2), 32));
+    }
+
+    /// <summary>A WAVEFORMATEX(TENSIBLE) as raw bytes, the way Windows stores a device's Sound settings format.</summary>
+    private static byte[] Blob(int tag, int rate, int bits, int valid = 0, Guid? subFormat = null)
+    {
+        var b = new byte[tag == 0xFFFE ? 40 : 18];
+        BitConverter.TryWriteBytes(b.AsSpan(0), (ushort)tag);
+        BitConverter.TryWriteBytes(b.AsSpan(2), (ushort)2);
+        BitConverter.TryWriteBytes(b.AsSpan(4), rate);
+        BitConverter.TryWriteBytes(b.AsSpan(14), (ushort)bits);
+        if (tag == 0xFFFE)
+        {
+            BitConverter.TryWriteBytes(b.AsSpan(16), (ushort)22);
+            BitConverter.TryWriteBytes(b.AsSpan(18), (ushort)valid);
+            subFormat!.Value.TryWriteBytes(b.AsSpan(24));
+        }
+        return b;
+    }
+
+    [Fact]
+    public void Sound_settings_format_bytes_are_read()
+    {
+        Assert.Equal("24-bit 192 kHz", WaveFormats.BitDepthText(Blob(0xFFFE, 192000, 32, 24, WaveFormats.SubtypePcm)));
+        Assert.Equal("24-bit 48 kHz", WaveFormats.BitDepthText(Blob(0xFFFE, 48000, 24, 24, WaveFormats.SubtypePcm)));
+        Assert.Equal("32-bit 384 kHz", WaveFormats.BitDepthText(Blob(0xFFFE, 384000, 32, 32, WaveFormats.SubtypePcm)));
+        Assert.Equal("32-bit float 48 kHz", WaveFormats.BitDepthText(Blob(0xFFFE, 48000, 32, 32, WaveFormats.SubtypeFloat)));
+        Assert.Equal("16-bit 44.1 kHz", WaveFormats.BitDepthText(Blob(1, 44100, 16)));
+        Assert.Equal("32-bit float 96 kHz", WaveFormats.BitDepthText(Blob(3, 96000, 32)));
+
+        Assert.Null(WaveFormats.BitDepthText((byte[]?)null));
+        Assert.Null(WaveFormats.BitDepthText(new byte[10]));                                  // too short
+        Assert.Null(WaveFormats.BitDepthText(Blob(0x55, 48000, 16)));                         // MP3, not PCM
+        Assert.Null(WaveFormats.BitDepthText(Blob(0xFFFE, 48000, 16, 16, Guid.NewGuid())));  // unknown sub-format
+        Assert.Null(WaveFormats.BitDepthText(Blob(0xFFFE, 48000, 16, 16, WaveFormats.SubtypePcm)[..30])); // cut off
+    }
 }

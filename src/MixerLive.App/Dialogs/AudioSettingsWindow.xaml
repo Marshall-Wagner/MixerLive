@@ -120,15 +120,17 @@
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" SharedSizeGroup="Kind"/>
                                     <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Format"/>
                                     <ColumnDefinition Width="Auto" SharedSizeGroup="Samples"/>
                                     <ColumnDefinition Width="Auto" SharedSizeGroup="Ms"/>
                                     <ColumnDefinition Width="Auto" SharedSizeGroup="Excl"/>
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="{Binding Kind}" Margin="0,0,12,0"/>
                                 <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
-                                <TextBlock Grid.Column="2" Text="{Binding Samples}" HorizontalAlignment="Right" Margin="12,0,0,0"/>
-                                <TextBlock Grid.Column="3" Text="{Binding Ms}" HorizontalAlignment="Right" Margin="12,0,0,0"/>
-                                <TextBlock Grid.Column="4" Text="{Binding Excl}" Margin="12,0,0,0"/>
+                                <TextBlock Grid.Column="2" Text="{Binding Format}" Margin="12,0,0,0"/>
+                                <TextBlock Grid.Column="3" Text="{Binding Samples}" HorizontalAlignment="Right" Margin="12,0,0,0"/>
+                                <TextBlock Grid.Column="4" Text="{Binding Ms}" HorizontalAlignment="Right" Margin="12,0,0,0"/>
+                                <TextBlock Grid.Column="5" Text="{Binding Excl}" Margin="12,0,0,0"/>
                             </Grid>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>

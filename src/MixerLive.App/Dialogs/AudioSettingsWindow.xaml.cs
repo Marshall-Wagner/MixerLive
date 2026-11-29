@@ -17,7 +17,7 @@ public partial class AudioSettingsWindow : Window
     private sealed record RateChoice(int Hz, string Label);
     private sealed record BlockChoice(double Ms, int Frames, string Label);
     /// <summary>One line of the Status table.</summary>
-    private sealed record DeviceRow(string Kind, string Name, string Samples, string Ms, string Excl);
+    private sealed record DeviceRow(string Kind, string Name, string Format, string Samples, string Ms, string Excl);
 
     private readonly AudioEngine _engine;
     private bool _ready;
@@ -158,13 +158,14 @@ public partial class AudioSettingsWindow : Window
                 : EngineOptions.PresetExclusiveBufferMs(preset);
             double ms = d.IsInput ? period + input + block : output + period;
             int samples = (int)Math.Round(ms * rate / 1000.0);
-            rows.Add(new DeviceRow(d.IsInput ? "Input" : "Output", d.Channel, $"{samples:N0} samples", $"({ms:0.0} ms)", d.Exclusive ? "EXCL" : ""));
+            rows.Add(new DeviceRow(d.IsInput ? "Input" : "Output", d.Channel, d.Format, $"{samples:N0} samples", $"({ms:0.0} ms)", d.Exclusive ? "EXCL" : ""));
         }
         NoDeviceText.Visibility = rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         DeviceList.Visibility = rows.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
         DeviceList.ItemsSource = rows;
-        StatusNote.Text = "Approximate latency MixerLive adds for each device that is open right now, for the values chosen above. " +
-                          "Input = the device's buffer + input buffer + buffer size; output = output buffer + the device's buffer. Driver and USB delays come on top.";
+        StatusNote.Text = "Each device that is open right now, with the format it runs at and the approximate latency MixerLive adds for the values chosen above. " +
+                          "With EXCL, the format is the one MixerLive opened the device with. Without EXCL, it is the one set in Windows' Sound settings. " +
+                          "Input latency = the device's buffer + input buffer + buffer size. Output latency = output buffer + the device's buffer. Driver and USB delays come on top.";
     }
 
     private static int? Value(TextBox box)

@@ -44,6 +44,8 @@ public sealed class CaptureStream : IDisposable
     public int SourceRate { get; private set; }
     public int SourceChannels { get; private set; }
     public bool SoftwareConvert { get; private set; }
+    /// <summary>Bit depth and rate the device runs at, e.g. "24-bit 192 kHz"; empty if unknown.</summary>
+    public string FormatText { get; private set; } = "";
     public long FramesCaptured => Volatile.Read(ref _frames);
     public bool Faulted => _faulted;
     public string? FaultMessage { get; private set; }
@@ -126,6 +128,8 @@ public sealed class CaptureStream : IDisposable
         }
         ValidBits = Format.BitsPerSample;
         PeriodMs = 10;
+        // Windows mixes in float, so the bit depth that reaches the device is the Sound settings one.
+        FormatText = WaveFormats.SoundSettingsFormat(_device) ?? "";
     }
 
     private void OpenExclusive()
@@ -138,6 +142,7 @@ public sealed class CaptureStream : IDisposable
         ValidBits = validBits;
         PeriodMs = period / 10_000.0;
         SoftwareConvert = fmt.SampleRate != _engineRate;
+        FormatText = WaveFormats.BitDepthText(fmt, validBits);
     }
 
     public void Start()
