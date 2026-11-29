@@ -8,8 +8,8 @@ using Xunit;
 namespace MixerLive.Tests;
 
 /// <summary>
-/// Every palette (Dark.xaml, Light.xaml and the colour theme built in code) must define the same colours, every
-/// colour the windows ask for must exist, and the colour theme must stay readable whatever colour is picked.
+/// Every palette (Dark.xaml, Light.xaml and the color theme built in code) must define the same colors, every
+/// color the windows ask for must exist, and the color theme must stay readable whatever color is picked.
 /// </summary>
 public class ThemeTests
 {
@@ -45,7 +45,7 @@ public class ThemeTests
         Assert.NotEmpty(dark);
         var palettes = Directory.GetFiles(Path.Combine(AppDir(), "Themes"), "*.xaml")
             .Select(f => (Name: Path.GetFileName(f), Keys: Keys(f)))
-            .Append(("colour theme", ThemePalette.DarkWithColor("#6E3CBC").Keys.ToHashSet()));
+            .Append(("color theme", ThemePalette.DarkWithColor("#6E3CBC").Keys.ToHashSet()));
         foreach (var (name, keys) in palettes)
         {
             Assert.True(!dark.Except(keys).Any(), $"{name} is missing {string.Join(", ", dark.Except(keys))}");
@@ -92,8 +92,8 @@ public class ThemeTests
         Assert.True(File.Exists(Path.Combine(themes, "Light.xaml")));
     }
 
-    /// <summary>The presets plus 200 random colours (fixed seed) across the whole range, very dark and very light included.</summary>
-    public static IEnumerable<object[]> Colours()
+    /// <summary>The presets plus 200 random colors (fixed seed) across the whole range, very dark and very light included.</summary>
+    public static IEnumerable<object[]> Colors()
     {
         foreach (var p in ThemePalette.Presets) yield return [p.Hex];
         foreach (var hex in new[] { "#000000", "#FFFFFF", "#FF0000", "#00FF00", "#0000FF", "#FFFF00", "#808080", "#3A0A10", "#F3C13A" })
@@ -103,7 +103,7 @@ public class ThemeTests
     }
 
     [Theory]
-    [MemberData(nameof(Colours))]
+    [MemberData(nameof(Colors))]
     public void The_colour_theme_stays_readable_whatever_colour_is_picked(string hex)
     {
         var p = ThemePalette.DarkWithColor(hex);
@@ -151,7 +151,7 @@ public class ThemeTests
     [InlineData("purple", false, null)]
     [InlineData("#GG0000", false, null)]
     [InlineData("", false, null)]
-    public void Colour_codes_are_checked_and_tidied(string text, bool ok, string? expected)
+    public void Color_codes_are_checked_and_tidied(string text, bool ok, string? expected)
     {
         Assert.Equal(ok, ThemePalette.TryNormalize(text, out string hex));
         if (ok) Assert.Equal(expected, hex);
@@ -176,7 +176,7 @@ public class ThemeTests
     [InlineData("DarkBlue", "Blue")]
     public void Test_build_themes_load_as_the_colour_theme_and_keep_every_other_setting(string saved, string preset)
     {
-        // What a 0.2 test build wrote (the user's real file had "Theme": "DarkRed").
+        // What a 0.2 test build wrote.
         string json = $$"""
             { "SampleRate": 768000, "Latency": "Normal", "Resampler": "Best",
               "Advanced": { "BlockMs": 2.6666666666666665 }, "AutoStartEngine": true, "Theme": "{{saved}}" }
@@ -192,7 +192,7 @@ public class ThemeTests
     [Fact]
     public void A_damaged_colour_falls_back_to_the_default()
     {
-        var s = new AppSettings { Theme = AppTheme.Color, ThemeColor = "not a colour" };
+        var s = new AppSettings { Theme = AppTheme.Color, ThemeColor = "not a color" };
         s.NormalizeTheme();
         Assert.Equal(ThemePalette.DefaultColor, s.ThemeColor);
     }

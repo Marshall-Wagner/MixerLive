@@ -99,8 +99,8 @@ the download contains everything it needs.
    with your current settings. You see a preview of every strip and bus, including whether each device was
    found, before anything is applied. You can repeat this at any time with **Import Voicemeeter settings...**
    (any saved `.xml` works).
-5. Check the device boxes. Hardware inputs and A1-A3 come from the import; virtual input 1/2 default to
-   `Voicemeeter Input` / `Voicemeeter AUX Input`; B1 defaults to VB-CABLE's `CABLE Input`.
+5. Check the device boxes. Hardware inputs and A1-A3 come from the import. Virtual input 1/2 default to
+   `Voicemeeter Input` / `Voicemeeter AUX Input`, and B1 defaults to VB-CABLE's `CABLE Input`.
 6. Tick **Run at Windows sign-in** in the status bar. MixerLive then starts hidden in the tray at sign-in.
    Left-click the tray icon to open the mixer, close the window to hide it again.
 
@@ -113,7 +113,7 @@ MixerLive does not install a virtual audio driver. It uses virtual devices that 
 | What for | Device | Where it comes from |
 |---|---|---|
 | Apps and games play **into** the mixer (virtual inputs, e.g. a SYSTEM strip) | `Voicemeeter Input`, `Voicemeeter AUX Input` | Installing [Voicemeeter Banana](https://vb-audio.com/Voicemeeter/banana.htm). The devices keep working while Voicemeeter itself is closed: apps play into them and MixerLive picks the sound up by loopback. Any other virtual playback device works too. |
-| Other apps **record** from the mixer (virtual outputs B1/B2, e.g. your processed microphone for Discord, games or OBS) | `CABLE Input`; apps record from `CABLE Output` | [VB-CABLE](https://vb-audio.com/Cable/) (free), or any other virtual cable |
+| Other apps **record** from the mixer (virtual outputs B1/B2, e.g. your processed microphone for Discord, games or OBS) | `CABLE Input`. Apps record from `CABLE Output` | [VB-CABLE](https://vb-audio.com/Cable/) (free), or any other virtual cable |
 
 So if you are switching from Voicemeeter: **keep Voicemeeter installed, just don't run it.** Uninstalling
 it removes `Voicemeeter Input`. VB-Audio's software is donationware. If you rely on their devices, consider
@@ -130,15 +130,15 @@ the SYSTEM strip, and send your real speakers or headphones from bus A1.
 | Outputs | A1-A3 to any playback device, B1-B2 to a virtual cable's playback side |
 | Per strip | fader with a dB scale and editable dB and volume % boxes, mute, solo, mono, A1/A2/A3/B1/B2 routing, gate + compressor + parametric EQ + **KEYS** keyboard-click suppressor (hardware strips), bass/mid/treble (virtual strips), exclusive mode (hardware strips), level meter |
 | Per bus | fader with a dB scale and editable dB and volume % boxes, DEVICE slider for the output device's own volume (A1-A3), mute, mono, exclusive mode, parametric EQ with preamp: 6 cells per channel in Voicemeeter's layout, up to 32 after importing an EQ file, level meter |
-| Engine | 32-bit float processing at 44.1, 48, 96, 192, 384 or 768 kHz; sample rate, buffer size (in samples), latency and resampler all live in one **Audio settings...** window; drift-corrected ring buffers per device |
+| Engine | 32-bit float processing at 44.1, 48, 96, 192, 384 or 768 kHz. Sample rate, buffer size (in samples), latency and resampler all live in one **Audio settings...** window. Drift-corrected ring buffers per device |
 | Resampler | **Best**: 128-tap Kaiser-windowed sinc, passband flat to ±0.001 dB, images and aliases below -119 dB. **Fast**: 4-point Hermite for weak CPUs |
 | Devices | hot-plug aware: a missing device shows *Waiting for device* and binds when it appears, and a device that disappears or is taken by another program is bound again automatically |
 | Startup | **Run at Windows sign-in** registers a per-user Task Scheduler logon task (8 s delay, normal priority, no time limit) |
 | Import | Voicemeeter Banana settings (`VoicemeeterBanana_LastSettings.xml` or any saved `.xml`): devices, labels, routing, faders, mute/solo/mono, gate, comp, strip EQ, bus EQ. EQ presets as .txt files (`Preamp:` / `Filter N: ON PK Fc ... Gain ... Q ...` lines, as written by PEQdB, AutoEq, REW and Equalizer APO) |
-| Profiles | **Save profile as...** exports the whole mixer plus the audio settings to one `.json` file; **Load profile...** loads it and asks before applying audio settings that differ from yours. Lock and tray preferences stay on the PC |
-| Meters | OBS-style: a bar per channel from -60 to 0 dBFS over a dark green / yellow / red background (yellow from -20, red from -9), dB scale every 6 dB, a peak-hold line that stays for 2 s; the number on top is the loudest peak of the last 2 s and turns red at 0.0 dBFS or more (clipping). Strip meters are pre-fader, bus meters show what goes to the device; a bus without a device is not mixed and reads silence |
+| Profiles | **Save profile as...** exports the whole mixer plus the audio settings to one `.json` file. **Load profile...** loads it and asks before applying audio settings that differ from yours. Lock and tray preferences stay on the PC |
+| Meters | OBS-style: a bar per channel from -60 to 0 dBFS over a dark green / yellow / red background (yellow from -20, red from -9), dB scale every 6 dB, a peak-hold line that stays for 2 s. The number on top is the loudest peak of the last 2 s and turns red at 0.0 dBFS or more (clipping). Strip meters are pre-fader, bus meters show what goes to the device, and a bus without a device is not mixed and reads silence |
 | Lock | **Lock** button in the top bar (and *Lock settings* in the tray menu), like Voicemeeter's *Lock GUI* |
-| Theme | **Theme...** in the status bar: **Dark** (default, yellow highlights), **Dark with a color** (near-black; edges, faders, headings and buttons that are on take the color: presets Blue, Red, Purple, Green, Teal, Orange and Pink, or any `#RRGGBB` code), **Light**, or **Match Windows** (Dark or Light, following *Settings > Personalization > Colors > Choose your mode*). Text is kept readable (at least 4.5:1 contrast) whatever color you pick; with a red, buttons that are on light up white so MUTE stays the only red button. Changes show while you pick, title bars included; the meter colors are the same in every theme. Not affected by Lock, since it never touches the audio |
+| Theme | **Theme...** in the status bar: **Dark** (default, yellow highlights), **Dark with a color** (near-black. Edges, faders, headings and buttons that are on take the color. Presets: Blue, Red, Purple, Green, Teal, Orange and Pink, or any `#RRGGBB` code), **Light**, or **Match Windows** (Dark or Light, following *Settings > Personalization > Colors > Choose your mode*). Text is kept readable (at least 4.5:1 contrast) whatever color you pick. With a red, buttons that are on light up white so MUTE stays the only red button. Changes show while you pick, title bars included. The meter colors are the same in every theme. Not affected by Lock, since it never touches the audio |
 | Footprint | mixer thread on a desktop Ryzen 9: 0.5 % of one core at 48 kHz, 3.6 % at 384 kHz, 7.5 % at 768 kHz with the Best resampler (3 % with Fast) |
 
 The screenshots in this README use the Orange and Purple presets of **Dark with a color**. A fresh install
@@ -214,7 +214,7 @@ light **B1** on the microphone strip (and turn off A1 unless you want to hear yo
 |---|---|---|
 | Fader + **dB** box | the mixer's gain for that strip or bus | -inf (off) to +12 dB. Type a value and press Enter, or use the mouse wheel or the Up/Down keys: ±1 dB, Ctrl ±0.1 dB. Double-click the fader for 0 dB. |
 | **%** box next to it | the same gain, shown as loudness % | 100 % = 0 dB, 50 % = half as loud (-10 dB), 25 % = -20 dB, 10 % is about -33 dB, 0 % = off, up to 230 % (+12 dB). Wheel or Up/Down keys: ±2 %, Ctrl ±0.5 %. |
-| **DEVICE** slider (A1-A3) | the output device's own volume, the same slider as in Windows Sound settings | On USB DACs this is usually the DAC's hardware volume, so it also works in exclusive mode. Greyed out when a device without hardware volume runs in exclusive mode. |
+| **DEVICE** slider (A1-A3) | the output device's own volume, the same slider as in Windows Sound settings | On USB DACs this is usually the DAC's hardware volume, so it also works in exclusive mode. Grayed out when a device without hardware volume runs in exclusive mode. |
 
 Windows' volume keys and taskbar slider act on the *default playback device*, normally `Voicemeeter
 Input`, not on the device behind bus A1. Use the bus controls for the headphones or speakers.
@@ -226,7 +226,7 @@ card's control panel:
 
 | Setting | What it does |
 |---|---|
-| **Sample rate** | the rate the mixer runs at (44.1 to 768 kHz); match your DAC's exclusive-mode rate |
+| **Sample rate** | the rate the mixer runs at (44.1 to 768 kHz). Match your DAC's exclusive-mode rate |
 | **Buffer size** | audio the mixer handles at a time, in samples (power-of-two sizes between 1 and 25 ms, plus the 5 ms default) |
 | **Latency** | safety margin for every device: Low = least delay, Normal, Safe = fewest crackles |
 | **Resampler** | Best (recommended) or Fast, see *Resampler quality* |
@@ -244,7 +244,7 @@ depends on your hardware. **Show expert settings** exposes the individual buffer
 | Input buffer | captured audio kept ahead of the mixer, per input strip | 12 / 20 / 40 ms |
 | Output buffer | mixed audio kept ahead of each output stream | 20 / 25 / 50 ms |
 | Windows output buffer | buffer requested from Windows for shared-mode outputs | 15 / 20 / 40 ms |
-| Device buffer (exclusive) | buffer requested from the driver for EXCL inputs and outputs; the driver's minimum wins if larger | at least 3 / 10 / 20 ms |
+| Device buffer (exclusive) | buffer requested from the driver for EXCL inputs and outputs. The driver's minimum wins if larger | at least 3 / 10 / 20 ms |
 
 Input latency is roughly the device's buffer + input buffer + mixer block, and output latency is roughly
 output buffer + the device's buffer. Driver and USB delays come on top. Shared-mode inputs always arrive in 10 ms packets, so
@@ -258,7 +258,7 @@ drift and, when a device cannot run at the engine rate, converts the rate.
 
 | | Best (default) | Fast |
 |---|---|---|
-| Method | 128-tap Kaiser-windowed sinc (β = 10), 128 phases with linear blending, SIMD over stereo frames; kernel stretched when down-sampling so it also anti-aliases | 4-point Hermite cubic |
+| Method | 128-tap Kaiser-windowed sinc (β = 10), 128 phases with linear blending, SIMD over stereo frames. The kernel is stretched when down-sampling so it also anti-aliases | 4-point Hermite cubic |
 | Passband at 48 kHz, 1 / 15 / 19 kHz | 0.000 / 0.000 / -0.001 dB | 0 / -0.3 / -2.8 dB |
 | Images when up-sampling 48 to 192 kHz | -119 to -124 dB | -29 to -56 dB |
 | Alias of a 60 kHz tone when down-sampling 192 to 48 kHz | -124 dB | 0 dB (no filter) |
@@ -271,8 +271,8 @@ code path and reads levels with a windowed single-bin DFT.
 
 Click **Lock** in the top bar, or tick *Lock settings* in the tray menu. While locked, strips and buses
 ignore clicks, the mouse wheel and the keyboard. *Stop engine*, the import/load buttons and the status-bar
-check boxes are greyed out. *Audio settings...* still opens, but read-only: you can see the settings and the
-Status box, not change them. Meters, *Restart engine*, *Save profile as...*, *Theme...*, *Logs* and *Exit*
+check boxes are grayed out. *Audio settings...* still opens read-only: you can see the settings and the
+Status box but can't change them. Meters, *Restart engine*, *Save profile as...*, *Theme...*, *Logs* and *Exit*
 keep working. The lock is saved, so the mixer comes back locked after a restart.
 
 ## Troubleshooting
@@ -284,10 +284,10 @@ keep working. The lock is saved, so the mixer comes back locked after a restart.
   per-channel *buffer resyncs* counter under the fader: a steadily rising count means the device clock is
   wandering more than 0.2 %.
 * **No sound from apps**: make sure Windows' default playback device is `Voicemeeter Input` and that the
-  SYSTEM strip has A1 lit; the SYSTEM meter should move when something plays.
+  SYSTEM strip has A1 lit. The SYSTEM meter should move when something plays.
 * **Equalizer APO's headphone EQ stopped working after turning on EXCL**: this is expected. Load the same `.txt`
   into the bus EQ (see above).
-* **Doesn't start at sign-in**: open Task Scheduler, task *MixerLive*; it runs under your account 8 seconds
+* **Doesn't start at sign-in**: open Task Scheduler, task *MixerLive*. It runs under your account 8 seconds
   after sign-in. If you moved `MixerLive.exe`, untick and re-tick **Run at Windows sign-in**.
 * **Voicemeeter's own "run at startup" stopped working at some point**: Windows 11 can switch startup
   shortcuts off in *Settings > Apps > Startup* (and some updates reset that list). MixerLive avoids this
@@ -313,7 +313,7 @@ keep working. The lock is saved, so the mixer comes back locked after a restart.
 | `--block <ms>` | mixer block length for this session (1-50 ms) |
 | `--lock` | start with the mixer locked (saved only if you change the lock in the UI) |
 | `--selftest [seconds]` | no UI: open all devices, run the engine, print a per-channel report, exit (also written to `%APPDATA%\MixerLive\selftest-report.txt`) |
-| `--test-instance` | run next to an already running MixerLive; the saved profile and settings are never written |
+| `--test-instance` | run next to an already running MixerLive. The saved profile and settings are never written |
 | `--snapshot <file.png>` | debug: render the window off-screen to a PNG after 5 s and exit (implies `--test-instance`) |
 | `--open-audio-settings` | debug: with `--snapshot`, also render the Audio settings window to `<file>.audio-settings.png` |
 | `--open-eq <0-4>` | debug: open the EQ window of bus A1..B2 after start |
@@ -323,7 +323,7 @@ keep working. The lock is saved, so the mixer comes back locked after a restart.
 Needs the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 * `build-release.cmd` builds the self-contained release `dist\MixerLive.exe`.
-* `dotnet build` builds everything; `dotnet test` runs the unit tests; `MixerLive.exe --selftest 10`
+* `dotnet build` builds everything, `dotnet test` runs the unit tests, and `MixerLive.exe --selftest 10`
   exercises the real audio path on your devices.
 
 ### How it works
@@ -366,4 +366,4 @@ tests/MixerLive.Tests xunit: importers, device-name matching, ring/drift control
 ## License and credits
 
 MixerLive is released under the [MIT License](LICENSE). It uses [NAudio](https://github.com/naudio/NAudio)
-(MIT) and the .NET runtime (MIT); see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+(MIT) and the .NET runtime (MIT). See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

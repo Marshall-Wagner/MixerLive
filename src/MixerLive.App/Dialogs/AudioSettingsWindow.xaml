@@ -152,7 +152,7 @@
                       Checked="ExpertToggled" Unchecked="ExpertToggled"/>
         <StackPanel x:Name="ExpertPane" Visibility="Collapsed" Margin="0,8,0,0">
             <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,0,6"
-                       Text="The Latency setting above chooses these for you. Fill in a box only to override that one value; leave it empty to keep Latency's choice."/>
+                       Text="The Latency setting above chooses these for you. Fill in a box only to override that one value. Leave it empty to keep Latency's choice."/>
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>

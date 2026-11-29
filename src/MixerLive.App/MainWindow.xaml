@@ -33,9 +33,9 @@
         </Style>
 
         <!-- ================= OBS-STYLE VERTICAL SLIDER ================= -->
-        <!-- Thin track, blue from the bottom up to the handle, grey above, classic flat white handle.
+        <!-- Thin track, blue from the bottom up to the handle, gray above, classic flat white handle.
              The whole 20 px width is clickable; PART_Track stays so FaderScale can line its numbers up.
-             Fill and track colours come from the theme (FaderFillBrush, FaderTrackBrush); the white handle is the same in both. -->
+             Fill and track colors come from the theme (FaderFillBrush, FaderTrackBrush); the white handle is the same in both. -->
 
         <Style x:Key="FaderTrackButton" TargetType="RepeatButton">
             <Setter Property="OverridesDefaultStyle" Value="True"/>
@@ -162,7 +162,7 @@
                         <ToggleButton Content="MONO" IsChecked="{Binding Mono}" Margin="1"/>
                         <ToggleButton Content="SOLO" IsChecked="{Binding Solo}" Margin="1"/>
                         <ToggleButton Content="EXCL" IsChecked="{Binding Exclusive}" Margin="1" Visibility="{Binding IsHardware, Converter={StaticResource BoolToVis}}"
-                                      ToolTip="Exclusive mode: MixerLive owns this device and reads its native format with the smallest driver buffer. Bypasses Windows mixing and system-wide effects such as Equalizer APO on this device; load your EQ .txt file into this channel's EQ instead."/>
+                                      ToolTip="Exclusive mode: MixerLive owns this device and reads its native format with the smallest driver buffer. Bypasses Windows mixing and system-wide effects such as Equalizer APO on this device. Load your EQ .txt file into this channel's EQ instead."/>
                         <ToggleButton Content="MUTE" IsChecked="{Binding Mute}" Margin="1" Tag="{DynamicResource DangerBrush}"/>
                     </UniformGrid>
 
@@ -251,7 +251,7 @@
                             <Slider x:Name="FaderSlider" Style="{StaticResource Fader}" Value="{Binding GainDb}" Height="130" MouseDoubleClick="Fader_MouseDoubleClick" PreviewMouseWheel="Fader_PreviewMouseWheel"/>
                         </StackPanel>
                         <ContentPresenter Grid.Column="1" Content="{Binding Meter}" Margin="8,0,0,0" VerticalAlignment="Center"
-                                          ToolTip="Input level before the fader, in dBFS (0 = the digital maximum). The number on top is the loudest peak of the last 2 seconds; it turns red at 0.0 or more, which means clipping."/>
+                                          ToolTip="Input level before the fader, in dBFS (0 = the digital maximum). The number on top is the loudest peak of the last 2 seconds. It turns red at 0.0 or more, which means clipping."/>
                         <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,0">
                             <TextBox Style="{StaticResource GainBox}" Width="50" Tag="db"
                                      Text="{Binding GainDbText, UpdateSourceTrigger=LostFocus}"
@@ -285,7 +285,7 @@
                     <UniformGrid DockPanel.Dock="Top" Rows="1" Margin="0,0,0,4">
                         <ToggleButton Content="MONO" IsChecked="{Binding Mono}" Margin="1"/>
                         <ToggleButton Content="EXCL" IsChecked="{Binding Exclusive}" Margin="1"
-                                      ToolTip="Exclusive mode: MixerLive owns this device and writes its native format (e.g. 32-bit 768 kHz) with the smallest driver buffer. Bypasses Windows mixing and system-wide effects such as Equalizer APO on this device; load your EQ .txt file into this channel's EQ instead."/>
+                                      ToolTip="Exclusive mode: MixerLive owns this device and writes its native format (e.g. 32-bit 768 kHz) with the smallest driver buffer. Bypasses Windows mixing and system-wide effects such as Equalizer APO on this device. Load your EQ .txt file into this channel's EQ instead."/>
                         <ToggleButton Content="MUTE" IsChecked="{Binding Mute}" Margin="1" Tag="{DynamicResource DangerBrush}"/>
                     </UniformGrid>
                     <!-- Two buttons the same size as the three above (198 px / 3 = 66 each), centred under them. -->
@@ -312,7 +312,7 @@
                             <Slider x:Name="FaderSlider" Style="{StaticResource Fader}" Value="{Binding GainDb}" Height="130" MouseDoubleClick="Fader_MouseDoubleClick" PreviewMouseWheel="Fader_PreviewMouseWheel"/>
                         </StackPanel>
                         <ContentPresenter Grid.Column="1" Content="{Binding Meter}" Margin="8,0,0,0" VerticalAlignment="Center"
-                                          ToolTip="Output level after the EQ and fader: what is sent to the device, in dBFS (0 = the digital maximum). The number on top is the loudest peak of the last 2 seconds; it turns red at 0.0 or more, which means the output clips."/>
+                                          ToolTip="Output level after the EQ and fader: what is sent to the device, in dBFS (0 = the digital maximum). The number on top is the loudest peak of the last 2 seconds. It turns red at 0.0 or more, which means the output clips."/>
 
                         <!-- Device volume: the output device's own Windows volume (hardware on most USB DACs) -->
                         <StackPanel Grid.Column="2" Margin="10,0,0,0" Width="38"
@@ -398,7 +398,7 @@
                     </StackPanel>
                     <Button Content="Logs" Command="{Binding OpenLogsCommand}" Margin="12,0,0,0" Padding="8,3"/>
                 </StackPanel>
-                <!-- Not greyed out by Lock: while locked, the window opens read-only. -->
+                <!-- Not grayed out by Lock: while locked, the window opens read-only. -->
                 <Button DockPanel.Dock="Left" Content="Audio settings..." Command="{Binding OpenAudioSettingsCommand}" Margin="0,0,4,0" Padding="8,3"
                         ToolTip="Sample rate, buffer size, latency and resampler in one place, with the format and latency of each open device. While the mixer is locked, it opens read-only."/>
                 <!-- Theme is not covered by Lock: it only changes how the window looks, never the audio. -->

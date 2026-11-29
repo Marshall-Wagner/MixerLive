@@ -10,9 +10,9 @@ public enum LatencyPreset
 /// <summary>Interpolator used for drift correction and rate conversion.</summary>
 public enum ResampleQuality
 {
-    /// <summary>4-point Hermite: negligible CPU, ~50 dB image rejection, no anti-alias filter.</summary>
+    /// <summary>4-point Hermite: negligible CPU, about 50 dB image rejection, no anti-alias filter.</summary>
     Fast,
-    /// <summary>128-tap windowed sinc: band-limited, ~100 dB, anti-aliasing; a few % CPU per stream at 768 kHz.</summary>
+    /// <summary>128-tap windowed sinc: band-limited, about 100 dB, anti-aliasing; a few % CPU per stream at 768 kHz.</summary>
     Best
 }
 
@@ -26,7 +26,7 @@ public enum AppTheme
     DarkBlue,
     /// <summary>Written only by 0.2 test builds; <see cref="AppSettings.NormalizeTheme"/> turns it into <see cref="Color"/> with the Red preset.</summary>
     DarkRed,
-    /// <summary>"Dark with a colour": <see cref="AppSettings.ThemeColor"/> on a near-black base (see <see cref="ThemePalette"/>).</summary>
+    /// <summary>"Dark with a color": <see cref="AppSettings.ThemeColor"/> on a near-black base (see <see cref="ThemePalette"/>).</summary>
     Color
 }
 
@@ -55,10 +55,10 @@ public sealed class AppSettings
     /// <summary>Window theme. Dark by default (like OBS), whatever Windows uses; settings from older versions load as Dark.</summary>
     public AppTheme Theme { get; set; } = AppTheme.Dark;
 
-    /// <summary>The colour of <see cref="AppTheme.Color"/>, "#RRGGBB". Kept when another theme is chosen.</summary>
+    /// <summary>The color of <see cref="AppTheme.Color"/>, "#RRGGBB". Kept when another theme is chosen.</summary>
     public string ThemeColor { get; set; } = ThemePalette.DefaultColor;
 
-    /// <summary>Maps the test builds' DarkBlue/DarkRed onto the colour theme and repairs an unreadable colour.</summary>
+    /// <summary>Maps the test builds' DarkBlue/DarkRed onto the color theme and repairs an unreadable color.</summary>
     public void NormalizeTheme()
     {
         switch (Theme)

@@ -132,7 +132,7 @@ public static class EqualizerApoImporter
             {
                 string inc = value.Trim('"');
                 string full = Path.IsPathRooted(inc) ? inc : Path.Combine(baseDir ?? Environment.CurrentDirectory, inc);
-                if (depth >= 8) r.Warnings.Add($"Include nesting too deep; skipped {inc}.");
+                if (depth >= 8) r.Warnings.Add($"Includes are nested too deeply. Skipped {inc}.");
                 else if (!File.Exists(full)) r.Warnings.Add($"Included file not found: {full}");
                 else ParseFile(Path.GetFullPath(full), r, depth + 1);
                 continue;
@@ -141,7 +141,7 @@ public static class EqualizerApoImporter
             switch (keyLower)
             {
                 case "channel":
-                    if (ignored.Add(key)) r.Warnings.Add("\"Channel:\" selections are ignored; filters are applied to both channels of the bus.");
+                    if (ignored.Add(key)) r.Warnings.Add("\"Channel:\" selections are ignored. Filters are applied to both channels of the bus.");
                     break;
                 case "graphiceq":
                     if (ignored.Add(key)) r.Warnings.Add("\"GraphicEQ:\" lines are not supported (only parametric filters are imported).");
@@ -216,7 +216,7 @@ public static class EqualizerApoImporter
                 warnings.Add($"All-pass filter at {fc:0} Hz skipped (not supported).");
                 return null;
             default:
-                warnings.Add($"Filter type \"{type}\" at {fc:0} Hz is not supported; skipped.");
+                warnings.Add($"Filter type \"{type}\" at {fc:0} Hz is not supported and was skipped.");
                 return null;
         }
 

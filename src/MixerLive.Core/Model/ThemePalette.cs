@@ -3,9 +3,9 @@ using System.Globalization;
 namespace MixerLive.Core.Model;
 
 /// <summary>
-/// Builds the "Dark with a colour" theme from one colour. Panel and text-box edges, faders and headings take the
-/// colour; everything else is a near-black base lightly tinted toward it. Text colours are lightened until they
-/// reach <see cref="TextContrast"/>, so any colour stays readable. A colour close to MUTE's red makes buttons that
+/// Builds the "Dark with a color" theme from one color. Panel and text-box edges, faders and headings take the
+/// color; everything else is a near-black base lightly tinted toward it. Text colors are lightened until they
+/// reach <see cref="TextContrast"/>, so any color stays readable. A color close to MUTE's red makes buttons that
 /// are on light up white instead, so a routed channel never looks muted.
 /// The keys match Themes/Dark.xaml in the app (a test checks this).
 /// </summary>
@@ -13,7 +13,7 @@ public static class ThemePalette
 {
     public sealed record Preset(string Name, string Hex);
 
-    /// <summary>Colours offered as swatches. Red is a deep red on purpose (asked for darker than the first try).</summary>
+    /// <summary>Colors offered as swatches. The Red preset is a deep red.</summary>
     public static IReadOnlyList<Preset> Presets { get; } =
     [
         new("Blue", "#2C64B8"),
@@ -47,13 +47,13 @@ public static class ThemePalette
         return true;
     }
 
-    /// <summary>The full palette (key to "#RRGGBB") for "Dark with a colour".</summary>
+    /// <summary>The full palette (key to "#RRGGBB") for "Dark with a color".</summary>
     public static IReadOnlyDictionary<string, string> DarkWithColor(string hex)
     {
         if (!TryNormalize(hex, out hex)) hex = DefaultColor;
         var c = Rgb.Parse(hex);
 
-        // Near-black base, tinted a little toward the colour.
+        // Near-black base, tinted a little toward the color.
         var bg = Rgb.Parse("#0E0E10").Mix(c, 0.05);
         var panel = Rgb.Parse("#18181B").Mix(c, 0.06);
         var control = Rgb.Parse("#232429").Mix(c, 0.07);
@@ -66,7 +66,7 @@ public static class ThemePalette
         var muted = Rgb.Parse("#9A9CA3").EnsureContrast(panel, TextContrast);
         var meterLabel = Rgb.Parse("#ADB0B7").EnsureContrast(panel, TextContrast);
 
-        // Buttons that are on: the colour itself with white or near-black text, whichever reads; white-lit for reds.
+        // Buttons that are on: the color itself with white or near-black text, whichever reads; white-lit for reds.
         Rgb accent, accentText;
         if (IsNearMuteRed(c))
         {
@@ -116,7 +116,7 @@ public static class ThemePalette
         };
     }
 
-    /// <summary>True for saturated colours within 20° of red, where a coloured "on" button would look like MUTE.</summary>
+    /// <summary>True for saturated colors within 20° of red, where a colored "on" button would look like MUTE.</summary>
     public static bool IsNearMuteRed(string hex) => TryNormalize(hex, out hex) && IsNearMuteRed(Rgb.Parse(hex));
 
     private static bool IsNearMuteRed(Rgb c)
@@ -125,7 +125,7 @@ public static class ThemePalette
         return s >= 0.3 && l is > 0.1 and < 0.9 && (h >= 340 || h <= 20);
     }
 
-    /// <summary>WCAG contrast ratio between two "#RRGGBB" colours.</summary>
+    /// <summary>WCAG contrast ratio between two "#RRGGBB" colors.</summary>
     public static double Contrast(string a, string b) => Rgb.Parse(a).Contrast(Rgb.Parse(b));
 
     private readonly record struct Rgb(double R, double G, double B)
@@ -167,7 +167,7 @@ public static class ThemePalette
 
         /// <summary>
         /// Lightens (on a dark background) or darkens (on a light one) until the contrast is reached. It changes
-        /// the HSL lightness and keeps hue and saturation, so a deep red becomes a clear red, not a greyish pink.
+        /// the HSL lightness and keeps hue and saturation, so a deep red becomes a clear red, not a grayish pink.
         /// </summary>
         public Rgb EnsureContrast(Rgb background, double min)
         {

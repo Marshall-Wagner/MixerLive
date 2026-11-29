@@ -12,7 +12,7 @@
     <SolidColorBrush x:Key="TextBrush" Color="#E8E8E8"/>
     <SolidColorBrush x:Key="MutedTextBrush" Color="#9096A0"/>
 
-    <!-- Accent: fill of active buttons; AccentTextBrush is the text on that fill; HeadingBrush is accent-coloured text. -->
+    <!-- Accent: fill of active buttons; AccentTextBrush is the text on that fill; HeadingBrush is accent-colored text. -->
     <SolidColorBrush x:Key="AccentBrush" Color="#F3C13A"/>
     <SolidColorBrush x:Key="AccentTextBrush" Color="#1B1C1F"/>
     <SolidColorBrush x:Key="HeadingBrush" Color="#F3C13A"/>
@@ -34,7 +34,7 @@
     <SolidColorBrush x:Key="BannerBrush" Color="#3E2A0C"/>
     <SolidColorBrush x:Key="BannerBorderBrush" Color="#6B4A14"/>
 
-    <!-- dB numbers beside the meters and faders (the meter colours themselves never change) -->
+    <!-- dB numbers beside the meters and faders (the meter colors themselves never change) -->
     <SolidColorBrush x:Key="MeterLabelBrush" Color="#B4B9C2"/>
     <SolidColorBrush x:Key="ScaleLabelBrush" Color="#9096A0"/>
 </ResourceDictionary>

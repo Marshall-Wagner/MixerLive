@@ -14,8 +14,8 @@ namespace MixerLive.Core.Audio;
 /// clock drift between independent audio devices without audible pitch changes, and also
 /// performs nominal rate conversion when a device cannot run at the engine rate.
 ///
-/// Two interpolators are available (<see cref="Quality"/>): 4-point Hermite (cheap, ~50 dB image
-/// rejection, fine for drift trimming) and 128-tap windowed sinc (band-limited, ~100 dB, with
+/// Two interpolators are available (<see cref="Quality"/>): 4-point Hermite (cheap, about 50 dB image
+/// rejection, fine for drift trimming) and 128-tap windowed sinc (band-limited, about 100 dB, with
 /// anti-aliasing when down-sampling).
 /// </summary>
 public sealed class AdaptiveReader

@@ -116,7 +116,7 @@
                 <ItemsControl ItemsSource="{Binding EqRight}" ItemTemplate="{StaticResource CellTemplate}"/>
 
                 <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" Foreground="{DynamicResource MutedTextBrush}" FontSize="11"
-                           Text="Cell types follow Voicemeeter's numbering (Peak, Low-pass, Band-pass, High-pass, Notch, Low shelf, High shelf). Imported files map PK/LSC/HSC/LP/HP/NO/BP onto them; a peak cell at 0 dB costs nothing. Up to 32 cells per channel."/>
+                           Text="Cell types follow Voicemeeter's numbering (Peak, Low-pass, Band-pass, High-pass, Notch, Low shelf, High shelf). Imported files map PK/LSC/HSC/LP/HP/NO/BP onto them. A peak cell at 0 dB costs nothing. Up to 32 cells per channel."/>
             </StackPanel>
         </ScrollViewer>
     </DockPanel>

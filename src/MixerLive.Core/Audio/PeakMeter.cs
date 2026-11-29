@@ -6,7 +6,7 @@ namespace MixerLive.Core.Audio;
 /// <summary>
 /// Meter ballistics for one stereo strip or bus, fed about 30 times a second with the block peaks
 /// the engine collected since the previous update: a falling bar level, a peak hold per side and the
-/// loudest recent peak for a numeric readout. Also defines the meter's scale and colour zones,
+/// loudest recent peak for a numeric readout. Also defines the meter's scale and color zones,
 /// which follow OBS Studio's audio mixer (-60 ... 0 dBFS, yellow from -20, red from -9).
 /// </summary>
 public sealed class PeakMeter

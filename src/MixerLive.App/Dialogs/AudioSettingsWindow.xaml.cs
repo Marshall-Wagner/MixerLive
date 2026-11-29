@@ -58,7 +58,7 @@ public partial class AudioSettingsWindow : Window
         if (readOnly) MakeReadOnly();
     }
 
-    /// <summary>Locked mixer: the values and the Status box stay visible, the controls that change them are greyed out, and Close replaces Cancel and OK.</summary>
+    /// <summary>Locked mixer: the values and the Status box stay visible, the controls that change them are grayed out, and Close replaces Cancel and OK.</summary>
     private void MakeReadOnly()
     {
         LockedNote.Visibility = Visibility.Visible;
@@ -144,7 +144,7 @@ public partial class AudioSettingsWindow : Window
         SharedHint.Text = $"Buffer asked from Windows for outputs without EXCL. Latency {p}: {EngineOptions.PresetSharedOutputBufferMs(p)} ms " +
                           $"({AdvancedEngineSettings.MinSharedOutputMs}-{AdvancedEngineSettings.MaxSharedOutputMs}).";
         ExclusiveHint.Text = $"Buffer asked from the driver for EXCL inputs and outputs. Latency {p}: at least {EngineOptions.PresetExclusiveBufferMs(p)} ms " +
-                             $"({AdvancedEngineSettings.MinExclusiveMs}-{AdvancedEngineSettings.MaxExclusiveMs}); the driver's minimum wins if it is larger.";
+                             $"({AdvancedEngineSettings.MinExclusiveMs}-{AdvancedEngineSettings.MaxExclusiveMs}). The driver's minimum wins if it is larger.";
     }
 
     /// <summary>Latency of every open device for the values as chosen, in samples and ms, like a driver's control panel.</summary>

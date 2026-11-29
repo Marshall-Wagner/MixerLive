@@ -34,7 +34,7 @@ public sealed class BusViewModel : ViewModelBase, IGainControl
     public string BusName => MixerProfile.BusName(_b.Index);
     public string Title => IsVirtual ? $"VIRTUAL OUTPUT {BusName}" : $"HARDWARE OUTPUT {BusName}";
     public string DeviceHint => IsVirtual
-        ? "Playback device that acts as a virtual cable (e.g. VB-CABLE \"CABLE Input\"); apps record its other end."
+        ? "Playback device that acts as a virtual cable (e.g. VB-CABLE \"CABLE Input\"). Apps record from its other end."
         : "Playback device (speakers, headphones).";
 
     public ObservableCollection<DeviceOption> Devices { get; } = new();
@@ -146,7 +146,7 @@ public sealed class BusViewModel : ViewModelBase, IGainControl
                        "It works in shared and exclusive mode and is separate from the fader." + keys;
             return _b.Exclusive
                 ? $"\"{_devVol.DeviceName}\" has no hardware volume, so its Windows volume does nothing in exclusive mode. Use the fader instead."
-                : $"Device volume of \"{_devVol.DeviceName}\" (Windows applies it in software; it stops working if you turn on EXCL)." + keys;
+                : $"Device volume of \"{_devVol.DeviceName}\" (Windows applies it in software, so it stops working if you turn on EXCL)." + keys;
         }
     }
 

@@ -89,9 +89,9 @@ public partial class App : Application
         }
 
         Settings = ProfileStore.LoadSettings();
-        Settings.NormalizeTheme();        // the 0.2 test builds' DarkBlue/DarkRed become the colour theme
+        Settings.NormalizeTheme();        // the 0.2 test builds' DarkBlue/DarkRed become the color theme
         ApplyOverrides(Settings, args);   // session-only unless changed in the UI
-        ThemeManager.Apply(Settings.Theme, Settings.ThemeColor);   // before any window exists, so none starts in the wrong colours
+        ThemeManager.Apply(Settings.Theme, Settings.ThemeColor);   // before any window exists, so none starts in the wrong colors
         var profile = LoadInitialProfile(args, out string? importMessage);
 
         _devices = new DeviceService();
@@ -421,7 +421,7 @@ public partial class App : Application
         }
     }
 
-    /// <summary>"dark", "light", "system", a preset name ("purple") or "#RRGGBB" (the colour theme).</summary>
+    /// <summary>"dark", "light", "system", a preset name ("purple") or "#RRGGBB" (the color theme).</summary>
     private static bool TryParseTheme(string text, out (AppTheme Mode, string? Color) theme)
     {
         theme = default;
@@ -472,7 +472,7 @@ public partial class App : Application
                 Log.Info($"Loaded profile from {args.ProfilePath}");
                 return p;
             }
-            message = $"Could not load profile {args.ProfilePath}; using the saved profile instead.";
+            message = $"Could not load profile {args.ProfilePath}. Using the saved profile instead.";
         }
         return ProfileStore.LoadProfile() ?? MixerProfile.CreateDefault();
     }

@@ -8,7 +8,7 @@ namespace MixerLive.App.Controls;
 /// <summary>
 /// Two-channel peak meter in the style of OBS Studio's audio mixer: a bar per channel over a dark
 /// green / yellow / red background (yellow from -20 dB, red from -9 dB), the lit part in bright
-/// colours up to the current level, a thin peak-hold line, and the dB scale (0, -6 ... -60) on the
+/// colors up to the current level, a thin peak-hold line, and the dB scale (0, -6 ... -60) on the
 /// right. Everything is laid out in whole device pixels so it stays sharp at any scaling.
 /// </summary>
 public sealed class LevelMeter : FrameworkElement
@@ -25,7 +25,7 @@ public sealed class LevelMeter : FrameworkElement
     public static readonly DependencyProperty LeftHoldDbProperty = Register(nameof(LeftHoldDb));
     public static readonly DependencyProperty RightHoldDbProperty = Register(nameof(RightHoldDb));
 
-    // Zone colours (0 = green, 1 = yellow, 2 = red): dark background and bright level, as in OBS.
+    // Zone colors (0 = green, 1 = yellow, 2 = red): dark background and bright level, as in OBS.
     private static readonly Brush[] Background =
     [
         Solid(0x24, 0x6B, 0x2A),
@@ -38,7 +38,7 @@ public sealed class LevelMeter : FrameworkElement
         Solid(0xF2, 0xE2, 0x4C),
         Solid(0xFF, 0x4C, 0x4C)
     ];
-    /// <summary>Colour of the dB numbers; follows the theme's MeterLabelBrush. The bar colours never change.</summary>
+    /// <summary>Color of the dB numbers; follows the theme's MeterLabelBrush. The bar colors never change.</summary>
     public static readonly DependencyProperty LabelBrushProperty = DependencyProperty.Register(
         nameof(LabelBrush), typeof(Brush), typeof(LevelMeter),
         new FrameworkPropertyMetadata(Brushes.Gray, FrameworkPropertyMetadataOptions.AffectsRender,

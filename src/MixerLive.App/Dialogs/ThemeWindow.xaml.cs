@@ -8,7 +8,7 @@ using MixerLive.Core.Model;
 namespace MixerLive.App.Dialogs;
 
 /// <summary>
-/// "Theme...": Dark, Dark with a colour (presets or any #RRGGBB), Light, Match Windows. Every change is shown on
+/// "Theme...": Dark, Dark with a color (presets or any #RRGGBB), Light, Match Windows. Every change is shown on
 /// the open windows at once; Cancel restores the theme the window was opened with. <see cref="ResultMode"/> and
 /// <see cref="ResultColor"/> hold the choice after OK.
 /// </summary>
@@ -83,7 +83,7 @@ public partial class ThemeWindow : Window
     {
         if (e.Key != Key.Enter) return;
         TryHexBox();
-        e.Handled = true;   // Enter tries the colour; it does not press OK
+        e.Handled = true;   // Enter tries the color; it does not press OK
     }
 
     private void HexBox_LostFocus(object sender, RoutedEventArgs e)
@@ -121,7 +121,7 @@ public partial class ThemeWindow : Window
         }
     }
 
-    /// <summary>The chosen preset gets a thick outline in the text colour.</summary>
+    /// <summary>The chosen preset gets a thick outline in the text color.</summary>
     private void MarkSelectedSwatch()
     {
         foreach (var s in _swatches)

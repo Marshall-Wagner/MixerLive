@@ -33,7 +33,7 @@ public sealed class EngineOptions
     public static int BlockFrames(int rate, double blockMs) => Math.Max(32, (int)Math.Round(rate * blockMs / 1000.0));
 
     /// <summary>
-    /// Target fill of an input strip's ring buffer. The capture side delivers ~10 ms packets in
+    /// Target fill of an input strip's ring buffer. The capture side delivers about 10 ms packets in
     /// shared mode and the mixer takes blocks, so the fill must cover one packet plus jitter.
     /// </summary>
     public int StripRingTargetMs => Math.Clamp(Advanced?.InputBufferMs ?? PresetInputBufferMs(Latency),
@@ -397,7 +397,7 @@ public sealed class AudioEngine : IDisposable
         RequestRebind();
     }
 
-    /// <summary>How often devices that are simply not plugged in / installed are looked for again.
+    /// <summary>How often devices that are not plugged in or not installed are looked for again.
     /// Normally they bind through device-change notifications long before this.</summary>
     private static readonly TimeSpan MissingDeviceProbeInterval = TimeSpan.FromMinutes(2);
     private DateTime _lastMissingProbe = DateTime.UtcNow;

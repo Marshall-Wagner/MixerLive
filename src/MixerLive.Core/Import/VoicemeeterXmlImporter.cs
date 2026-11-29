@@ -200,7 +200,7 @@ public static class VoicemeeterXmlImporter
             result.Warnings.Add("This does not look like a Voicemeeter settings file (missing <VBAudioVoicemeeterSettings> root).");
 
         if (appType != null && !appType.Contains("Banana", StringComparison.OrdinalIgnoreCase))
-            result.Warnings.Add($"File was saved by Voicemeeter \"{appType}\"; only the first 5 strips / 5 buses are imported.");
+            result.Warnings.Add($"File was saved by Voicemeeter \"{appType}\". Only the first 5 strips / 5 buses are imported.");
 
         // Virtual inputs: Voicemeeter's own virtual cable endpoints keep working as plain Windows
         // devices even when Voicemeeter is closed, so loopback-capture them.
@@ -325,7 +325,7 @@ internal static class XmlTagScanner
             }
             string name = s.Substring(i + 1, j - i - 1);
 
-            // Find the closing '>' while honouring quotes.
+            // Find the closing '>' that is not inside quotes.
             int k = j;
             char quote = '\0';
             while (k < len)

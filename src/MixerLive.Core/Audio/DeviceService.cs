@@ -59,7 +59,7 @@ public sealed class DeviceService : IDisposable
     public IReadOnlyList<DeviceInfo> GetDevices(DataFlow flow) => Apartment.RunOnMta(() => GetDevicesCore(flow));
 
     /// <summary>
-    /// Enumeration with friendly-name lookups costs ~1 s on machines with many endpoints, so the
+    /// Enumeration with friendly-name lookups costs about 1 s on machines with many endpoints, so the
     /// snapshot is cached until a device-change notification arrives (or the TTL expires).
     /// </summary>
     private IReadOnlyList<DeviceInfo> GetDevicesCore(DataFlow flow)

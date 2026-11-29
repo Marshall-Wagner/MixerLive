@@ -50,7 +50,7 @@
         <Border Style="{StaticResource Box}">
             <StackPanel>
                 <RadioButton x:Name="DarkOption" GroupName="Theme" Content="Dark" FontWeight="SemiBold" Checked="Option_Checked"/>
-                <TextBlock Style="{StaticResource Hint}" Text="The original look: dark grey with yellow highlights."/>
+                <TextBlock Style="{StaticResource Hint}" Text="The original look: dark gray with yellow highlights."/>
 
                 <RadioButton x:Name="ColorOption" GroupName="Theme" Content="Dark with a color" FontWeight="SemiBold" Checked="Option_Checked"/>
                 <TextBlock Style="{StaticResource Hint}"
@@ -65,7 +65,7 @@
                 </StackPanel>
 
                 <RadioButton x:Name="LightOption" GroupName="Theme" Content="Light" FontWeight="SemiBold" Checked="Option_Checked"/>
-                <TextBlock Style="{StaticResource Hint}" Text="Light grey and white, for bright rooms."/>
+                <TextBlock Style="{StaticResource Hint}" Text="Light gray and white, for bright rooms."/>
 
                 <RadioButton x:Name="SystemOption" GroupName="Theme" Content="Match Windows" FontWeight="SemiBold" Checked="Option_Checked"/>
                 <TextBlock Style="{StaticResource Hint}" Margin="22,1,0,0"

@@ -6,7 +6,7 @@ namespace MixerLive.Core.Model;
 /// The audio-engine settings as one unit: sample rate, latency preset, resampler and the buffer
 /// overrides. It is what the Audio settings window edits, what an exported profile carries
 /// ("Save profile as..."), and the single thing the app applies to the running engine.
-/// Per-PC preferences (lock, tray behaviour, sign-in task) are deliberately not part of it.
+/// Per-PC preferences (lock, tray behavior, sign-in task) are not part of it.
 /// </summary>
 public sealed class EngineSettings
 {

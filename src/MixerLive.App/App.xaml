@@ -5,7 +5,7 @@
     <Application.Resources>
         <ResourceDictionary>
             <!-- Palette: Themes/Dark.xaml or Themes/Light.xaml, swapped at run time by ThemeManager.
-                 Colours are used through DynamicResource so a theme change reaches every open window. -->
+                 Colors are used through DynamicResource so a theme change reaches every open window. -->
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Themes/Dark.xaml"/>
             </ResourceDictionary.MergedDictionaries>
@@ -56,7 +56,7 @@
                 <Setter Property="FontWeight" Value="SemiBold"/>
             </Style>
 
-            <!-- Toggle: checked colour comes from Tag so MUTE can be red while the rest is yellow. -->
+            <!-- Toggle: checked color comes from Tag so MUTE can be red while the rest is yellow. -->
             <Style TargetType="ToggleButton">
                 <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                 <Setter Property="Background" Value="{DynamicResource ControlBrush}"/>
@@ -121,7 +121,7 @@
                 <Setter Property="VerticalContentAlignment" Value="Center"/>
             </Style>
 
-            <!-- Scroll bars: a slim rounded handle in the theme's border colour on a see-through track (so it also
+            <!-- Scroll bars: a slim rounded handle in the theme's border color on a see-through track (so it also
                  fits inside the light drop-down lists), brighter under the mouse. No arrow buttons. -->
             <Style x:Key="ScrollPageButton" TargetType="RepeatButton">
                 <Setter Property="OverridesDefaultStyle" Value="True"/>

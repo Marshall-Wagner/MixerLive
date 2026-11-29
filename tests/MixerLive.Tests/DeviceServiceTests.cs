@@ -43,7 +43,7 @@ public class DeviceServiceTests
         sw.Stop();
 
         Assert.True(sw.ElapsedMilliseconds < 500, $"notifications blocked for {sw.ElapsedMilliseconds} ms");
-        // The debounced change event still arrives (after ~0.8 s), even while the lock is held.
+        // The debounced change event still arrives (after about 0.8 s), even while the lock is held.
         Assert.True(fired.Wait(5000), "DevicesChanged was not raised");
 
         release.Set();

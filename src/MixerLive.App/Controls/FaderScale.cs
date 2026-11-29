@@ -24,7 +24,7 @@ public sealed class FaderScale : FrameworkElement
         nameof(Step), typeof(double), typeof(FaderScale),
         new FrameworkPropertyMetadata(12.0, FrameworkPropertyMetadataOptions.AffectsRender));
 
-    /// <summary>Colour of the numbers; follows the theme's ScaleLabelBrush.</summary>
+    /// <summary>Color of the numbers; follows the theme's ScaleLabelBrush.</summary>
     public static readonly DependencyProperty LabelBrushProperty = DependencyProperty.Register(
         nameof(LabelBrush), typeof(Brush), typeof(FaderScale),
         new FrameworkPropertyMetadata(Brushes.Gray, FrameworkPropertyMetadataOptions.AffectsRender));
