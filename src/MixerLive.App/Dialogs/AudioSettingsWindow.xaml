@@ -30,7 +30,6 @@
         </Style>
         <Style x:Key="MsBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
             <Setter Property="Width" Value="64"/>
-            <Setter Property="FontFamily" Value="Consolas"/>
             <Setter Property="HorizontalContentAlignment" Value="Right"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="Margin" Value="0,4"/>
@@ -98,7 +97,42 @@
         <Border Style="{StaticResource RowBox}">
             <StackPanel>
                 <TextBlock Text="Status" FontWeight="SemiBold" Margin="0,0,0,6"/>
-                <TextBlock x:Name="StatusText" FontFamily="Consolas" TextWrapping="Wrap"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Current sample rate:" Margin="0,0,12,0"/>
+                    <TextBlock Grid.Column="1" x:Name="RateText"/>
+                    <TextBlock Grid.Row="1" Text="Buffer size:" Margin="0,0,12,0"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" x:Name="BlockText"/>
+                </Grid>
+                <TextBlock x:Name="NoDeviceText" Text="No device is open right now, so there is no latency to show."/>
+                <!-- One row per open device; the shared size groups line the columns up across rows. -->
+                <ItemsControl x:Name="DeviceList" Grid.IsSharedSizeScope="True" Margin="0,8,0,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Kind"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Samples"/>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Ms"/>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Excl"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Kind}" Margin="0,0,12,0"/>
+                                <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                                <TextBlock Grid.Column="2" Text="{Binding Samples}" HorizontalAlignment="Right" Margin="12,0,0,0"/>
+                                <TextBlock Grid.Column="3" Text="{Binding Ms}" HorizontalAlignment="Right" Margin="12,0,0,0"/>
+                                <TextBlock Grid.Column="4" Text="{Binding Excl}" Margin="12,0,0,0"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
                 <TextBlock x:Name="StatusNote" FontSize="11" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" Margin="0,8,0,0"/>
             </StackPanel>
         </Border>

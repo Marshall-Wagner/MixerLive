@@ -110,7 +110,6 @@
         </Style>
 
         <Style x:Key="GainBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
-            <Setter Property="FontFamily" Value="Consolas"/>
             <Setter Property="FontSize" Value="11"/>
             <Setter Property="Padding" Value="2,1"/>
             <Setter Property="HorizontalContentAlignment" Value="Right"/>
@@ -121,7 +120,7 @@
         <!-- Peak readout on top, OBS-style meter with the dB scale below; 130 px tall like the fader. -->
         <DataTemplate DataType="{x:Type vm:MeterViewModel}">
             <StackPanel>
-                <TextBlock Text="{Binding PeakText}" HorizontalAlignment="Center" FontFamily="Consolas" FontSize="10" Height="12">
+                <TextBlock Text="{Binding PeakText}" HorizontalAlignment="Center" FontSize="10" Height="12">
                     <TextBlock.Style>
                         <Style TargetType="TextBlock">
                             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>

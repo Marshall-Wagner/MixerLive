@@ -58,7 +58,7 @@
                 <WrapPanel x:Name="Swatches" Margin="22,0,0,0"/>
                 <StackPanel Orientation="Horizontal" Margin="22,2,0,8">
                     <TextBlock Text="Color code" Style="{StaticResource SmallLabel}" FontSize="11" Margin="0,0,8,0"/>
-                    <TextBox x:Name="HexBox" Width="82" FontFamily="Consolas" KeyDown="HexBox_KeyDown" LostFocus="HexBox_LostFocus"
+                    <TextBox x:Name="HexBox" Width="82" KeyDown="HexBox_KeyDown" LostFocus="HexBox_LostFocus"
                              ToolTip="Any color as #RRGGBB, for example #6E3CBC. Press Enter to try it."/>
                     <TextBlock x:Name="HexHint" Style="{StaticResource SmallLabel}" FontSize="11" Margin="8,0,0,0"
                                Text="e.g. #6E3CBC, then Enter"/>

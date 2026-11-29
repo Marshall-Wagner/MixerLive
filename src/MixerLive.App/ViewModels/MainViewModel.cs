@@ -318,7 +318,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         sb.AppendLine("INPUT STRIPS");
         foreach (var s in p.Strips)
         {
-            sb.Append($"  {MixerProfile.StripTitle(s.Index),-18} {Quote(s.Label),-16} ");
+            sb.Append($"  {MixerProfile.StripTitle(s.Index)}{Quote(s.Label)}: ");
             sb.Append(DescribeDevice(s.Device, s.IsVirtual ? render : capture, s.IsVirtual ? "loopback of " : ""));
             sb.AppendLine();
             sb.AppendLine($"      fader {FaderText(s.GainDb)}, routing [{Routing(s)}]{(s.Mute ? ", MUTE" : "")}{(s.Solo ? ", SOLO" : "")}{(s.Mono ? ", MONO" : "")}" +
@@ -329,7 +329,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         sb.AppendLine("OUTPUT BUSES");
         foreach (var b in p.Buses)
         {
-            sb.Append($"  {MixerProfile.BusName(b.Index),-4} {Quote(b.Label),-16} ");
+            sb.Append($"  {MixerProfile.BusName(b.Index)}{Quote(b.Label)}: ");
             sb.Append(DescribeDevice(b.Device, render, ""));
             sb.AppendLine();
             int activeCells = b.EqLeft.Concat(b.EqRight).Count(c => c.On && !c.IsEffectivelyFlat);
@@ -349,7 +349,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         }
         return sb.ToString();
 
-        static string Quote(string s) => string.IsNullOrEmpty(s) ? "" : $"\"{s}\"";
+        static string Quote(string s) => string.IsNullOrEmpty(s) ? "" : $" \"{s}\"";
         static string FaderText(double db) => db <= -60 ? "-inf" : $"{db:+0.0;-0.0;0.0} dB";
         static string Routing(StripSettings s)
         {

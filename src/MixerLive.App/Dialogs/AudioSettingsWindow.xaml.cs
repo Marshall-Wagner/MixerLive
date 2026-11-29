@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using MixerLive.Core.Audio;
@@ -17,6 +16,8 @@ public partial class AudioSettingsWindow : Window
 {
     private sealed record RateChoice(int Hz, string Label);
     private sealed record BlockChoice(double Ms, int Frames, string Label);
+    /// <summary>One line of the Status table.</summary>
+    private sealed record DeviceRow(string Kind, string Name, string Samples, string Ms, string Excl);
 
     private readonly AudioEngine _engine;
     private bool _ready;
@@ -141,13 +142,11 @@ public partial class AudioSettingsWindow : Window
         int output = Value(OutputBox) ?? EngineOptions.PresetOutputBufferMs(preset);
         int? exclusive = Value(ExclusiveBox);
 
-        var sb = new StringBuilder();
-        sb.AppendLine($"Current sample rate: {rate:N0} Hz");
-        sb.AppendLine($"Buffer size:         {EngineOptions.BlockFrames(rate, block):N0} samples ({block:0.#} ms)");
+        RateText.Text = $"{rate:N0} Hz";
+        BlockText.Text = $"{EngineOptions.BlockFrames(rate, block):N0} samples ({block:0.#} ms)";
 
         var devices = _engine.OpenDevices();
-        if (devices.Count == 0) sb.AppendLine("No device is open right now, so there is no latency to show.");
-        else sb.AppendLine();
+        var rows = new List<DeviceRow>();
         foreach (var d in devices)
         {
             // Shared devices: Windows' buffer. Exclusive devices: the override if one is typed, today's driver
@@ -159,10 +158,11 @@ public partial class AudioSettingsWindow : Window
                 : EngineOptions.PresetExclusiveBufferMs(preset);
             double ms = d.IsInput ? period + input + block : output + period;
             int samples = (int)Math.Round(ms * rate / 1000.0);
-            string name = d.Channel.Length > 16 ? d.Channel[..13] + "..." : d.Channel;   // 16 characters, so the columns line up
-            sb.AppendLine($"{(d.IsInput ? "Input " : "Output")} {name,-16} {samples,8:N0} samples ({ms,5:0.0} ms){(d.Exclusive ? "  EXCL" : "")}");
+            rows.Add(new DeviceRow(d.IsInput ? "Input" : "Output", d.Channel, $"{samples:N0} samples", $"({ms:0.0} ms)", d.Exclusive ? "EXCL" : ""));
         }
-        StatusText.Text = sb.ToString().TrimEnd();
+        NoDeviceText.Visibility = rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        DeviceList.Visibility = rows.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
+        DeviceList.ItemsSource = rows;
         StatusNote.Text = "Approximate latency MixerLive adds for each device that is open right now, for the values chosen above. " +
                           "Input = the device's buffer + input buffer + buffer size; output = output buffer + the device's buffer. Driver and USB delays come on top.";
     }
