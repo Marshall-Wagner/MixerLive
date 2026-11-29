@@ -12,6 +12,8 @@ routing buttons, faders, mute/solo/mono and OBS-style meters. It adds what Banan
 * **one-click import of your Voicemeeter Banana settings**,
 * a sign-in task that Windows' *Startup apps* switch cannot silently turn off.
 
+![MixerLive's main window: 5 input strips on top, 5 output buses below, with the Orange color theme](images/main-window.png)
+
 > **No ASIO.** MixerLive talks to devices through WASAPI, Windows' own audio API. In exclusive mode that
 > skips the Windows mixer the same way ASIO does, and it works with any Windows audio device without a
 > vendor driver.
@@ -135,6 +137,11 @@ the SYSTEM strip, and send your real speakers or headphones from bus A1.
 | Theme | **Theme...** in the status bar: **Dark** (default, yellow highlights), **Dark with a color** (near-black; edges, faders, headings and buttons that are on take the color: presets Blue, Red, Purple, Green, Teal, Orange and Pink, or any `#RRGGBB` code), **Light**, or **Match Windows** (Dark or Light, following *Settings > Personalization > Colors > Choose your mode*). Text is kept readable (at least 4.5:1 contrast) whatever color you pick; with a red, buttons that are on light up white so MUTE stays the only red button. Changes show while you pick, title bars included; the meter colors are the same in every theme. Not affected by Lock, since it never touches the audio |
 | Footprint | mixer thread on a desktop Ryzen 9: 0.5 % of one core at 48 kHz, 3.6 % at 384 kHz, 7.5 % at 768 kHz with the Best resampler (3 % with Fast) |
 
+The screenshots in this README use the Orange and Purple presets of **Dark with a color**. A fresh install
+starts with the yellow **Dark** theme.
+
+![The Theme window with Dark with a color selected and the Purple preset picked](images/theme-window.png)
+
 ### What it does not do
 
 * No virtual audio driver of its own (see above), no ASIO driver API, VBAN, MIDI mapping, macro buttons,
@@ -219,6 +226,8 @@ card's control panel:
 | **Buffer size** | audio the mixer handles at a time, in samples (power-of-two sizes between 1 and 25 ms, plus the 5 ms default) |
 | **Latency** | safety margin for every device: Low = least delay, Normal, Safe = fewest crackles |
 | **Resampler** | Best (recommended) or Fast, see *Resampler quality* |
+
+![The Audio settings window at 768 kHz, with the latency of each open device in the Status box](images/audio-settings.png)
 
 A status box shows the resulting input and output latency of every open device in samples and
 milliseconds. A smaller buffer or Latency Low means less delay but a higher chance of crackles; what works
