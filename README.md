@@ -235,8 +235,9 @@ card's control panel:
 
 The Status box lists every open device with the format it runs at (bit depth and sample rate) and the
 resulting input and output latency in samples and milliseconds. With **EXCL** the format is the one
-MixerLive opened the device with, which is the best one its driver accepts. Without EXCL it is the format
-set for that device in Windows' Sound settings. A smaller buffer or Latency Low means less delay but a higher chance of crackles. What works
+MixerLive opened the device with: the mixer's sample rate at the highest bit depth the driver accepts. If
+the driver refuses that rate, MixerLive uses the highest rate the driver does accept and resamples.
+Without EXCL it is the format set for that device in Windows' Sound settings. A smaller buffer or Latency Low means less delay but a higher chance of crackles. What works
 depends on your hardware. **Show expert settings** exposes the individual buffers that Latency chooses:
 
 | Setting | What it is | Preset Low / Normal / Safe |

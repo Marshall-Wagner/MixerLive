@@ -55,20 +55,23 @@ public partial class AudioSettingsWindow : Window
         _ready = true;
         UpdateHints();
         UpdateStatus();
-        if (readOnly) MakeReadOnly();
+        if (readOnly) SetReadOnly(true);
     }
 
-    /// <summary>Locked mixer: the values and the Status box stay visible, the controls that change them are grayed out, and Close replaces Cancel and OK.</summary>
-    private void MakeReadOnly()
+    /// <summary>
+    /// Locked mixer: the values and the Status box stay visible, the controls that change them are grayed out, and
+    /// Close replaces Cancel and OK. Can change while the window is open, when the tray menu locks or unlocks the mixer.
+    /// </summary>
+    public void SetReadOnly(bool readOnly)
     {
-        LockedNote.Visibility = Visibility.Visible;
-        CracklesTip.Visibility = Visibility.Collapsed;   // it talks about changing settings and the OK button
+        LockedNote.Visibility = readOnly ? Visibility.Visible : Visibility.Collapsed;
+        CracklesTip.Visibility = readOnly ? Visibility.Collapsed : Visibility.Visible;   // it talks about changing settings and the OK button
         foreach (UIElement c in new UIElement[] { RateBox, BlockBox, LatencyBox, ResamplerBox, InputBox, OutputBox, SharedBox, ExclusiveBox, ResetButton })
-            c.IsEnabled = false;
-        OkButton.Visibility = Visibility.Collapsed;
-        CancelButton.Content = "Close";
-        CancelButton.IsDefault = true;
-        CancelButton.Margin = new Thickness(0);
+            c.IsEnabled = !readOnly;
+        OkButton.Visibility = readOnly ? Visibility.Collapsed : Visibility.Visible;
+        CancelButton.Content = readOnly ? "Close" : "Cancel";
+        CancelButton.IsDefault = readOnly;
+        CancelButton.Margin = readOnly ? new Thickness(0) : new Thickness(0, 0, 8, 0);
     }
 
     private int SelectedRate => (RateBox.SelectedItem as RateChoice)?.Hz ?? 48000;

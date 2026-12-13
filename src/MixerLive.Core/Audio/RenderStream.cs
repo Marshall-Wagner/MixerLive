@@ -81,9 +81,10 @@ public sealed class RenderStream : IDisposable
                 string conv = SoftwareConvert ? $", resampled from {WaveFormats.RateText(_engineRate)}" : "";
                 return $"exclusive · {WaveFormats.Describe(Format, ValidBits)} · {PeriodMs:0.#} ms buffer{conv}";
             }
-            string mix = MixFormat != null ? WaveFormats.Describe(MixFormat, MixFormat.BitsPerSample) : "?";
+            // Same wording as the Format column of Audio settings.
+            string runs = FormatText.Length > 0 ? FormatText + WaveFormats.ChannelText(MixFormat?.Channels ?? 2) : "?";
             string sw = SoftwareConvert ? " (software conversion)" : "";
-            return $"shared · Windows runs it at {mix}{sw}";
+            return $"shared · Windows runs it at {runs}{sw}";
         }
     }
 
@@ -143,7 +144,8 @@ public sealed class RenderStream : IDisposable
         ValidBits = Format.BitsPerSample;
         PeriodMs = _sharedBufferMs;
         // Windows mixes in float, so the bit depth that reaches the device is the Sound settings one.
-        FormatText = WaveFormats.SoundSettingsFormat(_device) ?? "";
+        // If Windows does not say, the mix format still gives the rate.
+        FormatText = WaveFormats.SoundSettingsFormat(_device) ?? WaveFormats.RateText(MixFormat!.SampleRate);
     }
 
     private void OpenExclusive()

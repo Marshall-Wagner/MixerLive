@@ -248,7 +248,43 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     public void OpenEq(EqEditorViewModel eq)
     {
         var wnd = new BusEqWindow { DataContext = eq, Owner = Application.Current.MainWindow };
-        wnd.ShowDialog();
+        ShowFollowingLock(wnd, wnd.SetReadOnly);
+    }
+
+    /// <summary>
+    /// Shows a dialog that turns read-only while the mixer is locked, also when the tray menu locks or
+    /// unlocks it while the dialog is open.
+    /// </summary>
+    private bool? ShowFollowingLock(Window wnd, Action<bool> setReadOnly)
+    {
+        void Follow(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(IsLocked)) setReadOnly(IsLocked);
+        }
+        setReadOnly(IsLocked);
+        PropertyChanged += Follow;
+        try
+        {
+            return wnd.ShowDialog();
+        }
+        finally
+        {
+            PropertyChanged -= Follow;
+        }
+    }
+
+    /// <summary>
+    /// Checked again after a dialog closes, because the tray menu can lock the mixer while it is open.
+    /// When locked, tells the user that nothing was changed and returns true.
+    /// </summary>
+    private bool LockedMeanwhile(string whatWasSkipped)
+    {
+        if (!IsLocked) return false;
+        Log.Info($"Mixer locked while a dialog was open: {whatWasSkipped}");
+        MessageBox.Show(Application.Current.MainWindow,
+            $"The mixer was locked, so {whatWasSkipped}. Unlock it and try again.",
+            "MixerLive", MessageBoxButton.OK, MessageBoxImage.Information);
+        return true;
     }
 
     /// <summary>First launch: offer to import the auto-saved Voicemeeter Banana settings.</summary>
@@ -303,6 +339,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         var summary = BuildImportSummary(result);
         var preview = new ImportPreviewWindow(path, summary) { Owner = Application.Current.MainWindow };
         if (preview.ShowDialog() != true) return;
+        if (LockedMeanwhile("nothing was imported")) return;
 
         ApplyProfile(result.Profile);
         Log.Info($"Imported Voicemeeter settings from {path}");
@@ -404,6 +441,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         // Engine settings travel in exported profiles; settings.json stays the live source of truth.
         var engine = p.Engine;
         p.Engine = null;
+        bool applyEngine = false;
         if (engine != null && !engine.Matches(Settings))
         {
             var answer = MessageBox.Show(Application.Current.MainWindow,
@@ -415,30 +453,32 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
                 "Cancel: do not load anything.",
                 "Load profile", MessageBoxButton.YesNoCancel, MessageBoxImage.Question, MessageBoxResult.Yes);
             if (answer == MessageBoxResult.Cancel) return;
-            if (answer == MessageBoxResult.Yes)
-            {
-                if (!EngineSettings.StandardRates.Contains(engine.SampleRate))
-                {
-                    Log.Warn($"Profile rate {engine.SampleRate} Hz is not one of the selectable rates; keeping {Settings.SampleRate} Hz");
-                    engine.SampleRate = Settings.SampleRate;
-                }
-                ApplyEngineSettings(engine, "from profile");
-            }
+            applyEngine = answer == MessageBoxResult.Yes;
         }
+        if (LockedMeanwhile("the profile was not loaded")) return;
 
+        if (applyEngine)
+        {
+            if (!EngineSettings.StandardRates.Contains(engine!.SampleRate))
+            {
+                Log.Warn($"Profile rate {engine.SampleRate} Hz is not one of the selectable rates; keeping {Settings.SampleRate} Hz");
+                engine.SampleRate = Settings.SampleRate;
+            }
+            ApplyEngineSettings(engine, "from profile");
+        }
         ApplyProfile(p);
         Log.Info($"Loaded profile {dlg.FileName}");
     }
 
     /// <summary>
     /// Audio settings...: sample rate, buffer size, latency and resampler in one window. While the mixer is
-    /// locked it opens read-only, so the Status box can still be looked at.
+    /// locked it is read-only, so the Status box can still be looked at.
     /// </summary>
     private void OpenAudioSettings()
     {
-        var wnd = new AudioSettingsWindow(Engine, EngineSettings.From(Settings), readOnly: IsLocked) { Owner = Application.Current.MainWindow };
-        // Also re-checked after the dialog: the tray menu can lock the mixer while the window is open.
-        if (wnd.ShowDialog() == true && wnd.Result != null && !IsLocked) ApplyEngineSettings(wnd.Result, "from the Audio settings window");
+        var wnd = new AudioSettingsWindow(Engine, EngineSettings.From(Settings)) { Owner = Application.Current.MainWindow };
+        if (ShowFollowingLock(wnd, wnd.SetReadOnly) == true && wnd.Result != null && !LockedMeanwhile("the audio settings were not changed"))
+            ApplyEngineSettings(wnd.Result, "from the Audio settings window");
     }
 
     /// <summary>Theme...: pick the look; previews live, saved on OK.</summary>

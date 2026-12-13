@@ -25,6 +25,16 @@ public partial class BusEqWindow : Window
 
     private EqEditorViewModel? Eq => DataContext as EqEditorViewModel;
 
+    /// <summary>
+    /// Locked mixer: the EQ stays visible but its controls are grayed out. Can change while the window is open,
+    /// when the tray menu locks or unlocks the mixer.
+    /// </summary>
+    public void SetReadOnly(bool readOnly)
+    {
+        LockedNote.Visibility = readOnly ? Visibility.Visible : Visibility.Collapsed;
+        PreampRow.IsEnabled = ToolsRow.IsEnabled = CellsPanel.IsEnabled = !readOnly;
+    }
+
     private void ImportFile_Click(object sender, RoutedEventArgs e)
     {
         if (Eq == null) return;

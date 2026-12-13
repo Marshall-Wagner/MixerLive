@@ -224,4 +224,25 @@ public class WaveFormatsTests
         Assert.Null(WaveFormats.BitDepthText(Blob(0xFFFE, 48000, 16, 16, Guid.NewGuid())));  // unknown sub-format
         Assert.Null(WaveFormats.BitDepthText(Blob(0xFFFE, 48000, 16, 16, WaveFormats.SubtypePcm)[..30])); // cut off
     }
+
+    [Fact]
+    public void Rates_show_every_digit_with_a_decimal_point_in_any_region()
+    {
+        var before = System.Globalization.CultureInfo.CurrentCulture;
+        try
+        {
+            // German Windows writes 44,1. The UI and the tests expect 44.1 whatever the region.
+            System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo("de-DE");
+            Assert.Equal("768 kHz", WaveFormats.RateText(768000));
+            Assert.Equal("705.6 kHz", WaveFormats.RateText(705600));
+            Assert.Equal("44.1 kHz", WaveFormats.RateText(44100));
+            Assert.Equal("22.05 kHz", WaveFormats.RateText(22050));
+            Assert.Equal("11.025 kHz", WaveFormats.RateText(11025));
+            Assert.Equal("16-bit 44.1 kHz", WaveFormats.BitDepthText(Blob(1, 44100, 16)));
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentCulture = before;
+        }
+    }
 }

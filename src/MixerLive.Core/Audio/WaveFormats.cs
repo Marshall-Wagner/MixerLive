@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Runtime.InteropServices;
 using MixerLive.Core.Model;
 using NAudio.CoreAudioApi;
@@ -49,11 +50,14 @@ public static class WaveFormats
         string bits = IsFloat(f) ? $"{f.BitsPerSample}-bit float"
             : validBits > 0 && validBits < f.BitsPerSample ? $"{validBits}-in-{f.BitsPerSample}-bit PCM"
             : $"{f.BitsPerSample}-bit PCM";
-        string ch = f.Channels == 1 ? " mono" : f.Channels > 2 ? $" {f.Channels}ch" : "";
-        return $"{bits} {RateText(f.SampleRate)}{ch}";
+        return $"{bits} {RateText(f.SampleRate)}{ChannelText(f.Channels)}";
     }
 
-    public static string RateText(int hz) => hz % 1000 == 0 ? $"{hz / 1000} kHz" : $"{hz / 1000.0:0.#} kHz";
+    /// <summary>" mono" for 1 channel, " 8ch" for more than 2, nothing for stereo.</summary>
+    public static string ChannelText(int channels) => channels == 1 ? " mono" : channels > 2 ? $" {channels}ch" : "";
+
+    /// <summary>"48 kHz", "44.1 kHz", "11.025 kHz". Always with a decimal point, whatever the Windows region setting.</summary>
+    public static string RateText(int hz) => (hz / 1000.0).ToString("0.###", CultureInfo.InvariantCulture) + " kHz";
 
     /// <summary>
     /// Bit depth and rate the way Windows' Sound settings word them: "32-bit 768 kHz", "24-bit 192 kHz"
