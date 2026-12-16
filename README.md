@@ -237,8 +237,9 @@ The Status box lists every open device with the format it runs at (bit depth and
 resulting input and output latency in samples and milliseconds. With **EXCL** the format is the one
 MixerLive opened the device with: the mixer's sample rate at the highest bit depth the driver accepts. If
 the driver refuses that rate, MixerLive uses the highest rate the driver does accept and resamples.
-Without EXCL it is the format set for that device in Windows' Sound settings. A smaller buffer or Latency Low means less delay but a higher chance of crackles. What works
-depends on your hardware. **Show expert settings** exposes the individual buffers that Latency chooses:
+Without EXCL it is the format set for that device in Windows' Sound settings. If Windows does not report
+that format, only the sample rate is shown. A smaller buffer or Latency Low means less delay but a higher
+chance of crackles. What works depends on your hardware. **Show expert settings** exposes the individual buffers that Latency chooses:
 
 | Setting | What it is | Preset Low / Normal / Safe |
 |---|---|---|
@@ -275,6 +276,9 @@ ignore clicks, the mouse wheel and the keyboard. *Stop engine*, the import/load 
 check boxes are grayed out. *Audio settings...* still opens read-only: you can see the settings and the
 Status box but can't change them. Meters, *Restart engine*, *Save profile as...*, *Theme...*, *Logs* and *Exit*
 keep working. The lock is saved, so the mixer comes back locked after a restart.
+
+If you lock from the tray while *Audio settings...* or an EQ window is open, that window turns read-only
+too. Changes in *Audio settings...* that you have not applied with OK are dropped.
 
 ## Troubleshooting
 

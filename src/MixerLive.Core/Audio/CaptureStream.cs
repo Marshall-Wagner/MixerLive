@@ -44,7 +44,10 @@ public sealed class CaptureStream : IDisposable
     public int SourceRate { get; private set; }
     public int SourceChannels { get; private set; }
     public bool SoftwareConvert { get; private set; }
-    /// <summary>Bit depth and rate the device runs at, e.g. "24-bit 192 kHz"; empty if unknown.</summary>
+    /// <summary>
+    /// Bit depth and rate the device runs at, e.g. "24-bit 192 kHz". Only the rate if Windows does not report
+    /// the device's format. Empty until the device is open.
+    /// </summary>
     public string FormatText { get; private set; } = "";
     public long FramesCaptured => Volatile.Read(ref _frames);
     public bool Faulted => _faulted;
@@ -77,9 +80,9 @@ public sealed class CaptureStream : IDisposable
                 return $"exclusive · {WaveFormats.Describe(Format, ValidBits)} · {PeriodMs:0.#} ms buffer{conv}";
             }
             // Same wording as the Format column of Audio settings.
-            string runs = FormatText.Length > 0 ? FormatText + WaveFormats.ChannelText(MixFormat?.Channels ?? 2) : "?";
+            string ch = WaveFormats.ChannelText(MixFormat?.Channels ?? 2);
             string sw = SoftwareConvert ? " (software conversion)" : "";
-            return $"{(IsLoopback ? "loopback" : "shared")} · Windows runs it at {runs}{sw}";
+            return $"{(IsLoopback ? "loopback" : "shared")} · Windows runs it at {FormatText}{ch}{sw}";
         }
     }
 

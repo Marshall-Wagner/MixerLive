@@ -38,12 +38,12 @@
 
     <StackPanel Margin="16,14,16,14">
         <!-- Shown only while the mixer is locked: the window is read-only then. -->
-        <StackPanel x:Name="LockedNote" Orientation="Horizontal" Margin="0,0,0,10" Visibility="Collapsed">
+        <DockPanel x:Name="LockedNote" Margin="0,0,0,10" Visibility="Collapsed">
             <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE72E;" FontSize="11"
-                       Foreground="{DynamicResource HeadingBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-            <TextBlock Text="Settings are locked. Click Locked at the top of the mixer, or use the tray menu, to change anything."
-                       FontSize="11" Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center"/>
-        </StackPanel>
+                       Foreground="{DynamicResource HeadingBrush}" VerticalAlignment="Top" Margin="0,2,6,0"/>
+            <TextBlock Text="Settings are locked. To change anything, untick Lock settings in the tray menu, or close this window and click Locked at the top of the mixer."
+                       TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource MutedTextBrush}"/>
+        </DockPanel>
 
         <!-- The four settings, laid out like a sound card's control panel -->
         <Border Style="{StaticResource RowBox}">

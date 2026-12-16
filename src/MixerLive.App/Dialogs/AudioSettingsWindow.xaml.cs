@@ -20,6 +20,8 @@ public partial class AudioSettingsWindow : Window
     private sealed record DeviceRow(string Kind, string Name, string Format, string Samples, string Ms, string Excl);
 
     private readonly AudioEngine _engine;
+    private readonly EngineSettings _current;
+    private readonly List<RateChoice> _rateChoices;
     private bool _ready;
 
     public EngineSettings? Result { get; private set; }
@@ -30,25 +32,18 @@ public partial class AudioSettingsWindow : Window
         InitializeComponent();
         Themes.ThemeManager.Attach(this);   // title bar follows the theme
         _engine = engine;
+        _current = current;
 
         var rates = EngineSettings.StandardRates.ToList();
         if (!rates.Contains(current.SampleRate)) rates.Add(current.SampleRate);   // e.g. started with --rate
         rates.Sort();
-        var rateChoices = rates.Select(hz => new RateChoice(hz, WaveFormats.RateText(hz))).ToList();
-        RateBox.ItemsSource = rateChoices;
-        RateBox.SelectedItem = rateChoices.First(r => r.Hz == current.SampleRate);
-
+        _rateChoices = rates.Select(hz => new RateChoice(hz, WaveFormats.RateText(hz))).ToList();
+        RateBox.ItemsSource = _rateChoices;
         LatencyBox.ItemsSource = Enum.GetValues<LatencyPreset>();
-        LatencyBox.SelectedItem = current.Latency;
         ResamplerBox.ItemsSource = Enum.GetValues<ResampleQuality>();
-        ResamplerBox.SelectedItem = current.Resampler;
+        ShowSettings(current);
 
         var adv = current.Advanced;
-        FillBlockChoices(current.SampleRate, adv?.BlockMs ?? AdvancedEngineSettings.DefaultBlockMs);
-        InputBox.Text = Text(adv?.InputBufferMs);
-        OutputBox.Text = Text(adv?.OutputBufferMs);
-        SharedBox.Text = Text(adv?.SharedOutputBufferMs);
-        ExclusiveBox.Text = Text(adv?.ExclusiveBufferMs);
         if (adv != null && (adv.InputBufferMs != null || adv.OutputBufferMs != null || adv.SharedOutputBufferMs != null || adv.ExclusiveBufferMs != null))
             ExpertToggle.IsChecked = true;   // something is overridden: show it
 
@@ -58,12 +53,36 @@ public partial class AudioSettingsWindow : Window
         if (readOnly) SetReadOnly(true);
     }
 
+    /// <summary>Puts these settings into the controls.</summary>
+    private void ShowSettings(EngineSettings s)
+    {
+        bool ready = _ready;
+        _ready = false;
+        RateBox.SelectedItem = _rateChoices.First(r => r.Hz == s.SampleRate);
+        LatencyBox.SelectedItem = s.Latency;
+        ResamplerBox.SelectedItem = s.Resampler;
+        var adv = s.Advanced;
+        FillBlockChoices(s.SampleRate, adv?.BlockMs ?? AdvancedEngineSettings.DefaultBlockMs);
+        InputBox.Text = Text(adv?.InputBufferMs);
+        OutputBox.Text = Text(adv?.OutputBufferMs);
+        SharedBox.Text = Text(adv?.SharedOutputBufferMs);
+        ExclusiveBox.Text = Text(adv?.ExclusiveBufferMs);
+        _ready = ready;
+    }
+
     /// <summary>
     /// Locked mixer: the values and the Status box stay visible, the controls that change them are grayed out, and
     /// Close replaces Cancel and OK. Can change while the window is open, when the tray menu locks or unlocks the mixer.
+    /// Changes not yet applied with OK are dropped, so the window shows the settings in use.
     /// </summary>
     public void SetReadOnly(bool readOnly)
     {
+        if (readOnly && _ready)
+        {
+            ShowSettings(_current);
+            UpdateHints();
+            UpdateStatus();
+        }
         LockedNote.Visibility = readOnly ? Visibility.Visible : Visibility.Collapsed;
         CracklesTip.Visibility = readOnly ? Visibility.Collapsed : Visibility.Visible;   // it talks about changing settings and the OK button
         foreach (UIElement c in new UIElement[] { RateBox, BlockBox, LatencyBox, ResamplerBox, InputBox, OutputBox, SharedBox, ExclusiveBox, ResetButton })
@@ -182,7 +201,8 @@ public partial class AudioSettingsWindow : Window
         DeviceList.Visibility = rows.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
         DeviceList.ItemsSource = rows;
         StatusNote.Text = "Each device that is open right now, with the format it runs at and the approximate latency MixerLive adds for the values chosen above. " +
-                          "With EXCL, the format is the one MixerLive opened the device with. Without EXCL, it is the one set in Windows' Sound settings. " +
+                          "With EXCL, the format is the one MixerLive opened the device with. Without EXCL, it is the one set in Windows' Sound settings, " +
+                          "or only the sample rate if Windows does not report it. " +
                           "Input latency = the device's buffer + input buffer + buffer size. Output latency = output buffer + the device's buffer. Driver and USB delays come on top.";
     }
 

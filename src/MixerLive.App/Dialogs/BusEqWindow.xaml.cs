@@ -24,6 +24,7 @@ public partial class BusEqWindow : Window
     }
 
     private EqEditorViewModel? Eq => DataContext as EqEditorViewModel;
+    private bool _readOnly;
 
     /// <summary>
     /// Locked mixer: the EQ stays visible but its controls are grayed out. Can change while the window is open,
@@ -31,6 +32,7 @@ public partial class BusEqWindow : Window
     /// </summary>
     public void SetReadOnly(bool readOnly)
     {
+        _readOnly = readOnly;
         LockedNote.Visibility = readOnly ? Visibility.Visible : Visibility.Collapsed;
         PreampRow.IsEnabled = ToolsRow.IsEnabled = CellsPanel.IsEnabled = !readOnly;
     }
@@ -56,6 +58,14 @@ public partial class BusEqWindow : Window
 
     private void Import(string path)
     {
+        // The tray menu can lock the mixer while the file picker is open.
+        if (_readOnly)
+        {
+            Log.Info($"{Eq!.Title}: EQ import from {path} skipped, the mixer was locked");
+            MessageBox.Show(this, "The mixer was locked, so the EQ file was not imported. Unlock it and try again.",
+                "EQ import", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
         try
         {
             Eq!.ImportEqFile(path);

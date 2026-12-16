@@ -465,6 +465,8 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
                 engine.SampleRate = Settings.SampleRate;
             }
             ApplyEngineSettings(engine, "from profile");
+            // A failed engine restart shows an error box, and the tray menu still works while it is open.
+            if (LockedMeanwhile("only the profile's engine settings were applied")) return;
         }
         ApplyProfile(p);
         Log.Info($"Loaded profile {dlg.FileName}");

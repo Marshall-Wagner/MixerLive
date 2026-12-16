@@ -55,12 +55,12 @@
 
     <DockPanel Margin="12">
         <!-- Shown only while the mixer is locked: the EQ can be looked at but not changed then. -->
-        <StackPanel x:Name="LockedNote" DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10" Visibility="Collapsed">
+        <DockPanel x:Name="LockedNote" DockPanel.Dock="Top" Margin="0,0,0,10" Visibility="Collapsed">
             <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE72E;" FontSize="11"
-                       Foreground="{DynamicResource HeadingBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-            <TextBlock Text="Settings are locked. Click Locked at the top of the mixer, or use the tray menu, to change anything."
-                       FontSize="11" Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center"/>
-        </StackPanel>
+                       Foreground="{DynamicResource HeadingBrush}" VerticalAlignment="Top" Margin="0,2,6,0"/>
+            <TextBlock Text="Settings are locked. To change anything, untick Lock settings in the tray menu, or close this window and click Locked at the top of the mixer."
+                       TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource MutedTextBrush}"/>
+        </DockPanel>
 
         <!-- Top: enable + preamp -->
         <Grid x:Name="PreampRow" DockPanel.Dock="Top" Margin="0,0,0,6">

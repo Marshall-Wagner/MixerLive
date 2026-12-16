@@ -223,7 +223,8 @@ public sealed class AudioEngine : IDisposable
 
     /// <summary>
     /// A device that is currently open, with the buffer its driver or Windows delivers in and its format
-    /// ("32-bit 768 kHz": the exclusive format, or the Sound settings one in shared mode; empty if unknown).
+    /// ("32-bit 768 kHz": the exclusive format, or the Sound settings one in shared mode, or only the rate
+    /// if Windows does not report the format).
     /// </summary>
     public sealed record OpenDevice(string Channel, string Device, bool IsInput, bool Exclusive, double PeriodMs, string Format);
 
