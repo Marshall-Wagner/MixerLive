@@ -122,6 +122,14 @@ public partial class App : Application
         if (importMessage != null && !args.Minimized)
             MessageBox.Show(window, importMessage, "MixerLive - import", MessageBoxButton.OK, MessageBoxImage.Information);
 
+        // Shown even when starting minimized: without it, a damaged save just looks like a reset mixer.
+        if (ProfileStore.LoadProblems.Count > 0)
+        {
+            string problems = string.Join("\n\n", ProfileStore.LoadProblems);
+            if (args.Minimized) MessageBox.Show(problems, "MixerLive", MessageBoxButton.OK, MessageBoxImage.Warning);
+            else MessageBox.Show(window, problems, "MixerLive", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+
         if (!Settings.FirstRunDone && !args.Minimized && importMessage == null)
             window.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() => _vm.OfferFirstRunImport()));
 

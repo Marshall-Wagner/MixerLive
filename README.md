@@ -104,7 +104,10 @@ the download contains everything it needs.
 6. Tick **Run at Windows sign-in** in the status bar. MixerLive then starts hidden in the tray at sign-in.
    Left-click the tray icon to open the mixer, close the window to hide it again.
 
-Settings are saved automatically after every change to `%APPDATA%\MixerLive\`.
+Settings are saved automatically after every change to `%APPDATA%\MixerLive\`. Each save is written to
+the disk right away, and the save before it is kept as a backup (`profile.json.bak` and `settings.json.bak`).
+If the PC loses power while MixerLive is saving and the newest file is damaged, MixerLive loads the backup
+at the next start and tells you.
 
 ## Virtual devices: what you need
 
